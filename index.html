@@ -5,21 +5,21 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>金融SE 1日5分ドリル</title>
-<meta name="description" content="金融SE・新人SE向けの勉強アプリ。銀行・証券・システム開発など12分野120レッスン、利息・税金・2進数・待ち行列などの計算ドリル60、20言語の言語ずかんとCSの基本27項目、基本情報の科目B（解説→例題→練習）、仕事術54、お金・時間・学び36、用語ずかん140語以上。1日5分、スマホで無料・登録不要。">
+<meta name="description" content="金融SE・新人SE向けの勉強アプリ。銀行・証券・システム開発など12分野120レッスン、利息・税金・2進数・待ち行列などの計算ドリル60、20言語の言語ずかんとCSの基本27項目、基本情報の科目B（解説→例題→練習）、仕事術54、お金・時間・学び48（NISA・iDeCo入門つき・図解）、用語ずかん140語以上。1日5分、スマホで無料・登録不要。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="金融SE 1日5分ドリル">
 <meta property="og:title" content="金融SE 1日5分ドリル">
-<meta property="og:description" content="金融SE・新人SE向けの勉強アプリ。銀行・証券・システム開発など12分野120レッスン、利息・税金・2進数・待ち行列などの計算ドリル60、20言語の言語ずかんとCSの基本27項目、基本情報の科目B（解説→例題→練習）、仕事術54、お金・時間・学び36、用語ずかん140語以上。1日5分、スマホで無料・登録不要。">
+<meta property="og:description" content="金融SE・新人SE向けの勉強アプリ。銀行・証券・システム開発など12分野120レッスン、利息・税金・2進数・待ち行列などの計算ドリル60、20言語の言語ずかんとCSの基本27項目、基本情報の科目B（解説→例題→練習）、仕事術54、お金・時間・学び48（NISA・iDeCo入門つき・図解）、用語ずかん140語以上。1日5分、スマホで無料・登録不要。">
 <meta property="og:url" content="https://planet0527.github.io/p-81877aa77d/">
-<meta property="og:image" content="https://planet0527.github.io/p-81877aa77d/og-image.png?v=5">
+<meta property="og:image" content="https://planet0527.github.io/p-81877aa77d/og-image.png?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="金融SE 1日5分ドリル。レッスン120・計算ドリル60・科目B・仕事術54・AI特集">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="金融SE 1日5分ドリル">
-<meta name="twitter:description" content="金融SE・新人SE向けの勉強アプリ。銀行・証券・システム開発など12分野120レッスン、利息・税金・2進数・待ち行列などの計算ドリル60、20言語の言語ずかんとCSの基本27項目、基本情報の科目B（解説→例題→練習）、仕事術54、お金・時間・学び36、用語ずかん140語以上。1日5分、スマホで無料・登録不要。">
-<meta name="twitter:image" content="https://planet0527.github.io/p-81877aa77d/og-image.png?v=5">
+<meta name="twitter:description" content="金融SE・新人SE向けの勉強アプリ。銀行・証券・システム開発など12分野120レッスン、利息・税金・2進数・待ち行列などの計算ドリル60、20言語の言語ずかんとCSの基本27項目、基本情報の科目B（解説→例題→練習）、仕事術54、お金・時間・学び48（NISA・iDeCo入門つき・図解）、用語ずかん140語以上。1日5分、スマホで無料・登録不要。">
+<meta name="twitter:image" content="https://planet0527.github.io/p-81877aa77d/og-image.png?v=6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -204,6 +204,22 @@ pre.code.sec{background:var(--paper);color:var(--ink);border:2px solid var(--lin
 .confetti{position:fixed;top:-10px;width:8px;height:14px;border-radius:2px;z-index:99;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.3}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.fg{display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:13px;line-height:1.55;text-align:left}
+.fg-cap{font-weight:700;font-size:13px;color:var(--ink)}
+.fg-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
+.fg-stack{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.fg-stack i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden}
+.fg-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}.fg-leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.fg-bar{display:grid;grid-template-columns:5.6em 1fr auto;gap:8px;align-items:center}.fg-bar .l{font-size:12px}.fg-bar .t{height:16px;background:var(--line);border-radius:8px;overflow:hidden}.fg-bar .t i{display:block;height:100%;border-radius:8px}.fg-bar .v{font-size:12px;font-weight:700;white-space:nowrap}
+.fg-flow{display:flex;flex-direction:column;align-items:stretch}.fg-flow .bx,.fg-row .bx{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card)}.fg-flow .ar{text-align:center;color:var(--muted);font-size:11px;line-height:1.4}
+.fg-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.fg-row .bx{flex:1;min-width:70px;text-align:center;font-size:12px;padding:8px 6px}.fg-row .ar{color:var(--muted);font-size:11px}
+.fg-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fg-cmp .cd{border:2px solid;border-radius:12px;overflow:hidden;background:var(--card)}.fg-cmp .hd{color:#fff;font-weight:700;padding:5px 8px;font-size:13px}.fg-cmp ul{margin:0;padding:6px 8px 8px 22px;font-size:12px}.fg-cmp li{margin:2px 0}
+.fg-tbl{width:100%;border-collapse:collapse;font-size:12px;background:var(--card);border-radius:10px;overflow:hidden}.fg-tbl th{background:var(--ink);color:#fff;padding:6px;text-align:left}.fg-tbl td{border-top:1px solid var(--line);padding:6px;vertical-align:top}
+.fg-blk{display:flex;align-items:center;flex-wrap:wrap;gap:3px}.fg-blk i{color:#fff;font-style:normal;font-size:11px;padding:4px 6px;border-radius:6px}.fg-blk s{text-decoration:none;font-size:10px;color:var(--bad,#d64545)}
+.slide .fg ul{display:block;list-style:disc;padding:6px 8px 8px 22px}
+.slide .fg li{background:none;border:0;border-radius:0;padding:0;margin:3px 0;font-size:12.5px;line-height:1.6}
+.slide p.fg-note{font-size:12px;line-height:1.6;color:var(--muted)}
+.slide .fg{font-size:13px}
 </style>
 </head>
 <body>
@@ -1667,6 +1683,195 @@ SK.push(
  x:"記憶はあいまいになる。記録があれば、自分の成長を具体的に説明できる。"},
 );
 
+/* ===== 図で見る：仕事術・お金のレッスン用の図 ＋ NISA・iDeCo入門シリーズ ===== */
+const F = {
+  stack:(segs,cap)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<div class="fg-stack">${segs.map(s=>`<i style="flex:${s.v};background:${s.c}">${s.in||""}</i>`).join("")}</div>
+    <div class="fg-leg">${segs.map(s=>`<span><b style="background:${s.c}"></b>${s.l}</span>`).join("")}</div></div>`,
+  bars:(items,cap,max)=>{const m=max||Math.max(...items.map(x=>x.v));return `<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}${items.map(x=>`<div class="fg-bar"><span class="l">${x.l}</span><span class="t"><i style="width:${Math.max(3,x.v/m*100)}%;background:${x.c||"var(--accent)"}"></i></span><span class="v">${x.s}</span></div>`).join("")}</div>`;},
+  flow:(steps,cap)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<div class="fg-flow">${steps.map((s,i)=>`${i?'<div class="ar">▼</div>':""}<div class="bx"${s.c?` style="border-color:${s.c};background:${s.c}14"`:""}>${s.t||s}</div>`).join("")}</div></div>`,
+  row:(steps,cap)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<div class="fg-row">${steps.map((s,i)=>`${i?'<span class="ar">▶</span>':""}<div class="bx"${s.c?` style="border-color:${s.c};background:${s.c}14"`:""}>${s.t||s}</div>`).join("")}</div></div>`,
+  cmp:(a,b,cap)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<div class="fg-cmp">${[a,b].map(x=>`<div class="cd" style="border-color:${x.c}"><div class="hd" style="background:${x.c}">${x.h}</div><ul>${x.li.map(l=>`<li>${l}</li>`).join("")}</ul></div>`).join("")}</div></div>`,
+  tbl:(head,rows,cap)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<table class="fg-tbl"><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`,
+  note:t=>`<p class="fg-note">${t}</p>`,
+  line:(series,o)=>{const W=300,H=150,P=28,xs=o.xmax,ys=o.ymax;
+    const X=x=>P+x/xs*(W-P-8),Y=y=>H-P+(-y/ys)*(H-P-10);
+    const grid=(o.yt||[]).map(t=>`<line x1="${P}" x2="${W-8}" y1="${Y(t)}" y2="${Y(t)}" stroke="#e3e7f0"/><text x="${P-4}" y="${Y(t)+4}" font-size="9" text-anchor="end" fill="#6b7386">${t}${o.yu||""}</text>`).join("");
+    const xt=(o.xt||[]).map(t=>`<text x="${X(t)}" y="${H-P+13}" font-size="9" text-anchor="middle" fill="#6b7386">${t}${o.xu||""}</text>`).join("");
+    const ln=series.map(s=>`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round" ${s.dash?'stroke-dasharray="5 4"':""} points="${s.p.map(([x,y])=>X(x)+","+Y(y)).join(" ")}"/>${s.lab?`<text x="${X(s.p[s.p.length-1][0])-2}" y="${Y(s.p[s.p.length-1][1])-6}" font-size="10" font-weight="700" text-anchor="end" fill="${s.c}">${s.lab}</text>`:""}`).join("");
+    return `<div class="fg">${o.cap?`<div class="fg-cap">${o.cap}</div>`:""}<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid var(--line)">${grid}<line x1="${P}" x2="${P}" y1="6" y2="${H-P}" stroke="#c9cfdc"/><line x1="${P}" x2="${W-8}" y1="${H-P}" y2="${H-P}" stroke="#c9cfdc"/>${xt}${ln}</svg></div>`;},
+};
+const C={b:"#2b59c3",g:"#16865a",o:"#d97706",r:"#d64545",p:"#7c3aed",t:"#0f766e",n:"#18233b",gy:"#9aa3b5"};
+const curve=(f,n,step)=>{const a=[];for(let x=0;x<=n;x+=step)a.push([x,f(x)]);return a;};
+
+/* ---------- NISA・iDeCo入門 シリーズ ---------- */
+const NIB = SKT.length;
+SKT.push({name:"NISA・iDeCo入門",e:"🌳",color:"#15803d",life:1});
+/* 既存の2レッスンをシリーズの1回目に移す */
+SK.forEach(k=>{
+  if(k.t==="NISAのしくみ"){k.g=NIB;k.ord=0;k.t="NISAってなに？";k.e="🌳";
+    k.h="投資でもうかったお金には、ふつう約20%の税金がかかります。NISAなら、それがゼロになります。";
+    k.p=["投資の利益（値上がり益・配当・分配金）には、ふつう<b>20.315%</b>の税金がかかる","<b>NISA口座</b>で買ったものは、この税金がかからない。国が用意した「税金がかからない箱」","18歳以上で日本に住んでいれば、<b>1人1口座</b>作れる。銀行・証券会社で開く"];
+    k.ex="NISAは<b>商品の名前ではなく、口座（箱）の名前</b>。箱の中に何を入れるか（投資信託・株など）は自分で選ぶ。箱に入れても、値下がりのリスクはふつうの投資と同じ。";
+    k.m="NISAを「税金がかからない箱」と、家族や友だちに<b>一言で説明</b>してみる";
+    k.q="NISAについて正しいのは？";k.o=["NISAという名前の投資商品がある","投資の利益に税金がかからない「口座」の制度","元本が保証される預金の一種"];k.a=1;
+    k.x="NISAは口座（制度）の名前。中で何を買うかは自分で選び、値下がりのリスクもある。";}
+  if(k.t==="iDeCoのしくみ（2026年改正）"){k.g=NIB;k.ord=20;k.t="iDeCoってなに？";
+    k.h="自分で積み立てて、自分で運用して、60歳以降に受け取る「じぶん年金」です。";
+    k.p=["iDeCo（個人型確定拠出年金）は、毎月の掛金を自分で出し、<b>自分で選んだ商品で運用</b>する年金","税金のメリットが<b>3回</b>ある：払うとき・増えるとき・受け取るとき","そのかわり、原則<b>60歳まで引き出せない</b>。老後のためと割り切ったお金で使う"];
+    k.ex="NISAが「いつでも出せる非課税の箱」なら、iDeCoは「<b>60歳まで開かない、節税つきの貯金箱</b>」。";
+    k.m="iDeCoの「3つの税金メリット」を、何も見ずに言えるか試す";
+    k.q="iDeCoの特徴として正しいのは？";k.o=["いつでも自由に引き出せる","掛金が所得控除になるが、原則60歳まで引き出せない","会社員は加入できない"];k.a=1;
+    k.x="税金のメリットは大きいが、お金が長期間ロックされる。若いうちは引き出せないお金にしすぎないバランスが大事。";}
+});
+SK.push(
+{g:NIB,ord:1,e:"🧺",t:"NISAの2つの枠",h:"NISAの箱には、性格のちがう「2つの入れ口」があります。",
+ p:["<b>つみたて投資枠</b>：年120万円まで。長期の積立に向く、国の基準を満たした投資信託だけ","<b>成長投資枠</b>：年240万円まで。投資信託に加えて、個別の株なども買える","2つ合わせて<b>年360万円</b>まで。一生で使える上限は<b>1,800万円</b>（成長投資枠はそのうち1,200万円まで）"],
+ ex:"毎月3万円の積立なら年36万円。年120万円の枠のうち、まだ84万円分の余裕がある。<b>枠を使い切る必要はない</b>。無理のない額でOK。",
+ m:"自分なら<b>毎月いくら</b>積み立てられそうか、手取りから考えて書いてみる",
+ q:"NISAの年間の投資枠（2つの枠の合計）は？",o:["120万円","360万円","1,800万円"],a:1,
+ x:"つみたて投資枠120万円＋成長投資枠240万円＝年360万円。1,800万円は一生の上限。"},
+{g:NIB,ord:2,e:"♻️",t:"NISAの枠は復活する",h:"NISAで買ったものを売ると、使った枠はどうなるでしょう。",
+ p:["NISAで使える一生の上限1,800万円は、<b>今持っている分の「買った値段」</b>で数える","売ると、その分の枠が<b>翌年に復活</b>する。結婚・引っ越しなどで途中で使っても、また使える","非課税で持っていられる期間に<b>期限はない</b>（無期限）"],
+ ex:"100万円で買った投資信託が150万円になって売ったら、利益50万円は非課税。そして<b>翌年、100万円分の枠が戻る</b>（増えた150万円分ではない）。",
+ m:"「枠は買った値段で数え、売ると翌年に戻る」を、図を見ながら説明してみる",
+ q:"NISAで100万円で買ったものが150万円になり売却した。翌年に復活する枠は？",o:["150万円","100万円","復活しない"],a:1,
+ x:"枠は買った値段（簿価）で管理される。復活するのは100万円分で、年間の投資上限（360万円）の範囲内で使える。"},
+{g:NIB,ord:3,e:"📦",t:"投資信託ってなに？",h:"NISAでよく使われる「投資信託」は、詰め合わせパックのようなものです。",
+ p:["たくさんの人のお金を集め、プロがまとめて<b>多くの株や債券に分けて投資</b>する商品","1本買うだけで、何百・何千社に分散できる。少額（100円〜など）から買えるものも多い","持っている間は<b>信託報酬</b>（運用のコスト）が毎日少しずつかかる。長く持つほど差が出る"],
+ ex:"「全世界の株」に連動する投資信託なら、1本で世界中の数千社に少しずつ投資しているのと同じ。お弁当の<b>おかずの詰め合わせ</b>のイメージ。",
+ m:"気になる投資信託を1本選んで、<b>信託報酬（年◯%）</b>がいくらか調べる",
+ q:"投資信託の特徴として正しいのは？",o:["1社の株だけに投資する","多くの人のお金をまとめて、たくさんの株や債券に分散投資する","持っている間のコストはかからない"],a:1,
+ x:"投資信託は分散投資のパック。保有中は信託報酬がかかるので、同じような商品なら低コストのほうが有利。"},
+{g:NIB,ord:4,e:"🪙",t:"インデックスとアクティブ",h:"投資信託は、大きく2つのタイプに分かれます。",
+ p:["<b>インデックス型</b>：日経平均や全世界株などの「指数」と同じ動きを目指す。コストが低いものが多い","<b>アクティブ型</b>：プロが銘柄を選び、指数より高い成績を目指す。コストは高めになりやすい","コストは確実にかかるが、成績が良くなるかは分からない。<b>まずコストを確認</b>するのが基本"],
+ ex:"信託報酬が年0.1%と年1.5%では、100万円を20年持つとコストの差は数十万円になりうる。毎年かかるので、小さな差が積み重なる。",
+ m:"同じ「全世界株」の投資信託を2本比べて、<b>信託報酬の差</b>を見てみる",
+ q:"インデックス型の投資信託の特徴は？",o:["指数と同じ動きを目指し、コストが低めのものが多い","必ず指数より成績が良い","プロが銘柄を選ぶのでコストが最も高い"],a:0,
+ x:"インデックス型は指数への連動を目指す。アクティブ型が指数を上回るとは限らないので、コストと中身を見て選ぶ。"},
+{g:NIB,ord:5,e:"⚠️",t:"NISAの注意点",h:"便利なNISAにも、知っておきたい弱点があります。",
+ p:["<b>元本保証ではない</b>。値下がりして、買った額より減ることもある","NISAで出た損は、ほかの口座の利益と相殺できない（<b>損益通算できない</b>）","NISA口座は<b>1人1つ</b>。金融機関を変えるときは手続きが必要（年単位）"],
+ ex:"値下がりしたときにあわてて売ると、損が確定するうえに枠も翌年まで戻らない。<b>しばらく使わないお金</b>で、長く持つ前提で使うのが基本。",
+ m:"「NISAで使ってよいお金」と「使わないお金（生活防衛資金）」を分けて書き出す",
+ q:"NISAの注意点として正しいのは？",o:["値下がりしても元本は保証される","NISAの損失はほかの口座の利益と相殺できない","NISA口座は何個でも作れる"],a:1,
+ x:"非課税の代わりに、損失の相殺（損益通算）はできない。元本保証もないので、余裕資金で長期が基本。"},
+{g:NIB,ord:6,e:"🚪",t:"NISAの始め方",h:"NISAを始めるまでの流れを、順番に見てみましょう。",
+ p:["①銀行か証券会社を選ぶ → ②NISA口座を申し込む（マイナンバーが必要） → ③商品と金額を決める → ④積立を設定","ネット証券は商品数が多く、少額から積立できるところが多い","金融機関で働く人は、始める前に<b>勤務先の規程</b>（申請・禁止銘柄など）を確認"],
+ ex:"一度積立を設定すれば、あとは毎月自動で買ってくれる。「先取り貯金」と同じで、<b>仕組みにすれば続く</b>。",
+ m:"気になる金融機関のNISAのページを開いて、<b>口座開設の手順</b>を読んでみる（申し込みは急がなくてOK）",
+ q:"NISAを始める流れとして正しい順番は？",o:["商品を買う→口座を作る→金融機関を選ぶ","金融機関を選ぶ→NISA口座を開く→商品と金額を決めて積立設定","積立設定→金融機関を選ぶ→口座を開く"],a:1,
+ x:"まず金融機関とNISA口座。そのあと商品と金額を決めて積立を設定する。"},
+{g:NIB,ord:7,e:"👶",t:"NISAはこれからも変わる",h:"NISAは2024年に大きく変わり、2027年にも新しい仕組みが加わる予定です。",
+ p:["2024年から、非課税期間が無期限・年360万円の<b>新しいNISA</b>になった","2027年1月から、0〜17歳が使える<b>こどもNISA</b>（年60万円・上限600万円）が始まる予定","制度は毎年のように見直される。数字は<b>金融庁など一次情報</b>で確認するクセを"],
+ ex:"金融SEにとって、NISAの制度変更はシステム改修の案件そのもの。年齢の判定・枠の計算・口座の移行――制度を知っていると仕事の理解も速い。",
+ m:"金融庁のNISA特設ページを開いて、<b>最新のお知らせ</b>を1つ読む",
+ q:"2027年から始まる予定の「こどもNISA」の対象は？",o:["65歳以上","0〜17歳","大学生だけ"],a:1,
+ x:"こどもNISAは18歳未満が対象で、18歳になると大人のNISAに移る仕組み。"},
+{g:NIB,ord:21,e:"🧮",t:"iDeCoの節税を計算する",h:"iDeCoで「いくら税金が安くなるか」は、自分で計算できます。",
+ p:["掛金は全額<b>所得控除</b>。課税される所得がそのぶん減る","安くなる税金 ≒ <b>年間の掛金 ×（所得税率＋住民税10%）</b>","新卒の多くは所得税率5%。掛金月1万円なら、年12万円×15%＝<b>年1万8千円</b>ほど"],
+ ex:"税率が高い人ほど効果が大きい。逆に、収入が少なく所得税がかからない年は、節税の効果はほとんどない。",
+ m:"掛金を月5,000円・1万円・2万円にしたときの節税額を、式で計算してみる",
+ q:"所得税率5%の人が、iDeCoに月2万円（年24万円）掛けた。節税額の目安は？",o:["約1万2千円","約3万6千円","約24万円"],a:1,
+ x:"24万円×（5%＋10%）＝3万6千円。掛金そのものが戻ってくるわけではない点に注意。"},
+{g:NIB,ord:22,e:"🔒",t:"60歳まで引き出せない",h:"iDeCoいちばんの注意点は、「お金がロックされる」ことです。",
+ p:["受け取れるのは原則<b>60歳から</b>（加入期間が短いと、もっと後になる）","途中で結婚・住宅・転職などでお金が必要になっても、原則引き出せない","受け取りは<b>一時金・年金・その組み合わせ</b>。受け取るときにも控除があるが、条件によっては税金がかかる"],
+ ex:"20代のお金は、引っ越し・結婚・資格・転職など<b>使い道が多い</b>。iDeCoは「本当に60歳まで使わない額」だけにして、残りはNISAや預金で持つのが安心。",
+ m:"「10年以内に使いそうなお金」を3つ書き出して、iDeCoに入れてよい額を考える",
+ q:"iDeCoのお金を受け取れるのは原則いつから？",o:["加入して1年後","60歳から","いつでも"],a:1,
+ x:"原則60歳から。だから若いうちは掛金を無理に大きくしないのがポイント。"},
+{g:NIB,ord:23,e:"🏢",t:"iDeCoの上限と会社の制度",h:"iDeCoに掛けられる額は、働き方と会社の年金制度で変わります。",
+ p:["2026年12月分から上限が引き上げ。企業年金のない会社員は<b>月2.3万円→月6.2万円</b>","会社に<b>企業型DC</b>や確定給付年金（DB）があると、会社の掛金と合わせて月6.2万円までになる","会社によっては企業型DCに上乗せ（マッチング拠出）する方法もある。<b>入社後に制度を確認</b>"],
+ ex:"まずは会社の制度を知ることから。会社が企業型DCに毎月掛金を出してくれていれば、それだけで「じぶん年金」が始まっている。",
+ m:"入社後に確認すること：「企業型DCはある？」「会社の掛金は毎月いくら？」をメモしておく",
+ q:"2026年12月分からの、企業年金のない会社員のiDeCoの上限は？",o:["月2.3万円","月6.2万円","上限なし"],a:1,
+ x:"月6.2万円に引き上げ。企業年金がある人は、会社の掛金と合わせた上限で考える。"},
+{g:NIB,ord:24,e:"🧾",t:"iDeCoの手数料",h:"iDeCoは、NISAとちがって口座の維持に手数料がかかります。",
+ p:["加入時に<b>2,829円</b>（どこで始めても同じ）","毎月、国民年金基金連合会と信託銀行への手数料がかかる（合計で月171円が一般的。2027年1月から一部改定予定）","さらに金融機関ごとの<b>運営管理手数料</b>。無料のところも多いので、比べて選ぶ"],
+ ex:"月171円なら年約2千円。掛金が月5,000円なら手数料は掛金の約3%。<b>掛金が少ないほど、手数料の割合は大きくなる</b>。",
+ m:"iDeCoを扱う金融機関を2つ選んで、<b>運営管理手数料</b>を比べてみる",
+ q:"iDeCoの手数料について正しいのは？",o:["手数料は一切かからない","加入時と毎月の手数料がかかり、金融機関によって差がある部分もある","手数料はどの金融機関でもすべて同じ"],a:1,
+ x:"国の機関などへの手数料は共通だが、運営管理手数料は金融機関で異なる。少額の掛金ほど割合が重くなる。"},
+{g:NIB,ord:25,e:"⚖️",t:"NISAとiDeCo、どう使い分ける？",h:"どちらも税金がお得な制度。でも、性格はかなりちがいます。",
+ p:["<b>NISA</b>：いつでも引き出せる。利益が非課税。掛けたときの節税はない","<b>iDeCo</b>：60歳まで引き出せない。掛金が所得控除になり、毎年の税金が安くなる","よくある順番は <b>生活防衛資金 → NISA → iDeCo</b>。使う時期で置き場所を分ける"],
+ ex:"「近いうちに使うかも」はNISAや預金、「老後まで使わない」はiDeCo。どちらが正解かは人によって違うので、<b>自分の予定に合わせて</b>決める。",
+ m:"自分のお金を「すぐ使う・いつか使う・老後」の3つに分けたら、それぞれどこに置くか考える",
+ q:"「いつでも引き出せる」のはどっち？",o:["NISA","iDeCo","どちらも引き出せない"],a:0,
+ x:"NISAはいつでも売って引き出せる。iDeCoは原則60歳まで引き出せない代わりに、掛金の節税がある。"},
+);
+
+/* ---------- 図（タイトルで対応） ---------- */
+const LFIG = {
+/* お金を守る */
+"額面と手取りはちがう":F.stack([{v:78,c:C.g,l:"手取り 約19.5万円",in:"手取り 78%"},{v:15,c:C.o,l:"社会保険料 約3.7万円",in:"15%"},{v:7,c:C.r,l:"所得税・住民税 約1.8万円"}],"額面25万円の内訳（2年目以降のイメージ）")+F.note("※実際の金額は、住んでいる地域・健康保険・扶養などで変わります"),
+"まずは生活防衛資金":F.bars([{l:"1か月分",v:15,s:"15万円",c:C.gy},{l:"3か月分",v:45,s:"45万円",c:C.t},{l:"6か月分",v:90,s:"90万円",c:C.g}],"生活費が月15万円の人の目安")+F.flow(["① まず1か月分","② 次に3か月分","③ たまったら投資も考える"]),
+"貯金は「先取り」で":F.cmp({h:"✕ 余ったら貯金",c:C.r,li:["給料が入る","使う","残った分を貯金","→ たいてい残らない"]},{h:"◯ 先取り貯金",c:C.g,li:["給料が入る","<b>先に</b>決めた額を移す","残りで暮らす","→ 確実に貯まる"]}),
+"リボ払いのしくみを知る":F.tbl(["返済回数","手数料","元本に回る額","残高"],[["1回目","3,749円","6,251円","293,749円"],["12回目","2,834円","7,166円","219,615円"],["24回目","1,682円","8,318円","126,309円"],["38回目（完済）","102円","8,227円","0円"]],"残高30万円・年15%・毎月1万円返済の場合")+F.note("完済まで<b>38か月</b>、手数料の合計は<b>約7万8千円</b>（30万円の買い物が約38万円に）"),
+"お金の詐欺から身を守る":F.flow([{t:"「必ずもうかる」「元本保証で高利回り」",c:C.r},{t:"❓ その利回り、銀行の金利と比べてありえる？",c:C.o},{t:"❓ 金融庁に登録された業者？（登録業者を検索）",c:C.o},{t:"❓ 急がされている？「今だけ」「あなただけ」",c:C.o},{t:"1つでも怪しければ<b>お金を出さない・家族や消費者ホットライン188に相談</b>",c:C.g}],"迷ったときの3つのチェック"),
+"保険は「必要な分だけ」":F.tbl(["こんなとき","公的な保障（会社員）"],[["病院代が高額に","高額療養費制度（月の自己負担に上限）"],["病気で長く休む","傷病手当金（給与の約3分の2）"],["会社をやめた","雇用保険の基本手当"],["障害が残った","障害年金"],["亡くなった","遺族年金（遺族へ）"]],"会社員がすでに持っている保障")+F.flow([{t:"① 公的な保障",c:C.b},{t:"② 足りない分は貯金で",c:C.t},{t:"③ それでも払えない大きな損失だけ民間保険",c:C.p}]),
+/* お金を使う・増やす */
+"予算は3つの箱で考える":F.stack([{v:9,c:C.b,l:"固定費 9万（家賃・通信・サブスク）",in:"固定費"},{v:7,c:C.o,l:"変動費 7万（食費・日用品・交際費）",in:"変動費"},{v:2,c:C.g,l:"貯める 2万",in:"貯"},{v:2,c:C.p,l:"自己投資・楽しみ 2万"}],"手取り20万円の分け方の例"),
+"一番効く投資は自己投資":F.bars([{l:"年収を1割UP",v:30,s:"+30万円/年",c:C.g},{l:"年利5%で30万円",v:600,s:"元手600万円必要",c:C.o}],"「年30万円増やす」には？（年収300万円の場合）",600)+F.note("20代は「稼ぐ力」を伸ばすほうが、少ない元手で大きく効く"),
+"長期・積立・分散":F.tbl(["月","価格","1万円で買える口数"],[["1月","1,000円","10口"],["2月","500円（下落）","<b>20口</b>"],["3月","1,000円","10口"],["合計","3万円","40口 → 平均 <b>750円</b>で買えた"]],"毎月1万円ずつ買う（積立）と…")+F.bars([{l:"年利3%",v:24,s:"約24年"},{l:"年利4%",v:18,s:"約18年"},{l:"年利6%",v:12,s:"約12年"}],"72の法則：2倍になるまでの年数"),
+"金融機関で働く人の取引ルール":F.flow(["株を買いたい・売りたい",{t:"社内規程を確認（禁止銘柄・保有期間など）",c:C.o},{t:"必要なら<b>事前申請</b>・承認",c:C.o},"売買する","記録・報告（会社のルールに従う）"]),
+/* 税金と社会保険 */
+"給与から引かれるもの":F.cmp({h:"税金",c:C.r,li:["<b>所得税</b>：その年の給与から毎月概算","<b>住民税</b>：前の年の所得から計算"]},{h:"社会保険料",c:C.b,li:["健康保険","厚生年金","雇用保険","（40歳から）介護保険"]},"給与明細の「控除」の中身"),
+"2年目の6月、手取りが減る":F.tbl(["時期","住民税","何の所得に対して？"],[["1年目 4月〜","ほぼなし","（学生時代の所得）"],["<b>2年目 6月〜</b>","<b>天引き開始</b>","1年目の4〜12月（9か月分）"],["3年目 6月〜","さらに増える","2年目の1〜12月（12か月分）"]],"住民税は「1年遅れ」でやってくる"),
+"年末調整と源泉徴収票":F.flow(["毎月：所得税を<b>概算</b>で天引き",{t:"年末：会社が1年分を正しく計算（保険料控除など）",c:C.b},{t:"差額を精算：払いすぎなら<b>還付</b>、足りなければ徴収",c:C.g},"源泉徴収票をもらう（大切に保管）"]),
+"確定申告が必要なとき":F.tbl(["こんなとき","確定申告"],[["給与だけ・年末調整済み","不要"],["医療費が年10万円超","するとお得（医療費控除）"],["副業の所得が20万円超","<b>必要</b>"],["副業の所得が20万円以下","所得税は不要・<b>住民税の申告は必要</b>"],["ふるさと納税が6自治体以上","必要"]],"会社員の確定申告"),
+"ふるさと納税のしくみ":F.stack([{v:2,c:C.r,l:"自己負担 2,000円"},{v:28,c:C.g,l:"所得税・住民税から差し引かれる 28,000円",in:"税金から控除 28,000円"}],"上限内で3万円寄付した場合")+F.cmp({h:"ワンストップ特例",c:C.b,li:["確定申告しない会社員","寄付先5自治体以内","寄付ごとに申請書を出す"]},{h:"確定申告",c:C.p,li:["6自治体以上","医療費控除なども申告する人","寄付の証明書を添付"]}),
+"年収の壁と基礎控除（2026年改正）":F.flow(["給与収入 178万円",{t:"− 給与所得控除 74万円（最低保障額）",c:C.o},{t:"− 基礎控除 104万円（特例込みの最大）",c:C.o},{t:"＝ 課税所得 0円 → 所得税 0円",c:C.g}],"2026年分：178万円までは所得税がかからない仕組み")+F.note("課税所得 × 税率 ＝ 所得税。控除が増えるほど税金は少なくなる"),
+/* なぜ学ぶのか */
+"学びは複利で効く":F.line([{p:curve(x=>Math.pow(1.01,x),365,15),c:C.g,lab:"毎日1%成長 → 37.8"},{p:curve(x=>Math.pow(0.99,x),365,15),c:C.r,lab:"毎日1%低下 → 0.03"}],{cap:"1年（365日）でこれだけ差がつく",xmax:365,ymax:40,yt:[0,10,20,30,40],xt:[0,100,200,300],xu:"日"}),
+"技術はどんどん古くなる":F.flow([{t:"🔥 流行のツール・サービス（数年で変わる）",c:C.r},{t:"🧰 言語・フレームワーク（10年単位で変わる）",c:C.o},{t:"🧱 基礎：データ構造・ネットワーク・DB・セキュリティ・業務知識（長く使える）",c:C.g}],"上ほど変わりやすく、下ほど長持ち"),
+"知識があると判断できる":F.cmp({h:"知らないと",c:C.gy,li:["言われた通りにやる","問題に気づけない","「なぜ？」が出ない"]},{h:"知っていると",c:C.g,li:["「この処理、夜間バッチで間に合う？」","リスクに先に気づける","代わりの案を出せる"]}),
+"忘れる前提で学ぶ":F.line([{p:[[0,100],[1,60],[2,45],[4,35],[7,30],[14,25],[30,20]],c:C.gy,dash:1,lab:"復習なし"},{p:[[0,100],[1,60],[1,100],[3,80],[3,100],[7,88],[7,100],[14,93],[30,85]],c:C.g,lab:"間をあけて復習"}],{cap:"忘却曲線のイメージ（覚えている割合）",xmax:30,ymax:100,yt:[0,50,100],yu:"%",xt:[0,1,7,14,30],xu:"日"}),
+"学ぶ人は信頼される":F.cmp({h:"△ よくある質問",c:C.gy,li:["「これ、どうやるんですか？」"]},{h:"◎ 信頼される質問",c:C.g,li:["「マニュアルの3章を読んで、Aまでは分かりました」","「Bの手順で止まっています。Cで合っていますか？」"]},"同じ質問でも、伝え方で変わる"),
+"資格は「地図」として使う":F.flow([{t:"ITパスポート（ITの全体像）",c:C.gy},{t:"基本情報技術者（エンジニアの基礎）",c:C.b},{t:"応用情報技術者（設計・管理も）",c:C.p},{t:"高度試験：ネットワーク／データベース／情報処理安全確保支援士 など",c:C.n}],"情報処理技術者試験のステップ"),
+/* 時間の作り方 */
+"まず時間を見える化":F.stack([{v:7,c:C.n,l:"睡眠 7h",in:"睡眠"},{v:10,c:C.b,l:"仕事・通勤 10h",in:"仕事・通勤"},{v:2,c:C.gy,l:"食事・家事 2h"},{v:2.5,c:C.r,l:"スマホ 2.5h"},{v:2.5,c:C.g,l:"自由 2.5h"}],"平日1日（24時間）の例")+F.note("スマホ時間を1時間減らすと、週5時間・月20時間の勉強時間に"),
+"朝の15分は夜の1時間":F.bars([{l:"1週間",v:75,s:"75分"},{l:"1か月",v:300,s:"約5時間"},{l:"1年",v:3900,s:"約65時間"}],"平日の朝15分を続けると")+F.note("65時間は、資格の参考書を何周もできる時間"),
+"スキマ時間に役割を":F.tbl(["スキマ時間","おすすめ"],[["1〜3分（信号・エレベーター）","用語を1つ思い出す"],["5〜10分（電車1〜2駅）","このアプリのレッスン1つ"],["15分〜（昼休みなど）","問題演習・復習クイズ"],["まとまった時間（朝・休日）","新しい分野を理解する"]]),
+"やらないことを決める":F.cmp({h:"足し算だけ",c:C.r,li:["今の習慣そのまま","＋ 勉強","＋ 運動","→ 時間が足りず全部止まる"]},{h:"引き算もする",c:C.g,li:["動画 −30分","SNS −30分","＋ 勉強 1時間","→ 続く"]}),
+"似た作業はまとめる":`<div class="fg"><div class="fg-cap">1件ずつ（切り替え6回）</div><div class="fg-blk">${["メ","資","メ","資","メ","資"].map((x,i)=>`<i style="background:${x==="メ"?C.o:C.b}">${x==="メ"?"メール":"資料"}</i>${i<5?'<s>切替</s>':""}`).join("")}</div>
+  <div class="fg-cap">まとめて（切り替え1回）</div><div class="fg-blk">${["メ","メ","メ"].map(()=>`<i style="background:${C.o}">メール</i>`).join("")}<s>切替</s>${["資","資","資"].map(()=>`<i style="background:${C.b}">資料</i>`).join("")}</div></div>`+F.note("切り替えのたびに、集中し直す時間がかかる"),
+"睡眠は削らない":F.row(["日中に学ぶ",{t:"眠る",c:C.n},{t:"記憶が整理されて定着",c:C.g}],"眠っている間も、学びは続いている")+F.cmp({h:"寝不足で2時間",c:C.r,li:["集中力が落ちる","覚えにくい","翌日もぼんやり"]},{h:"寝て1時間",c:C.g,li:["集中できる","定着しやすい","翌日も動ける"]}),
+/* 若いうちに */
+"体は一生の資本":F.tbl(["習慣","手軽なやり方"],[["歩く","1駅歩く・階段を使う"],["健康診断","結果を毎年見比べる"],["歯","年1〜2回の検診"],["目・肩","1時間に1回、画面から目を離す"]]),
+"仕事の基礎体力をつける":F.bars([{l:"1日",v:48,s:"48分"},{l:"1年（240日）",v:11520,s:"約190時間"}],"作業が10%速くなると（1日8時間の場合）")+F.cmp({h:"毎日使う基礎",c:C.b,li:["タイピング","Excel（関数・フィルタ）","文章（結論から）"]},{h:"効果",c:C.g,li:["すべての作業が速くなる","ミスが減る","伝わる"]}),
+"人とのつながりを大切に":F.flow([{t:"同期：いちばん近い相談相手",c:C.b},{t:"先輩・上司：仕事のやり方を教わる",c:C.p},{t:"社外：勉強会・コミュニティで視野を広げる",c:C.g}],"3つの輪を少しずつ広げる"),
+"失敗できるうちに挑戦":F.flow([{t:"失敗した！",c:C.r},{t:"すぐ報告・相談（隠さない）",c:C.o},"まず被害を止める（応急処置）","原因を調べる",{t:"同じ失敗が起きない<b>仕組み</b>をつくる",c:C.g}],"成長につながる失敗の流れ"),
+"本を読む習慣":F.bars([{l:"1年",v:12,s:"12冊"},{l:"5年",v:60,s:"60冊"},{l:"10年",v:120,s:"120冊"}],"月1冊を続けると"),
+"自分の記録を残す":F.tbl(["項目","書き方の例"],[["やった仕事","ATM連携の結合テストを担当"],["使った技術","SQL・JCL・テスト管理ツール"],["工夫したこと","テストケースの洗い出しで漏れを2件発見"],["学んだこと","境界値テストの大切さ"]],"月に1回、この4行だけ"),
+/* NISA・iDeCo */
+"NISAってなに？":F.cmp({h:"ふつうの口座",c:C.gy,li:["利益 5万円","税金 −10,157円（20.315%）","<b>受け取り 39,843円</b>"]},{h:"NISA口座",c:C.g,li:["利益 5万円","税金 0円","<b>受け取り 50,000円</b>"]},"10万円が15万円に増えて売ったとき")+F.note("NISAは「税金がかからない箱」。中に何を入れるかは自分で選ぶ"),
+"NISAの2つの枠":F.cmp({h:"つみたて投資枠",c:C.g,li:["年 <b>120万円</b>まで","国の基準を満たした投資信託","長期の積立向き"]},{h:"成長投資枠",c:C.b,li:["年 <b>240万円</b>まで","投資信託・個別株など","まとめて買うのもOK"]},"年間 合計360万円まで")+F.stack([{v:1200,c:C.b,l:"成長投資枠で使えるのは1,200万円まで",in:"成長投資枠も使える 1,200万"},{v:600,c:C.g,l:"残りはつみたて投資枠",in:"600万"}],"一生の上限：1,800万円"),
+"NISAの枠は復活する":F.row(["2027年：100万円で買う",{t:"2030年：150万円で売る（利益50万円は非課税）",c:C.g},{t:"2031年：100万円分の枠が復活",c:C.b}],"枠は「買った値段」で数える"),
+"投資信託ってなに？":F.flow([{t:"👥 たくさんの人がお金を出す",c:C.b},{t:"🏦 運用会社がまとめて運用（信託報酬がかかる）",c:C.p},{t:"🌍 国内外の何百〜何千の株・債券に分散",c:C.g},{t:"📈 成績に応じて値段（基準価額）が上下",c:C.o}]),
+"インデックスとアクティブ":F.cmp({h:"インデックス型",c:C.g,li:["指数と同じ動きを目指す","コスト低め（年0.1%前後も）","中身がわかりやすい"]},{h:"アクティブ型",c:C.o,li:["指数を上回ることを目指す","コスト高め（年1%以上も）","上回るとは限らない"]})+F.bars([{l:"年0.1%",v:2,s:"約2万円",c:C.g},{l:"年1.5%",v:30,s:"約30万円",c:C.r}],"100万円を20年持ったときのコストの目安（値動きなしとして単純計算）"),
+"NISAの注意点":F.tbl(["","NISA"],[["元本保証","なし（値下がりもある）"],["損益通算","できない"],["口座の数","1人1つ"],["売ったあとの枠","翌年に復活（買った値段分）"]]),
+"NISAの始め方":F.flow(["① 銀行・証券会社を選ぶ","② NISA口座を申し込む（マイナンバー）","③ 商品と毎月の金額を決める",{t:"④ 積立を設定 → あとは自動",c:C.g}]),
+"NISAはこれからも変わる":F.tbl(["","こどもNISA","つみたて投資枠","成長投資枠"],[["対象","0〜17歳","18歳以上","18歳以上"],["年間の枠","60万円","120万円","240万円"],["上限","600万円","1,800万円","（うち1,200万円）"]],"2027年からのNISA（予定）"),
+"iDeCoってなに？":F.flow([{t:"① 払うとき：掛金が全額<b>所得控除</b> → 毎年の税金が安くなる",c:C.g},{t:"② 増えるとき：運用益が<b>非課税</b>",c:C.g},{t:"③ 受け取るとき：退職所得控除・公的年金等控除が使える",c:C.g}],"iDeCoの3つの税金メリット")+F.note("そのかわり、原則60歳まで引き出せない"),
+"iDeCoの節税を計算する":F.bars([{l:"月5,000円",v:9000,s:"年 約9,000円",c:C.g},{l:"月1万円",v:18000,s:"年 約18,000円",c:C.g},{l:"月2万円",v:36000,s:"年 約36,000円",c:C.g}],"所得税率5%＋住民税10%の人の節税額の目安")+F.note("年間の掛金 ×（所得税率＋住民税10%）"),
+"60歳まで引き出せない":F.row([{t:"20代：加入・積立",c:C.b},{t:"30〜50代：積立・運用（引き出せない）",c:C.gy},{t:"60歳〜：受け取り（一時金／年金）",c:C.g}],"iDeCoのタイムライン"),
+"iDeCoの上限と会社の制度":F.tbl(["働き方","2026年11月まで","2026年12月分から"],[["会社員（企業年金なし）","月2.3万円","<b>月6.2万円</b>"],["会社員（企業年金あり）","月2.0万円","会社の掛金と合わせて<b>月6.2万円</b>"],["自営業など","月6.8万円","月7.5万円"]],"iDeCoの掛金の上限"),
+"iDeCoの手数料":F.tbl(["タイミング","手数料"],[["加入時（1回）","2,829円"],["毎月（積立中）","171円が一般的（2027年1月から一部改定予定）"],["運営管理手数料","金融機関ごとにちがう（無料も多い）"],["受け取り時","1回ごとに数百円"]]),
+"NISAとiDeCo、どう使い分ける？":F.tbl(["","NISA","iDeCo"],[["引き出し","<b>いつでも</b>","原則60歳から"],["掛けたときの節税","なし","<b>所得控除</b>"],["増えた分","非課税","非課税"],["手数料","口座は無料が多い","毎月かかる"],["上限","年360万円","月2.3万〜7.5万円など"]])+F.row([{t:"生活防衛資金",c:C.t},{t:"NISA",c:C.g},{t:"iDeCo",c:C.b}],"考える順番の例"),
+/* 仕事術 */
+"数字は「比べて・割って」受け取る":F.cmp({h:"そのまま受け取る",c:C.gy,li:["「障害が50件ありました」"]},{h:"比べて・割る",c:C.g,li:["先月は？ → 30件（比べる）","取引1万件あたり？（割る）","→ 本当に悪化したか判断できる"]}),
+"結論から話す（PREP法）":F.flow([{t:"<b>P</b>oint 結論：「テストは明日に延期したいです」",c:C.b},{t:"<b>R</b>eason 理由：「環境が午後まで使えないためです」",c:C.p},{t:"<b>E</b>xample 具体例：「インフラ作業が15時まで入っています」",c:C.o},{t:"<b>P</b>oint 結論：「明日の10時開始でよろしいでしょうか」",c:C.b}]),
+"進捗報告は「予定・実績・見込み」":F.tbl(["予定","実績","見込み"],[["今週 20ケース","15ケース完了","金曜に20ケース完了予定"],["","1件 不具合あり","修正待ちで最大半日遅れ"]],"3つをセットで伝える"),
+"遅れそうなら「半分の時点」で言う":F.line([{p:[[0,0],[5,50],[10,100]],c:C.gy,dash:1,lab:"予定 100%"},{p:[[0,0],[5,35],[10,70]],c:C.r,lab:"実績→このままだと70%"}],{cap:"半分の時点で35%なら、そのペースだと期限に間に合わない",xmax:10,ymax:115,yt:[0,50,100],yu:"%",xt:[0,5,10],xu:"日"}),
+"仕事の受け方：4つの確認":F.tbl(["確認","聞き方の例"],[["目的","「何のために使う資料ですか？」"],["期限","「いつまでに必要ですか？」"],["形","「Excelですか？ 1枚でまとめますか？」"],["優先度","「今の作業とどちらを先にしますか？」"]]),
+"メモは「事実」と「解釈」を分ける":F.cmp({h:"事実",c:C.b,li:["10:05 バッチがエラー終了","エラーコード E123","前回成功は昨日"]},{h:"解釈",c:C.p,li:["容量不足かも？","昨日のリリースが原因？","→ 確かめるまで「仮説」"]}),
+"ミスは「人」ではなく「仕組み」で防ぐ":F.cmp({h:"人に頼る",c:C.r,li:["「次から気をつけます」","→ また起きる"]},{h:"仕組みで防ぐ",c:C.g,li:["チェックリストを作る","ダブルチェックにする","自動化・入力制限"]}),
+"目標は「SMART」に":F.tbl(["","意味","例"],[["S","具体的","基本情報に"],["M","測れる","午前・午後とも60点以上で"],["A","達成できる","1日30分の勉強で"],["R","関連がある","設計の仕事に役立つ"],["T","期限がある","4月の試験で合格"]]),
+"朝5分で「今日の3つ」を選ぶ":F.flow(["やることリスト（10個）",{t:"今日やる <b>3つ</b>だけ選ぶ",c:C.b},{t:"1つ目から順に片づける",c:C.g}]),
+"図にすると一発で伝わる":F.row(["ATM","チャネル系",{t:"勘定系",c:C.b},"全銀システム"],"文章で3行かかる説明も、図なら一目で"),
+"1枚1メッセージ":F.cmp({h:"✕ 1枚に全部",c:C.r,li:["グラフ3つ","表2つ","文章たくさん","→ 何が言いたいか分からない"]},{h:"◯ 1枚1メッセージ",c:C.g,li:["タイトル＝言いたいこと","グラフは1つ","→ 一目で伝わる"]}),
+"週に1回、15分の振り返り":F.row([{t:"よかったこと",c:C.g},{t:"困ったこと",c:C.r},{t:"来週ためすこと",c:C.b}],"3つの欄で15分"),
+};
+SK.forEach(k=>{if(LFIG[k.t])k.fig=LFIG[k.t];});
+
 /* ===== 特集：AI時代のエンジニアに生まれる「新しい問題」 ===== */
 const FEAT = {
  title:"AI時代、エンジニアの仕事はなくならない",
@@ -2799,6 +3004,7 @@ function renderMenu(){
      T("言","#1d4ed8","言語ずかん・CS","20言語の特徴と、業務で役立つCSの基本",`${Object.keys(S.pg).length}/${PG.length} 読んだ`,"goTab('kb')",pct(Object.keys(S.pg).length,PG.length)))+
    G(3,"社会人スキル","仕事の進め方・お金・時間・学び方",
      T("仕","#c2410c","仕事術","メール・会議・資料・人間関係",`${nsW}/${nW} 読んだ`,"goTab('sk')",pct(nsW,nW))+
+     T("N","#15803d","NISA・iDeCo入門","図でわかる、2つの制度のしくみ",`${Object.keys(S.sk).filter(i=>SK[i]&&SK[i].g===NIB).length}/${SK.filter(k=>k.g===NIB).length} 読んだ`,"goLife(NIB)",pct(Object.keys(S.sk).filter(i=>SK[i]&&SK[i].g===NIB).length,SK.filter(k=>k.g===NIB).length))+
      T("¥","#0f766e","お金・時間・学び","お金の守り方・税金・時間術・若いうちに",`${nsL}/${nL} 読んだ`,"goLife()",pct(nsL,nL))+
      T("的","#7c3aed","今週のミッション",S.ms?SK[S.ms.i].t:"仕事術を1つ読むとセット",S.ms?`直近7日で${msDays()}日実践`:"まだなし","goTab('sk')",null))+
    G(4,"ふり返る","忘れたころにもう一度",
@@ -2879,15 +3085,15 @@ function renderSK(){
     <h2>${k.e} ${k.t}</h2><p>${k.h}</p><button class="btn" onclick="startSK(${i})">読む（約2分）</button>`;}
   const list=document.getElementById("skList");list.innerHTML="";
   SKT.forEach((g,gi)=>{
-    const items=SK.map((k,i)=>i).filter(i=>SK[i].g===gi),dn=items.filter(i=>S.sk[i]).length;
+    const items=SK.map((k,i)=>i).filter(i=>SK[i].g===gi).sort((a,b)=>(SK[a].ord??a)-(SK[b].ord??b)),dn=items.filter(i=>S.sk[i]).length;
     if(g.life&&!SKT[gi-1].life){const h=document.createElement("div");h.className="sec-h";h.id="lifeHead";h.style.marginTop="10px";
       h.innerHTML=`<h2>お金・時間・学び</h2><span>社会人の基本知識</span>`;list.appendChild(h);}
-    const d=document.createElement("details");d.className="grp";if(g.life)d.dataset.life=1;
+    const d=document.createElement("details");d.className="grp";if(g.life)d.dataset.life=1;d.dataset.g=gi;
     d.innerHTML=`<summary>${g.e} ${g.name}（${dn}/${items.length}）</summary><div class="list"></div>`;
     const inner=d.querySelector(".list");
-    items.forEach(i=>{const k=SK[i],ok=!!S.sk[i];
+    items.forEach((i,j)=>{const k=SK[i],ok=!!S.sk[i];
       const b=document.createElement("button");b.className="row";
-      b.innerHTML=`<div class="n" style="background:${ok?g.color:"var(--line)"};color:${ok?"#fff":"var(--sub)"}">${ok?"✓":i+1}</div><div><div class="t">${k.e} ${k.t}</div></div>`;
+      b.innerHTML=`<div class="n" style="background:${ok?g.color:"var(--line)"};color:${ok?"#fff":"var(--sub)"}">${ok?"✓":j+1}</div><div><div class="t">${k.e} ${k.t}</div></div>`;
       b.onclick=()=>startSK(i);inner.appendChild(b);});
     list.appendChild(d);
   });
@@ -2898,6 +3104,7 @@ function startSK(i){
   slides=[
    {type:"intro",html:`<div class="kicker">仕事術 #${i+1}・${g.e} ${g.name}</div><div class="emoji">${k.e}</div><h3>${k.t}</h3><p>${k.h}</p>`},
    {type:"pts",html:`<div class="kicker">ここがポイント</div><h3>${k.t}</h3><ul>${k.p.map(p=>`<li>${p}</li>`).join("")}</ul>`},
+   ...(k.fig?[{type:"pts",html:`<div class="kicker">図で見る</div><h3>${k.t}</h3>${k.fig}`}]:[]),
    {type:"voice",html:`<div class="kicker">たとえば</div><div class="emoji">💡</div><div class="voice"><p>${k.ex}</p></div>`},
    {type:"quiz",sk:i},
    {type:"skfin",i}
@@ -3263,7 +3470,9 @@ function goHome(){
 const _show=show;
 show=function(){_show();const t=slides[pos]&&slides[pos].type;
   if(t&&/fin$/.test(t)&&t!=="gfin"){const f=document.querySelector("#slideWrap .fin");if(f){const b=f.querySelector(".big");const m=document.createElement("div");m.innerHTML=mascot("happy","bob");m.style.cssText="display:flex;justify-content:center;margin-top:10px";if(b){b.style.fontSize="34px";b.style.margin="0";}f.prepend(m);}}};
-function goLife(){goTab("sk");const d=document.querySelector("#skList details[data-life]");
+function goLife(g){goTab("sk");
+  if(g!=null){const d=document.querySelector(`#skList details[data-g="${g}"]`);if(d){d.open=true;d.scrollIntoView({block:"start"});}return;}
+  const d=document.querySelector("#skList details[data-life]");
   const f=[...document.querySelectorAll("#skList details[data-life]")].find(x=>x.querySelector(".n:not([style*='#fff'])"))||d;
   if(f)f.open=true;const h=document.getElementById("lifeHead");if(h)h.scrollIntoView({block:"start"});}
 function goTab(t){
