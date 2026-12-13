@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>金融SE 1日5分ドリル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#2b59c3">
+<style>
+/* 「基本情報 科目A 見て解いて覚える」と同じデザイン：方眼ノート・太ゴシック見出し・押せるボタン */
+:root{
+  --paper:#f3f5fa;--dot:#d5dbe8;--card:#fff;--ink:#18233b;--muted:#5a6479;
+  --accent:#2b59c3;--accent-soft:#e5ecfb;--mark:#ffe066;
+  --good:#16865a;--good-soft:#dff3e9;--bad:#cc3f3f;--bad-soft:#fbe7e7;
+  --line:#dbe0ec;--shadow:0 2px 0 #d3d9e6;
+  --font-display:"Dela Gothic One","Hiragino Sans","Noto Sans JP",sans-serif;
+  --font-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  /* 旧名の互換 */
+  --bg:var(--paper);--sub:var(--muted);--ok:var(--good);--ng:var(--bad);--gold:#e0a100;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#11161f;--dot:#232b3a;--card:#1a2130;--ink:#eaeef6;--muted:#9ba5ba;--accent:#86a6ff;--accent-soft:#222c45;
+  --mark:#e8c547;--good:#4cc38a;--good-soft:#16302a;--bad:#ff7a70;--bad-soft:#3a1d1d;--line:#2b3446;--shadow:0 2px 0 #0b0f16;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background-color:var(--paper);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:20px 20px;color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:600px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0;line-height:1.35;letter-spacing:.02em;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+.disp{font-family:var(--font-display);font-weight:400}
+.muted{color:var(--muted)}
+
+/* ===== ホーム上部 ===== */
+.home-top{display:flex;flex-direction:column;gap:12px;background:linear-gradient(160deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 70%,#7a55e0) 100%);color:#fff;border-radius:24px;padding:14px 14px 16px;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+@media (prefers-color-scheme: dark){.home-top{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 45%,#000) 0%,color-mix(in srgb,#7a55e0 45%,#000) 100%);box-shadow:0 4px 0 #0006}}
+.ht-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ht-head h1{font-size:22px}
+.ht-head h1 small{font-family:var(--font-body);font-weight:700;font-size:12px;opacity:.85;margin-left:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);color:#fff;white-space:nowrap}
+.hero{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:end}
+.mascot{width:72px;height:78px}
+.mascot .body{fill:#f2b705}.mascot .face{fill:#fff}.mascot .eye{fill:#18233b}.mascot .cheek{fill:#ff9db0}
+.mascot .ant{stroke:#18233b;stroke-width:2.5}.mascot .bulb{fill:#ffe066}
+.mascot.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.bubble{position:relative;background:var(--card);color:var(--ink);border-radius:18px;padding:12px 14px;font-weight:700;line-height:1.6;margin-bottom:10px;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.bubble::after{content:"";position:absolute;left:-8px;bottom:14px;width:16px;height:16px;background:var(--card);transform:rotate(45deg)}
+.cta{width:100%;border:0;border-radius:16px;background:var(--mark);color:#18233b;font-weight:700;font-size:17px;padding:14px;line-height:1.6;box-shadow:0 4px 0 #b8961a;font-family:var(--font-display);font-weight:400;transition:transform .08s}
+.cta:active{transform:translateY(3px);box-shadow:0 1px 0 #b8961a}
+.ht-sub{width:100%;border-radius:14px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.55);color:#fff;font-weight:700;padding:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:8px}
+.stat{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:16px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.stat .v{font-family:var(--font-display);font-size:24px;line-height:1.1}
+.stat .v small{font-size:12px;margin-left:2px;font-family:var(--font-body);font-weight:700}
+.stat .k{font-size:11px;font-weight:700;opacity:.9}
+.ring{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--mark) var(--p),rgba(255,255,255,.25) 0)}
+.ring span{width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--accent) 85%,#7a55e0);display:grid;place-items:center;font-family:var(--font-display);font-size:14px;line-height:1;color:#fff}
+
+/* ===== 見出し・パネル ===== */
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-left:6px solid var(--accent);padding-left:10px;margin-top:6px}
+.sec-h h2{font-size:20px}
+.sec-h span{font-size:12px;color:var(--muted);font-weight:700}
+.section-title{display:flex;align-items:baseline;gap:8px;border-left:6px solid var(--accent);padding-left:10px;font-family:var(--font-display);font-size:18px;margin-top:6px;line-height:1.4}
+.today,.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.today h2{font-size:19px;margin:10px 0 6px}
+.today p{color:var(--muted);font-size:14px;line-height:1.7}
+.notice{background:var(--accent-soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:12px 14px;font-size:14px;line-height:1.6;display:flex;gap:10px;align-items:center}
+.notice .big{font-size:24px}
+.pace input[type=date]{font:inherit;font-size:13px;color:var(--accent);border:2px solid var(--line);border-radius:10px;padding:2px 6px;background:var(--card)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.fe{display:none}
+
+/* ===== ボタン ===== */
+.btn{display:block;width:100%;font-weight:700;font-size:16px;border-radius:14px;padding:13px 16px;margin-top:14px;border:2px solid transparent;background:var(--accent);color:#fff;text-align:center;box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 60%,#000);transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.btn.ghost{background:var(--card);color:var(--accent);border-color:var(--accent);box-shadow:0 3px 0 var(--line)}
+.btn.small{padding:9px;font-size:14px;margin-top:8px}
+.btn[disabled]{opacity:.5}
+.reveal{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline}
+.done-box{text-align:center;padding:6px 0}
+.done-box .big{font-size:42px}
+
+/* ===== 今日やること ===== */
+.todo{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.todo:last-child{border-bottom:0}
+.todo .no{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-family:var(--font-display);font-size:13px}
+.todo.done .no{background:var(--good)}
+.todo .tt{font-weight:700;line-height:1.45;font-size:15px}
+.todo .ts{font-size:12px;color:var(--muted)}
+.todo .go{border:2px solid var(--accent);color:var(--accent);background:var(--card);border-radius:12px;font-weight:700;padding:4px 12px;font-size:14px;box-shadow:0 2px 0 var(--line);white-space:nowrap}
+.todo.done .go{border-color:var(--good);color:var(--good)}
+
+/* ===== 練習メニュー（タイル） ===== */
+.grp-h{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;margin-top:4px}
+.grp-h .n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-family:var(--font-display);font-size:14px}
+.grp-h b{font-family:var(--font-display);font-weight:400;font-size:17px;display:block;line-height:1.3}
+.grp-h small{font-size:12px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line);border-radius:18px;background:var(--card);padding:12px;box-shadow:0 3px 0 var(--line);min-height:104px;transition:transform .08s;color:var(--ink)}
+.tile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.tile-ic{width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-size:17px;margin-bottom:6px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.tile b{font-size:16px;line-height:1.3}
+.tile-sub{font-size:12px;color:var(--muted);line-height:1.5}
+.tile-meta{font-size:11px;color:var(--muted);margin-top:auto;padding-top:4px;font-weight:700}
+.tile .bar{margin-top:6px;width:100%}
+
+/* ===== 一覧 ===== */
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;color:var(--ink);width:100%;box-shadow:0 3px 0 var(--line);transition:transform .08s}
+.row:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.row .n{width:34px;height:34px;border-radius:10px;color:#fff;font-family:var(--font-display);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.row .t{font-size:15px;font-weight:700;line-height:1.4}
+.row .c{font-size:12px;color:var(--muted)}
+details.grp,.cat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+details.grp summary,.cat summary{font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+details.grp summary::-webkit-details-marker,.cat summary::-webkit-details-marker{display:none}
+details.grp .list{margin-top:10px}
+.cats{display:flex;flex-direction:column;gap:8px}
+.cat .h{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:6px}
+.cat .h span{color:var(--muted);font-weight:700;font-size:13px}
+.mini,.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.mini i,.bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .5s}
+
+/* ===== マップ ===== */
+.weeks{display:flex;flex-direction:column;gap:12px}
+.week{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.week-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.week-h b{font-family:var(--font-display);font-weight:400;font-size:16px}
+.week-h span{font-size:12px;color:var(--muted);font-weight:700}
+.dots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.dot{aspect-ratio:1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:14px;background:var(--card);color:var(--muted);border:2px solid var(--line);box-shadow:0 2px 0 var(--line)}
+.dot.done{color:#fff;border-color:transparent;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.dot.open{border-color:var(--ink);color:var(--ink);background:var(--mark)}
+
+/* ===== レッスン画面 ===== */
+.lesson-top{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(8px + env(safe-area-inset-top)) 0 8px}
+.close{border:2px solid var(--accent);border-radius:12px;background:var(--card);color:var(--accent);font-weight:700;font-size:14px;padding:6px 12px;box-shadow:0 2px 0 var(--accent);white-space:nowrap}
+.steps{flex:1;display:flex;gap:4px}
+.steps i{flex:1;height:10px;border-radius:99px;background:var(--line);cursor:pointer}
+.steps i.on{background:var(--accent)}
+.slide{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 18px;min-height:52vh;box-shadow:var(--shadow);animation:in .3s ease-out}
+@keyframes in{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slide .kicker{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.slide h3{font-size:21px;line-height:1.45;margin-bottom:14px}
+.slide p,.slide li{font-size:16px;line-height:1.85}
+.slide ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.slide li{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.slide li b,.slide p b{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit}
+.emoji{font-size:50px;margin:4px 0 8px}
+.voice{background:var(--accent-soft);border-radius:16px;padding:14px 16px;margin-top:6px}
+.voice b{display:block;font-size:13px;color:var(--accent);margin-bottom:6px;background:none}
+.opts{display:grid;gap:10px;margin-top:6px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;line-height:1.5;font-size:16px;color:var(--ink);box-shadow:0 3px 0 var(--line);transition:transform .08s}
+.opt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.opt.ok{border-color:var(--good);background:var(--good-soft);box-shadow:0 3px 0 var(--good);animation:pop .35s ease-out}
+.opt.ng{border-color:var(--bad);background:var(--bad-soft);box-shadow:0 3px 0 var(--bad);animation:shake .35s}
+@keyframes pop{40%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.explain{margin-top:12px;padding:14px;border-radius:14px;background:var(--paper);border:2px solid var(--line);font-size:15px;line-height:1.75}
+.fb{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:start}
+.fb .mascot{width:56px;height:60px}
+.fin{text-align:center}
+.fin .big{font-size:60px;margin:16px 0 4px}
+.xp{display:inline-block;margin-top:10px;background:var(--mark);color:#18233b;font-family:var(--font-display);padding:4px 14px;border-radius:99px;box-shadow:0 2px 0 #b8961a}
+pre.code{background:#18233b;color:#e8edf7;border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre;margin:6px 0 14px}
+pre.code.sec{background:var(--paper);color:var(--ink);border:2px solid var(--line);white-space:pre-wrap;font-family:inherit;font-size:14px}
+.navrow{display:flex;gap:8px;margin-top:14px}
+.navrow .btn{margin-top:0}
+
+/* ===== 下のタブ ===== */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:2px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.tabs .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;font-size:11px;font-weight:700;color:var(--muted);border-radius:12px;white-space:nowrap;letter-spacing:-.02em}
+.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+.note{font-size:12px;color:var(--muted);text-align:center;line-height:1.7}
+.confetti{position:fixed;top:-10px;width:8px;height:14px;border-radius:2px;z-index:99;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.3}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="home" class="wrap">
+
+  <div id="tab-today" class="wrap" style="padding:0;gap:16px">
+    <section class="home-top">
+      <div class="ht-head"><h1>金融SE<small>1日5分ドリル</small></h1>
+        <div class="chips"><span class="chip">⭐ <span id="xp">0</span> XP</span><span class="chip" id="lvChip">Lv.1</span></div></div>
+      <div class="hero"><div id="mascotBox"></div><div class="bubble" id="bubble"></div></div>
+      <button class="cta" id="ctaBtn"></button>
+      <button class="ht-sub" id="rvBtn"></button>
+      <div class="stats">
+        <div class="stat"><div class="v" id="stDone">0<small>/120</small></div><div class="k">学んだレッスン</div></div>
+        <div class="stat"><div class="v"><span id="streak">0</span><small>日</small></div><div class="k">連続学習</div></div>
+        <div class="stat"><div class="ring" id="lvRing" style="--p:0%"><span id="lvNum">1</span></div><div class="k" id="lvName">ビギナー</div></div>
+      </div>
+    </section>
+
+    <div class="notice pace" id="pace"></div>
+
+    <div class="sec-h"><h2>今日やること</h2><span id="todayLabel">毎日少しずつ</span></div>
+    <div class="panel" id="todayCard"></div>
+
+    <div class="sec-h"><h2>練習メニュー</h2><span>やりたいことを選ぶ</span></div>
+    <div id="menu" style="display:flex;flex-direction:column;gap:12px"></div>
+
+    <div class="sec-h"><h2>特集</h2><span>いつでも読める</span></div>
+    <div class="panel" id="featCard"></div>
+    <p class="note" id="saveNote">進み具合はこの端末に保存されます。</p>
+  </div>
+
+  <div id="tab-map" class="hidden" style="display:flex;flex-direction:column;gap:14px">
+    <div class="sec-h"><h2>レッスン</h2><span>120レッスン・12分野</span></div>
+    <p class="muted" style="font-size:14px">分野をタップすると一覧が開きます。どれからでも読めます。</p>
+    <div class="cats" id="cats"></div>
+    <div class="sec-h"><h2>レッスンマップ</h2><span>おすすめ順</span></div>
+    <div class="weeks" id="weeks"></div>
+  </div>
+
+  <div id="tab-kb" class="hidden" style="display:flex;flex-direction:column;gap:14px">
+    <div class="sec-h"><h2>科目B</h2><span>解説 → 例題 → 練習</span></div>
+    <div class="panel" id="kbCard"></div>
+    <div class="sec-h"><h2>テーマ別</h2><span>10テーマ・30問</span></div>
+    <div class="list" id="kbList"></div>
+  </div>
+
+  <div id="tab-mt" class="hidden" style="display:flex;flex-direction:column;gap:14px">
+    <div class="sec-h"><h2>計算</h2><span>金融の算数・情報処理の数学</span></div>
+    <div class="panel" id="mtCard"></div>
+    <div class="sec-h"><h2>すべてのレッスン</h2><span>どれからでも</span></div>
+    <div class="list" id="mtList"></div>
+  </div>
+
+  <div id="tab-sk" class="hidden" style="display:flex;flex-direction:column;gap:14px">
+    <div class="sec-h"><h2>今週のミッション</h2><span>1つずつ</span></div>
+    <div class="panel" id="msCard"></div>
+    <div class="sec-h"><h2>仕事術</h2><span>9テーマ・54レッスン</span></div>
+    <div class="panel" id="skCard"></div>
+    <div class="list" id="skList"></div>
+  </div>
+
+  <div id="tab-review" class="hidden" style="display:flex;flex-direction:column;gap:14px">
+    <div class="sec-h"><h2>復習クイズ</h2><span>ランダム3問</span></div>
+    <div class="panel" id="reviewCard"></div>
+    <div class="sec-h"><h2>読み返す</h2><span>終えたレッスン</span></div>
+    <div class="list" id="doneList"></div>
+  </div>
+</div>
+
+<!-- LESSON -->
+<div id="lesson" class="hidden wrap" style="padding-top:0;gap:12px">
+  <div class="lesson-top">
+    <button class="close" id="closeBtn" aria-label="閉じる">← もどる</button>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div id="slideWrap"></div>
+  <div class="navrow">
+    <button class="btn ghost" id="backBtn" style="flex:0 0 32%">← 前へ</button>
+    <button class="btn" id="nextBtn">次へ</button>
+  </div>
+</div>
+
+<nav class="tabs" id="tabbar" aria-label="メニュー"><div class="in">
+  <button data-tab="today" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>ホーム</button>
+  <button data-tab="map"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>レッスン</button>
+  <button data-tab="mt"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>計算</button>
+  <button data-tab="kb"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></svg>科目B</button>
+  <button data-tab="sk"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg>仕事術</button>
+  <button data-tab="review"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>復習</button>
+</div></nav>
+
+<script>
+/* ============ カリキュラム ============ */
+/* 12分野 × 10レッスン。各分野の配列は「やさしい順」。 */
+const CATS = [
+ {name:"銀行業務",color:"#1f5eff",e:"🏦"},
+ {name:"証券・保険・カード",color:"#7a4dff",e:"📈"},
+ {name:"開発プロセス",color:"#0e9aa7",e:"🛠"},
+ {name:"プログラミング",color:"#d64545",e:"💻"},
+ {name:"データベース",color:"#e8a21a",e:"🗃"},
+ {name:"ネットワーク",color:"#1a9f6b",e:"🌐"},
+ {name:"インフラ・運用",color:"#e0559a",e:"🖥"},
+ {name:"クラウド・モダン開発",color:"#4a6fa5",e:"☁️"},
+ {name:"セキュリティ",color:"#8a5a2b",e:"🔐"},
+ {name:"規制・事件に学ぶ",color:"#5b8c00",e:"⚖️"},
+ {name:"フィンテック・トレンド",color:"#c2410c",e:"🚀"},
+ {name:"社会人スキル",color:"#0891b2",e:"💼"},
+];
+
+const UNITS = [
+/* ===== 0 銀行業務 ===== */
+[
+{id:"b01",e:"🏦",t:"銀行の三大業務",h:"銀行は何で稼いでる？ 答えは3つの業務に集約されます。",
+ p:["<b>預金</b>：お客さんからお金を預かる（普通・定期・当座など）","<b>融資</b>：預かったお金を企業や個人に貸して利息を得る","<b>為替</b>：振込・送金など、現金を動かさずにお金を移動させる"],
+ v:"金融SEの仕事は、ほぼこの3つのどれかを支えるシステム。配属先の案件がどれに当たるかを意識すると理解が一気に進みます。",
+ q:"「振込」は三大業務のどれ？",o:["預金","融資","為替"],a:2,x:"振込・送金は「為替」業務。外国為替（円↔ドル）と区別して「内国為替」と呼ぶこともあります。"},
+{id:"b02",e:"🏢",t:"金融機関の種類",h:"「銀行」と一口に言っても、いろんな種類があります。",
+ p:["<b>メガバンク</b>：三菱UFJ・三井住友・みずほの3大グループ","<b>地方銀行</b>：地域に根ざした銀行。システムを複数行で共同利用することが多い","<b>信用金庫・信用組合</b>：会員・組合員の出資で成り立つ協同組織。営業地域が限られる","<b>ネット銀行</b>：店舗を持たず、アプリ・Web中心"],
+ v:"地銀・信金は「共同化システム」を使うことが多く、1つのシステムを何十もの金融機関が使います。関わる案件の規模感がつかめます。",
+ q:"会員の出資による協同組織で、営業地域が限られるのは？",o:["地方銀行","信用金庫","ネット銀行"],a:1,x:"信用金庫は会員の出資による協同組織の金融機関で、営業地域が法律で限られています。"},
+{id:"b03",e:"🧩",t:"勘定系・情報系・チャネル系",h:"銀行システムは大きく3層に分かれます。",
+ p:["<b>勘定系</b>：口座残高や取引を記録する心臓部。止まったら大ニュース","<b>情報系</b>：顧客分析や経営管理のためのデータを扱う","<b>チャネル系（対外系）</b>：ATM・ネットバンキング・他行との接続など入口部分"],
+ v:"勘定系は「1円もズレてはいけない・止まってはいけない」世界。だから設計もテストも慎重で、変更には時間がかかります。",
+ q:"口座残高を管理しているのは？",o:["情報系","勘定系","チャネル系"],a:1,x:"残高・入出金記録を持つのは勘定系。銀行の基幹（コア）システムとも呼ばれます。"},
+{id:"b04",e:"🐷",t:"預金の種類と預金保険",h:"預金にも性格の違いがあります。",
+ p:["<b>普通預金</b>：いつでも出し入れ自由","<b>定期預金</b>：期間を決めて預ける。原則途中で引き出さない代わりに金利が高め","<b>当座預金</b>：企業が手形・小切手の支払いに使う。<b>利息がつかない</b>","<b>預金保険</b>：銀行が破綻しても1人あたり元本1,000万円とその利息まで保護（決済用預金は全額）"],
+ v:"預金種目ごとに金利・利息計算・税金の扱いが違うので、勘定系の中でも預金種目コードはとても大事なキー項目です。",
+ q:"当座預金の特徴として正しいのは？",o:["金利が一番高い","利息がつかない","個人しか使えない"],a:1,x:"当座預金は決済用の口座で、利息はつきません。企業が手形・小切手の支払いに使います。"},
+{id:"b05",e:"🔁",t:"振込の裏側：全銀システム",h:"A銀行からB銀行への振込、どうやって届いてる？",
+ p:["銀行同士の振込データは<b>全銀システム</b>（全国銀行データ通信システム）を通る","1973年稼働。2025年12月時点で1営業日平均 約843万件・約17.5兆円の取引を処理","各銀行は全銀システムとつながる<b>中継コンピュータ（RC）</b>を持っている"],
+ v:"「自行内だけで完結しない」のが銀行システムの難しさ。外部接続の電文仕様書を読む機会は多いです。",
+ q:"他行への振込データが通るネットワークは？",o:["全銀システム","SWIFT","日銀ネット"],a:0,x:"国内の銀行間振込は全銀システム。SWIFTは主に海外送金、日銀ネットは銀行間の資金決済に使われます。"},
+{id:"b06",e:"📑",t:"融資の流れ",h:"お金を貸すまでには、たくさんのチェックがあります。",
+ p:["<b>申込</b>→<b>審査</b>（決算書・資金の使い道・返済能力）→<b>稟議</b>（社内で上席の承認）→<b>契約</b>→<b>実行</b>→<b>返済</b>","返せなくなったときに備えて<b>担保</b>（不動産など）や<b>保証</b>をとる","融資系システムには稟議ワークフロー、債権管理、延滞管理などがある"],
+ v:"「稟議（りんぎ）」は銀行だけでなくIT企業でもよく使う言葉。社内で承認をもらう手続きのことです。",
+ q:"融資を実行する前に、社内で上席の承認をとる手続きは？",o:["稟議","約定","オーソリ"],a:0,x:"稟議は、決裁権限を持つ上席に文書で承認を求める手続きです。"},
+{id:"b07",e:"🏛",t:"日銀ネットと決済の最終地点",h:"銀行同士の貸し借り、最後はどこで清算される？",
+ p:["各銀行は日本銀行に<b>当座預金</b>口座を持っている","全銀システムで集計した銀行間の貸し借りは、最終的に日銀当座預金の振替で決済される","このネットワークを<b>日銀ネット</b>と呼ぶ"],
+ v:"「為替データの流れ」と「お金（資金）の決済」は別もの、と分けて考えられると一目置かれます。",
+ q:"銀行間の最終的な資金決済はどこで行われる？",o:["各銀行の勘定系","日本銀行の当座預金","全銀システム内の口座"],a:1,x:"全銀システムが差額を計算し、最終的な資金の移動は日銀当座預金の振替で行われます。"},
+{id:"b08",e:"🧮",t:"金利と利息計算",h:"金融SEなら、利息の計算式は手で書けるようにしておきたい。",
+ p:["単利の基本：<b>元金 × 年利 × 日数 ÷ 365</b>","例：100万円を年0.5%で1年 → 5,000円（税引前）","<b>単利</b>は元金だけに、<b>複利</b>は利息にも利息がつく","利息の1円未満は<b>切り捨て</b>が一般的。預金の利息には税金もかかる"],
+ v:"金利が上がると、預金・ローンの金利改定や利息計算のシステム対応が一気に増えます。今まさにそういう時期です。",
+ q:"100万円を年1%・1年・単利で預けたときの利息（税引前）は？",o:["1,000円","10,000円","100,000円"],a:1,x:"1,000,000 × 0.01 × 365 ÷ 365 = 10,000円です。"},
+{id:"b09",e:"🌍",t:"海外送金とSWIFT",h:"海外へのお金は、どうやって届く？",
+ p:["海外送金の指図は<b>SWIFT</b>という国際的な金融メッセージ網で送られる","直接の取引がない銀行同士は、<b>コルレス銀行</b>（中継役の銀行）を経由する","電文形式は従来のMT形式から、国際標準<b>ISO 20022</b>への移行が進み、2025年11月にクロスボーダー送金のMT電文は廃止"],
+ v:"ISO 20022は項目が細かく構造化されていて、マネロン対策のチェックもしやすくなります。外為系の案件ではよく出てくる言葉です。",
+ q:"国際的な金融メッセージの新しい標準規格は？",o:["ISO 9001","ISO 20022","ISO 27001"],a:1,x:"ISO 20022が金融メッセージの国際標準です。9001は品質、27001は情報セキュリティの規格です。"},
+{id:"b10",e:"🔄",t:"全銀システム、初の全面刷新へ",h:"50年以上動いてきた全銀システムが作り直されるかもしれません。",
+ p:["2026年3月、全銀ネットが新しい決済システムの構想を発表。<b>2030年の稼働</b>をめざす","リアルタイムに着金を確認できる即時決済や、誤送金・詐欺を防ぐ<b>事前口座確認</b>などを検討","2026年度中に、実際に作るかどうかを最終判断する予定"],
+ v:"入社後、数年かけて関わるかもしれない一大プロジェクト。続報が出たらチェックしておきましょう。",
+ q:"全銀ネットが発表した新しい決済システムの稼働目標は？",o:["2027年","2030年","2040年"],a:1,x:"2030年の稼働をめざし、2026年度中に構築するかどうかを最終判断する計画です。"},
+],
+/* ===== 1 証券・保険・カード ===== */
+[
+{id:"s01",e:"📊",t:"株式・債券・投資信託",h:"金融商品の3大選手を押さえよう。",
+ p:["<b>株式</b>：会社の持ち分。値上がり益や配当を得る","<b>債券</b>：国や企業にお金を貸す証書。利息がもらえて、満期に元本が返ってくる","<b>投資信託</b>：多くの人から集めたお金をプロがまとめて運用。値段（<b>基準価額</b>）は1日1回決まる"],
+ v:"投信システムでは「基準価額の計算・公表に間に合わせる」ことが毎日の最重要ミッション。締め時刻に追われる世界です。",
+ q:"投資信託の1口あたりの値段を何という？",o:["株価","基準価額","額面"],a:1,x:"投資信託の値段は基準価額といい、原則1日1回算出されます。"},
+{id:"s02",e:"📈",t:"証券会社のシステム",h:"株の注文から受け取りまで、3つのステップがあります。",
+ p:["<b>発注</b>：お客さんの注文を受けて取引所へ送る","<b>約定</b>：売りと買いがマッチして取引が成立","<b>受渡し（決済）</b>：日本株は原則、約定日から2営業日後に株とお金を交換（T+2）"],
+ v:"証券系はスピード勝負。ミリ秒単位の性能要件が出てくることもあります。",
+ q:"取引が成立することを何という？",o:["発注","約定","受渡し"],a:1,x:"売買が成立することを「約定（やくじょう）」と言います。読み方も覚えておきましょう。"},
+{id:"s03",e:"💳",t:"保険・カードの世界",h:"金融SEの配属先は銀行・証券だけじゃありません。",
+ p:["<b>保険</b>：契約管理・保険料計算・保険金支払いのシステム。契約期間が数十年と長い","<b>クレジットカード</b>：オーソリ（与信確認）→売上確定→請求の流れ","<b>決済サービス</b>：QR決済・電子マネー・送金アプリなども金融の仲間"],
+ v:"どの業態でも「お金と契約を正確に記録し続ける」のは共通。業態が変わっても基礎は活きます。",
+ q:"カード決済で「この取引を通していいか」を確認する処理は？",o:["オーソリ","約定","バッチ"],a:0,x:"オーソリ（Authorization）は利用枠や不正利用をチェックして、取引を承認するかを判断する処理です。"},
+{id:"s04",e:"🏟",t:"東証と取引時間",h:"日本の株式市場の中心、東京証券取引所。",
+ p:["市場区分は<b>プライム・スタンダード・グロース</b>の3つ（2022年4月〜）","取引時間は前場 9:00〜11:30、後場 12:30〜<b>15:30</b>（2024年11月に15:00から延長）","売買システムの名前は<b>arrowhead（アローヘッド）</b>"],
+ v:"取引時間が30分延びただけでも、証券会社や関連システムでは夜間処理の時間が圧迫され、大きな改修が必要になりました。",
+ q:"2024年11月から、東証の取引終了時刻は何時になった？",o:["15:00","15:30","17:00"],a:1,x:"2024年11月5日から、後場の終了時刻が15:00から15:30に延長されました。"},
+{id:"s05",e:"🌱",t:"新NISAとシステム",h:"投資ブームの立役者、NISA。",
+ p:["2024年から<b>新NISA</b>。運用益が非課税になる制度","<b>つみたて投資枠</b> 年120万円＋<b>成長投資枠</b> 年240万円","生涯の非課税限度額は<b>1,800万円</b>。非課税期間は無期限"],
+ v:"証券会社のシステムでは「枠をいくら使ったか」を正確に管理する必要があります。制度改正のたびにシステム改修が発生します。",
+ q:"新NISAの生涯非課税限度額は？",o:["800万円","1,200万円","1,800万円"],a:2,x:"新NISAの生涯非課税限度額は1,800万円（うち成長投資枠は1,200万円まで）です。"},
+{id:"s06",e:"⏱",t:"証券決済とT+1",h:"株の売買が成立してから、決済まであと何日？",
+ p:["株券は2009年に電子化。株の持ち主の記録は<b>証券保管振替機構（ほふり）</b>で管理","日本株は2019年にT+3からT+2へ短縮","米国は2024年5月に<b>T+1</b>へ移行。日本でもT+1化に向けた実務的な検討が始まっている"],
+ v:"決済期間が1日縮むと、夜間バッチや照合の時間がぎゅっと短くなります。実現すれば証券システム全体に関わる大改修です。",
+ q:"2024年5月に株式決済をT+1に移行した国は？",o:["日本","米国","中国"],a:1,x:"米国は2024年5月にT+2からT+1へ移行しました。欧州なども移行を予定しています。"},
+{id:"s07",e:"🛡",t:"保険の仕組み",h:"保険料はどうやって決まる？",
+ p:["<b>第一分野</b>：生命保険（死亡保障など）　<b>第二分野</b>：損害保険（自動車・火災など）","<b>第三分野</b>：医療保険・がん保険など、どちらにも当てはまらないもの","保険料は予定死亡率・予定利率などをもとに計算。専門家は<b>アクチュアリー</b>"],
+ v:"保険は数十年続く契約を管理するので、30年前の商品のルールが今もシステムに残っていることもあります。",
+ q:"医療保険やがん保険は第何分野？",o:["第一分野","第二分野","第三分野"],a:2,x:"医療保険・がん保険・介護保険などは第三分野と呼ばれます。"},
+{id:"s08",e:"🔄",t:"クレジットカードの4者モデル",h:"カードで払ったお金はどう流れる？",
+ p:["<b>会員</b>（カードを使う人）と<b>イシュアー</b>（カード発行会社）","<b>加盟店</b>（お店）と<b>アクワイアラー</b>（加盟店と契約・管理する会社）","間をVisa・Mastercard・JCBなどの<b>国際ブランド</b>のネットワークがつなぐ"],
+ v:"同じ「カード会社」でも、イシュアー側の案件かアクワイアラー側の案件かで、扱うシステムがまったく違います。",
+ q:"お店（加盟店）と契約し、管理する会社は？",o:["イシュアー","アクワイアラー","国際ブランド"],a:1,x:"加盟店と契約・管理するのがアクワイアラー、カードを発行するのがイシュアーです。"},
+{id:"s09",e:"🔏",t:"カード情報を守るルール",h:"カード番号はもっとも狙われる情報の一つ。",
+ p:["カード情報保護の国際基準が<b>PCI DSS</b>","加盟店はカード情報を持たない<b>非保持化</b>（トークン化など）が基本","ECでは本人認証の<b>EMV 3-Dセキュア</b>導入が、2025年3月末までに全EC加盟店に求められた"],
+ v:"カード番号を含むデータは、テスト環境でも本物を使わないのが鉄則。ダミーデータの作り方にもルールがあります。",
+ q:"カード情報保護の国際的なセキュリティ基準は？",o:["PCI DSS","ISO 9001","JIS Q 15001"],a:0,x:"PCI DSSは国際ブランド5社が策定したカード情報保護の基準です。"},
+{id:"s10",e:"🚨",t:"証券口座乗っ取り事件（2025年）",h:"2025年、証券業界を揺るがした事件がありました。",
+ p:["偽サイトに誘導する<b>フィッシング</b>などでIDとパスワードが盗まれ、口座が乗っ取られた","2025年1〜5月で不正取引5,958件、不正売買額は約5,240億円（金融庁）","対策として、各社がログイン時の<b>多要素認証</b>やパスキーを必須にした"],
+ v:"「パスワードだけ」の認証の限界がはっきりした事件。認証まわりの改修案件は今後も続きます。",
+ q:"この事件を受けて各社で必須化が進んだ対策は？",o:["パスワードの文字数を減らす","多要素認証","ログインの廃止"],a:1,x:"日本証券業協会もガイドラインを改正し、フィッシングに強い多要素認証の実装・必須化を求めました。"},
+],
+/* ===== 2 開発プロセス ===== */
+[
+{id:"d01",e:"🌊",t:"ウォーターフォールとV字モデル",h:"金融システムの開発は、今も「上から下へ」が主流。",
+ p:["<b>ウォーターフォール</b>：要件定義→設計→製造→テストを順番に進める","<b>V字モデル</b>：左側の各設計工程と、右側のテスト工程が対になる","金融では品質重視のため、今もウォーターフォールの案件が多い"],
+ v:"新人はまずテスト工程に入ることが多いです。どの設計書に対応するテストかを意識しましょう。",
+ q:"V字モデルで「基本設計」と対になるテストは？",o:["単体テスト","結合テスト","受入テスト"],a:1,x:"一般的に、詳細設計↔単体テスト、基本設計↔結合テスト、要件定義↔総合・受入テストが対になります。"},
+{id:"d02",e:"📝",t:"要件定義と設計",h:"「何を作るか」と「どう作るか」は別の工程です。",
+ p:["<b>要件定義</b>：お客さんがやりたいことを整理・合意する","<b>基本設計（外部設計）</b>：画面・帳票・外部とのやりとりなど“見える部分”を決める","<b>詳細設計（内部設計）</b>：プログラムの中身やロジックを決める"],
+ v:"上流になるほど手戻りコストが大きい。要件の曖昧さを見つけて質問できる人は重宝されます。",
+ q:"画面レイアウトを決めるのは主にどの工程？",o:["要件定義","基本設計","詳細設計"],a:1,x:"利用者から見える画面・帳票などは基本設計（外部設計）で決めます。"},
+{id:"d03",e:"👥",t:"人月と見積もり",h:"「この案件、何人月？」と聞かれたら。",
+ p:["<b>人月</b>：1人が1か月で行う作業量の単位","見積もり手法：過去案件と比べる<b>類推法</b>、作業を積み上げる<b>ボトムアップ</b>、機能の数から出す<b>ファンクションポイント法</b>","遅れているプロジェクトに人を足すと、さらに遅れることがある（<b>ブルックスの法則</b>）"],
+ v:"新人のうちから「この作業は何時間かかったか」を記録しておくと、見積もり力がぐんと伸びます。",
+ q:"3人で2か月かかる作業は何人月？",o:["5人月","6人月","1.5人月"],a:1,x:"3人 × 2か月 = 6人月です。"},
+{id:"d04",e:"🧪",t:"テスト工程",h:"新人が最初に任されがちな、とても大事な仕事。",
+ p:["<b>単体テスト</b>：プログラム1本ずつを確認","<b>結合テスト</b>：複数のプログラムや機能をつないで確認","<b>総合テスト・受入テスト（UAT）</b>：システム全体、最後はお客さん自身が確認"],
+ v:"テスト仕様書・エビデンス（画面キャプチャなど）の作り方は会社ごとにルールあり。最初に先輩に型を聞くのが正解です。",
+ q:"お客さん自身が行う最終確認のテストは？",o:["単体テスト","結合テスト","受入テスト"],a:2,x:"受入テスト（UAT：User Acceptance Test）はお客さん側が「これで受け取ってOKか」を確認します。"},
+{id:"d05",e:"🗂",t:"WBSとスケジュール",h:"大きな仕事は、小さく分けると見えてくる。",
+ p:["<b>WBS</b>：作業を細かく分解した一覧","<b>ガントチャート</b>：作業を横棒で並べた日程表","<b>クリティカルパス</b>：1日でも遅れると全体が遅れる作業の流れ","<b>マイルストーン</b>：工程の節目（設計完了、テスト開始など）"],
+ v:"自分の作業がクリティカルパス上にあるかどうかを知っておくと、遅れそうなときに「すぐ相談すべきか」が判断できます。",
+ q:"遅れるとプロジェクト全体が遅れる作業の流れを何という？",o:["マイルストーン","クリティカルパス","バッファ"],a:1,x:"クリティカルパス上の作業に余裕はありません。遅れはそのまま全体の遅れになります。"},
+{id:"d06",e:"📋",t:"課題管理表とQA表",h:"「言った・言わない」を防ぐ2つの表。",
+ p:["<b>課題管理表</b>：課題の内容・担当・期限・状況（未着手／対応中／完了）を一覧で管理","<b>QA表</b>：お客さんへの質問と回答を記録","決まったことは必ず文書に残し、仕様変更は<b>変更管理</b>の手続きで扱う"],
+ v:"QA表に質問を書くときは「何が分からないか」「選択肢A/Bどちらか」の形にすると、早く正確な回答がもらえます。",
+ q:"お客さんへの質問と回答を記録する表は？",o:["WBS","QA表","ガントチャート"],a:1,x:"QA表で質問と回答を記録しておけば、後で仕様の根拠を確認できます。"},
+{id:"d07",e:"🔍",t:"レビューの受け方・し方",h:"レビューは品質を上げる一番安いテスト。",
+ p:["設計書やコードを他の人が確認して、早い段階で誤りを見つける","役割や手順を決めて厳密に行うのが<b>インスペクション</b>、作成者が説明しながら進めるのが<b>ウォークスルー</b>","指摘は「人」ではなく「成果物」に対して行う"],
+ v:"レビュー指摘は成長のチャンス。同じ指摘を2回受けないよう、自分用チェックリストにまとめておきましょう。",
+ q:"役割と手順を決めて行う、厳密なレビュー手法は？",o:["インスペクション","ウォークスルー","ペアプロ"],a:0,x:"インスペクションは司会役・記録係などの役割を決めて行う、形式的なレビューです。"},
+{id:"d08",e:"📉",t:"品質を数字で見る",h:"「品質が良い」をどう説明する？",
+ p:["<b>バグ密度</b>：1,000行（1KLOC）あたりのバグ件数","<b>テスト密度</b>：1KLOCあたりのテスト項目数","<b>信頼度成長曲線</b>：見つかったバグ数の累計がなだらかに収束していれば品質が安定してきたサイン","バグが少なすぎるのも「テストが甘いのでは？」と疑う"],
+ v:"金融の品質報告では、こうした数字を基準値と比べて説明します。数字の意味を知っていると会議の話がわかるようになります。",
+ q:"1,000行あたりのバグ件数を表す指標は？",o:["テスト密度","バグ密度","稼働率"],a:1,x:"バグ密度は、規模あたりにどれだけバグがあったかを示す指標です。"},
+{id:"d09",e:"🔁",t:"アジャイルとスクラム",h:"短いサイクルで作って直す、もう一つの開発スタイル。",
+ p:["<b>スクラム</b>：1〜4週間の<b>スプリント</b>を繰り返して少しずつ作る","<b>プロダクトバックログ</b>：やりたいことの優先順位つき一覧","毎日の短い打ち合わせ（<b>デイリースクラム</b>）と、振り返り（<b>レトロスペクティブ</b>）","金融でもスマホアプリやネットバンキングでは採用が広がっている"],
+ v:"勘定系はウォーターフォール、アプリはアジャイル、と混在するのが今の金融。両方の言葉を知っておくと便利です。",
+ q:"スクラムで繰り返す短い開発期間の単位は？",o:["フェーズ","スプリント","マイルストーン"],a:1,x:"スクラムでは1〜4週間程度のスプリントを繰り返して開発を進めます。"},
+{id:"d10",e:"🚀",t:"本番リリースと移行判定",h:"いよいよ本番。でもその前に…",
+ p:["本番と同じ手順で練習する<b>移行リハーサル</b>を何度も行う","<b>移行判定会議</b>で、進める（Go）か止める（No-Go）かを決める","問題が起きたときに元の状態へ戻す<b>切り戻し（フォールバック）</b>計画を必ず用意する","金融では、影響の少ない連休中に大規模移行を行うことが多い"],
+ v:"大型連休に出勤…は金融SEあるある。そのぶん、リリースが成功したときの達成感は格別です。",
+ q:"問題が起きたとき、元のシステムに戻す計画を何という？",o:["切り戻し","ロールアウト","デプロイ"],a:0,x:"切り戻し（フォールバック）計画がないままのリリースは、金融ではまず許されません。"},
+],
+/* ===== 3 プログラミング ===== */
+[
+{id:"p01",e:"🔤",t:"プログラムの3つの基本",h:"どんな言語でも、骨組みはこの3つです。",
+ p:["<b>変数</b>：値を入れておく箱（例：残高 = 50000）","<b>条件分岐（if）</b>：条件によって処理を変える（残高 ≧ 引出額なら引き出す）","<b>繰り返し（for / while）</b>：同じ処理を何度も行う（全口座の利息を計算する）"],
+ v:"基本情報技術者試験の科目Bでも、この3つを組み合わせた疑似言語のプログラムが出題されます。",
+ q:"同じ処理を繰り返す構文は？",o:["if","for / while","変数"],a:1,x:"for文やwhile文で繰り返し処理を書きます。"},
+{id:"p02",e:"🖥",t:"メインフレームとCOBOL",h:"古い？ いえ、今も金融の現役選手です。",
+ p:["多くの銀行の勘定系は<b>メインフレーム</b>（大型汎用機）で動いてきた","主な言語は<b>COBOL</b>。事務処理・計算に強い","最近はJavaやオープン系・クラウドへの移行（マイグレーション）案件も増えている"],
+ v:"配属でCOBOLになっても大丈夫。業務知識が身につくし、移行案件では新旧両方わかる人が貴重です。",
+ q:"銀行の勘定系で長く使われてきた言語は？",o:["Python","COBOL","Swift"],a:1,x:"COBOLは事務処理向けの言語で、金融機関の基幹系で長く使われています。"},
+{id:"p03",e:"☕",t:"Java入門",h:"金融のオープン系システムで定番の言語。",
+ p:["型（数値・文字列など）を厳密に宣言する、安全志向の言語","<b>JVM</b>（Java仮想マシン）の上で動くので、OSを選ばない","フレームワークの<b>Spring</b>を使った業務システムが多い"],
+ v:"研修でJavaを学ぶ会社は多いです。「変数・if・for・クラス」まで触っておくと、現場に出てからかなり楽になります。",
+ q:"Javaプログラムを動かす仮想マシンは？",o:["JVM","VM Ware","JIT"],a:0,x:"JavaはJVM（Java Virtual Machine）上で動くため、OSに依存せず実行できます。"},
+{id:"p04",e:"🧱",t:"オブジェクト指向",h:"「口座」をプログラムで表すと？",
+ p:["<b>クラス</b>は設計図、<b>インスタンス</b>は設計図から作った実物（口座クラス → Aさんの口座）","<b>カプセル化</b>：残高を外から直接書き換えさせず、入金・出金メソッドだけ許す","<b>継承</b>：共通部分を親クラスにまとめる　<b>ポリモーフィズム</b>：同じ命令で種類ごとに違う動きをする"],
+ v:"「残高を勝手に書き換えられない」設計は、まさに金融システムの考え方そのものです。",
+ q:"データを隠し、決められた操作だけを許す考え方は？",o:["継承","カプセル化","ポリモーフィズム"],a:1,x:"カプセル化によって、データの不正な変更を防げます。"},
+{id:"p05",e:"✂️",t:"端数処理と小数のワナ",h:"1円のズレも許されない世界の、計算の注意点。",
+ p:["<b>四捨五入・切り捨て・切り上げ</b>のどれを使うかは仕様で決まっている","<b>銀行丸め（偶数丸め）</b>：ちょうど0.5のとき偶数側に丸める方式もある","<b>0.1 + 0.2 ≠ 0.3</b>：コンピュータの浮動小数点は誤差が出る","金額はJavaなら<b>BigDecimal</b>、または円単位の整数で扱う"],
+ v:"「なぜか1円合わない」の原因は、だいたい端数処理か小数の誤差。テストでは境界値（0.5ちょうど）を必ず試します。",
+ q:"金額計算で使うのを避けるべきデータ型は？",o:["整数（long）","BigDecimal","浮動小数点（double）"],a:2,x:"doubleなどの浮動小数点は2進数で近似するため誤差が出ます。金額計算には向きません。"},
+{id:"p06",e:"📅",t:"日付と営業日",h:"金融システムは「カレンダー」がとても大事。",
+ p:["銀行の休業日は<b>土日・祝日・12月31日〜1月3日</b>","振込予約日が休日なら<b>翌営業日</b>に処理するなどのルールがある","月末日（2月は28日か29日か）、うるう年もバグの温床"],
+ v:"日付のテストでは「月末・年末年始・うるう日・連休明け」は必ず入れる、と覚えておきましょう。",
+ q:"次のうち、銀行の休業日ではないのはどれ？（土日でない場合）",o:["12月30日","12月31日","1月2日"],a:0,x:"銀行は12月31日〜1月3日が休業日。12月30日は営業日（いわゆる仕事納め）です。"},
+{id:"p07",e:"🈂️",t:"文字コードと全角・半角",h:"金融の現場で地味に大事な「文字」の話。",
+ p:["主な文字コード：<b>UTF-8</b>、<b>Shift_JIS</b>、メインフレームの<b>EBCDIC</b>","振込の受取人名は<b>半角カナ</b>で扱うのが基本","「髙」「﨑」などの<b>外字・異体字</b>は文字化けの原因になりやすい"],
+ v:"システム間連携で文字化けしたら、まず「どの文字コードで出して、どの文字コードで読んだか」を確認しましょう。",
+ q:"メインフレームで使われてきた文字コードは？",o:["UTF-8","EBCDIC","ASCII"],a:1,x:"IBM系などのメインフレームではEBCDICが使われてきました。"},
+{id:"p08",e:"⚠️",t:"例外処理とログ",h:"エラーは「起きる前提」で作る。",
+ p:["<b>例外処理（try-catch）</b>でエラーを捕まえて、適切に処理する","エラーを<b>握りつぶさない</b>（何もせず無視するのは厳禁）","ログには重要度（ERROR / WARN / INFO / DEBUG）がある","ログに<b>個人情報やパスワードを出さない</b>"],
+ v:"障害調査はログが命。「この処理で何が起きたか後から追えるか？」を意識してログを書くと褒められます。",
+ q:"プログラムで発生したエラーを捕まえて処理する仕組みは？",o:["例外処理","正規化","コンパイル"],a:0,x:"try-catchなどの例外処理で、エラー時の動きを決めておきます。"},
+{id:"p09",e:"🌳",t:"Gitでバージョン管理",h:"「どこを誰がいつ変えたか」を残す仕組み。",
+ p:["<b>リポジトリ</b>：ソースコードの保管場所","<b>commit</b>：変更を記録する　<b>branch</b>：作業用に枝分かれする　<b>merge</b>：枝を合流させる","<b>プルリクエスト</b>：変更をレビューしてもらってから取り込む"],
+ v:"金融の現場ではSubversionなど別のツールのこともありますが、考え方は同じ。Gitを触っておけば応用が効きます。",
+ q:"Gitで変更内容を記録する操作は？",o:["commit","clone","fetch"],a:0,x:"commitで変更を記録し、履歴として残します。"},
+{id:"p10",e:"🧠",t:"アルゴリズムの基本",h:"同じ結果でも、やり方で速さが大きく変わる。",
+ p:["<b>線形探索</b>：先頭から順に探す（データ数nに比例）","<b>二分探索</b>：並んだデータを半分ずつ絞る（とても速い）","<b>ソート（整列）</b>：バブルソート、クイックソートなど","速さの目安を<b>計算量</b>（O(n)、O(log n)など）で表す"],
+ v:"基本情報技術者試験の科目Bはアルゴリズムが中心。1日1問ずつ過去問を解くのがおすすめです。",
+ q:"整列済みのデータを、半分ずつ絞り込んで探す方法は？",o:["線形探索","二分探索","バブルソート"],a:1,x:"二分探索は、データが並んでいることを前提に、範囲を半分ずつ狭めて探します。"},
+],
+/* ===== 4 データベース ===== */
+[
+{id:"db01",e:"🗃",t:"データベースとSQL",h:"金融データはほぼすべてDBに入っています。",
+ p:["データは<b>テーブル</b>（表）で管理。行＝1件、列＝項目","<b>SELECT</b>（取得）・<b>INSERT</b>（追加）・<b>UPDATE</b>（更新）・<b>DELETE</b>（削除）が基本","例：SELECT 残高 FROM 口座 WHERE 口座番号 = '1234567';"],
+ v:"テストデータ作成や調査でSQLは毎日のように使います。SELECTが書けるだけで仕事が早くなります。",
+ q:"データを取得するSQL文は？",o:["INSERT","SELECT","UPDATE"],a:1,x:"SELECTで取得、INSERTで追加、UPDATEで更新、DELETEで削除です。"},
+{id:"db02",e:"🔗",t:"テーブルを結合する（JOIN）",h:"顧客テーブルと口座テーブルをつなげたい。",
+ p:["<b>JOIN</b>で複数のテーブルを共通の列でつなぐ","<b>INNER JOIN</b>：両方にデータがある行だけ","<b>LEFT JOIN</b>：左のテーブルの行は全部残す（相手がなければ空）"],
+ v:"「口座を持っていない顧客も一覧に出したい」ならLEFT JOIN。どちらを使うかで件数が変わるので要注意です。",
+ q:"左のテーブルの行をすべて残す結合は？",o:["INNER JOIN","LEFT JOIN","CROSS JOIN"],a:1,x:"LEFT JOINは左側の行をすべて残し、右側に該当がなければNULLになります。"},
+{id:"db03",e:"⚖️",t:"トランザクションとACID",h:"「引き落としたのに入金されない」を防ぐ仕組み。",
+ p:["<b>トランザクション</b>：複数の処理を“ひとまとまり”として扱う","途中で失敗したら全部取り消す（<b>ロールバック</b>）、成功したら確定（<b>コミット</b>）","性質の頭文字が<b>ACID</b>：原子性・一貫性・独立性・永続性"],
+ v:"振込で「A口座から引く」「B口座に足す」が片方だけ成功したら大事故。金融SEには必須の考え方です。",
+ q:"処理の途中でエラーが起きたとき、全体を元に戻すことを何という？",o:["コミット","ロールバック","デプロイ"],a:1,x:"ロールバックで処理前の状態に戻します。成功時に確定させるのがコミットです。"},
+{id:"db04",e:"➕",t:"集計（GROUP BY）",h:"「支店ごとの預金残高合計」を出してみよう。",
+ p:["集計関数：<b>SUM</b>（合計）・<b>COUNT</b>（件数）・<b>AVG</b>（平均）・<b>MAX/MIN</b>","<b>GROUP BY</b>で、グループごとに集計する","<b>HAVING</b>で、集計した結果に条件をつける（例：合計が1億円以上の支店）"],
+ v:"WHEREは集計前、HAVINGは集計後の条件。この違いはテストでも実務でもよく問われます。",
+ q:"集計した後の結果に条件をつける句は？",o:["WHERE","HAVING","ORDER BY"],a:1,x:"HAVINGはGROUP BYで集計した結果に対して条件を指定します。"},
+{id:"db05",e:"🔑",t:"主キーと外部キー",h:"データ同士の「つながり」を守るルール。",
+ p:["<b>主キー</b>：1行を一意に特定する列（例：口座番号）。重複もNULLも不可","<b>外部キー</b>：他のテーブルの主キーを参照する列（例：口座テーブルの顧客番号）","存在しない顧客の口座ができないように守る＝<b>参照整合性</b>"],
+ v:"テストデータを作るときに「外部キー制約で怒られる」はあるある。親テーブルから順に作るのがコツです。",
+ q:"テーブルの1行を一意に特定する列を何という？",o:["主キー","外部キー","インデックス"],a:0,x:"主キーは行を一意に識別するための列で、重複やNULLは許されません。"},
+{id:"db06",e:"🧹",t:"正規化",h:"同じデータをあちこちに書かない工夫。",
+ p:["<b>正規化</b>：データの重複をなくし、更新時の矛盾を防ぐためにテーブルを分ける","第1正規形〜第3正規形と段階がある","逆に、検索性能のためにあえて重複を持たせる<b>非正規化</b>もある"],
+ v:"顧客の住所が10か所に書かれていたら、引っ越しのたびに10か所直す必要がある。それを防ぐのが正規化です。",
+ q:"正規化の主な目的は？",o:["データの重複と矛盾を防ぐ","データを暗号化する","検索を必ず速くする"],a:0,x:"正規化は重複をなくし、更新時の不整合を防ぐための設計手法です。"},
+{id:"db07",e:"🕳",t:"NULLのワナ",h:"「何もない」を表す、ちょっと厄介な値。",
+ p:["<b>NULL</b>は「値が存在しない」状態。0や空文字とは違う","判定は「= NULL」ではなく<b>IS NULL</b>と書く","COUNT(列名)はNULLを数えないが、<b>COUNT(*)</b>は数える"],
+ v:"「件数が合わない」原因がNULLだった、はよくある話。SQLを書いたらNULLのケースを一度考える癖をつけましょう。",
+ q:"NULLかどうかを判定する正しい書き方は？",o:["= NULL","IS NULL","== NULL"],a:1,x:"SQLではNULLとの比較に=は使えません。IS NULL / IS NOT NULLを使います。"},
+{id:"db08",e:"📇",t:"インデックス",h:"本の「索引」と同じしくみ。",
+ p:["<b>インデックス</b>を作ると検索が速くなる","ただし、データ追加・更新のたびにインデックスも更新するので<b>更新は遅くなる</b>","SQLがどう実行されるかは<b>実行計画</b>で確認できる"],
+ v:"夜間バッチが遅いとき、インデックスが効いていないことはよくあります。実行計画を読めると一気に頼られます。",
+ q:"インデックスのデメリットは？",o:["検索が遅くなる","データの追加・更新が遅くなる","データが消える"],a:1,x:"インデックスは検索を速くしますが、更新時に索引の更新も必要になるため書き込みは遅くなります。"},
+{id:"db09",e:"🔒",t:"ロックとデッドロック",h:"同じ口座に同時にアクセスしたらどうなる？",
+ p:["同時更新でデータが壊れないよう、更新中のデータに<b>ロック</b>をかける","2つの処理がお互いのロック解放を待ち続ける状態が<b>デッドロック</b>","対策：ロックをかける順番を統一する、トランザクションを短くする"],
+ v:"「たまにだけ起きる不具合」の正体がデッドロック、ということも。並行処理のテストは計画的に行います。",
+ q:"2つの処理が互いのロック解放を待ち続けて止まる状態は？",o:["デッドロック","ロールバック","オーバーフロー"],a:0,x:"デッドロックは互いに相手の持つ資源を待ち続ける状態です。"},
+{id:"db10",e:"🚚",t:"データ移行",h:"システム更改の最大の山場。",
+ p:["旧システムのデータを、新システムの形式に変換して移す","移行後は<b>件数と合計金額を突合（照合）</b>して1件・1円のズレもないか確認","文字コードや桁数の変換、データの不備（ゴミデータ）への対応も必要","本番前に何度も<b>移行リハーサル</b>を行う"],
+ v:"移行チームは地味ですが、ここが失敗すると全部が台無し。突合のSQLを書く仕事は新人でも任されやすいです。",
+ q:"移行後に旧データと新データの件数・金額を照らし合わせる作業は？",o:["突合","正規化","チューニング"],a:0,x:"突合（とつごう）は、2つのデータを照らし合わせて一致しているか確認する作業です。"},
+],
+/* ===== 5 ネットワーク ===== */
+[
+{id:"n01",e:"🌐",t:"TCP/IPの超キホン",h:"「つながらない」問題の大半はここから。",
+ p:["<b>IPアドレス</b>：ネットワーク上の住所","<b>ポート番号</b>：住所の中の部屋番号（例：HTTPSは443）","<b>TCP</b>は確実に届ける、<b>UDP</b>は速さ優先"],
+ v:"疎通確認の ping、経路確認の tracert / traceroute は覚えておくと障害調査で役立ちます。",
+ q:"HTTPSが標準で使うポート番号は？",o:["22","80","443"],a:2,x:"HTTPSは443、HTTPは80、SSHは22が標準です。"},
+{id:"n02",e:"🍰",t:"OSI参照モデル",h:"通信を7つの層に分けて考える地図。",
+ p:["下から <b>物理・データリンク・ネットワーク・トランスポート・セッション・プレゼンテーション・アプリケーション</b>","<b>IP</b>は第3層（ネットワーク層）、<b>TCP/UDP</b>は第4層（トランスポート層）","問題の切り分けは「どの層の問題か」で考える"],
+ v:"「L3スイッチ」「L7ロードバランサ」のLはLayer（層）のこと。会話に出てきたら層の番号を思い出しましょう。",
+ q:"IPはOSI参照モデルの第何層？",o:["第2層","第3層","第4層"],a:1,x:"IPは第3層（ネットワーク層）、TCPは第4層（トランスポート層）です。"},
+{id:"n03",e:"🔤",t:"DNSとHTTP/HTTPS",h:"URLを入力してから画面が出るまで。",
+ p:["<b>DNS</b>：ドメイン名（example.com）をIPアドレスに変換する“電話帳”","<b>HTTP</b>：ブラウザとサーバのやりとりのルール","<b>HTTPS</b>：HTTPを暗号化したもの。金融サイトでは必須"],
+ v:"「名前で引けないけどIPならつながる」ならDNSが怪しい。切り分けの第一歩です。",
+ q:"ドメイン名をIPアドレスに変換する仕組みは？",o:["DNS","VPN","DHCP"],a:0,x:"DNS（Domain Name System）が名前とIPアドレスを対応づけます。"},
+{id:"n04",e:"🔢",t:"IPアドレスとサブネット",h:"「/24」って何？",
+ p:["IPv4アドレスは32ビット（例：192.168.1.10）","<b>/24</b>は先頭24ビットがネットワーク部 → 256個のアドレス、うち<b>254台</b>に割り当て可能","社内向けの<b>プライベートIP</b>：10.x.x.x、172.16〜31.x.x、192.168.x.x"],
+ v:"ネットワーク構成図でIPアドレスの表を見る機会は多いです。/24 と /16 くらいはすぐ計算できるようにしておきましょう。",
+ q:"192.168.1.0/24 で機器に割り当てられるアドレスの数は？",o:["254","256","255"],a:0,x:"256個のうち、ネットワークアドレスとブロードキャストアドレスの2つを除いた254個が使えます。"},
+{id:"n05",e:"🔀",t:"ルータとスイッチ",h:"ネットワーク機器の役割分担。",
+ p:["<b>L2スイッチ</b>：同じネットワーク内で、MACアドレスを見て転送","<b>ルータ</b>：IPアドレスを見て、別のネットワークへ中継","外のネットワークへの出口を<b>デフォルトゲートウェイ</b>と呼ぶ"],
+ v:"PCの設定で「デフォルトゲートウェイ」を見たことがあるはず。それが一番近いルータの住所です。",
+ q:"異なるネットワーク同士をつなぐ機器は？",o:["L2スイッチ","ルータ","ハブ"],a:1,x:"ルータはIPアドレスをもとに、異なるネットワーク間でパケットを中継します。"},
+{id:"n06",e:"🧱",t:"ファイアウォールとDMZ",h:"守りの壁は何重にも。",
+ p:["<b>ファイアウォール</b>：決められたルールで通信を許可・拒否する","<b>DMZ</b>：インターネット公開用のサーバを置く、社内と外の間の緩衝地帯","<b>WAF</b>：Webアプリへの攻撃（SQLインジェクションなど）を防ぐ"],
+ v:"「通信できない」原因がファイアウォールの設定漏れ、は本当によくあります。申請手続きも含めて覚えておきましょう。",
+ q:"外部に公開するサーバを置く、社内とインターネットの間の区画は？",o:["DMZ","VLAN","LAN"],a:0,x:"DMZ（非武装地帯）に公開サーバを置くことで、社内ネットワークを守ります。"},
+{id:"n07",e:"⚖️",t:"ロードバランサ",h:"アクセスが集中しても落ちないために。",
+ p:["<b>ロードバランサ</b>：アクセスを複数のサーバに振り分けて負荷を分散する","<b>ヘルスチェック</b>：サーバが正常か定期的に確認し、異常なサーバには振り分けない","給料日や月末など、アクセスが集中する日の備えとして重要"],
+ v:"給料日の朝や、キャンペーン開始直後はアクセスが跳ね上がります。性能テストではこうした「山」を想定します。",
+ q:"故障したサーバへの振り分けを止めるために、サーバの状態を確認する仕組みは？",o:["ヘルスチェック","DNS","NAT"],a:0,x:"ヘルスチェックで異常を検知したサーバは、振り分け対象から外されます。"},
+{id:"n08",e:"🛤",t:"専用線とVPN",h:"金融機関の通信は「どの道」を通る？",
+ p:["金融機関と外部機関、拠点同士は<b>専用線・閉域網</b>でつなぐことが多い","<b>VPN</b>：インターネット上に暗号化した仮想の専用線を作る技術","近年はVPN機器の脆弱性を狙った侵入が多発。更新（パッチ適用）が重要"],
+ v:"リモートワークで使うVPNも同じ仕組み。便利なぶん、攻撃者にとっても入口になりやすい場所です。",
+ q:"インターネット上に暗号化した仮想の専用線を作る技術は？",o:["VPN","DNS","DHCP"],a:0,x:"VPN（Virtual Private Network）は、暗号化によって公衆網上に仮想的な専用線を作ります。"},
+{id:"n09",e:"🎭",t:"プロキシとNAT",h:"社内からインターネットに出るときの「代理人」。",
+ p:["<b>プロキシ</b>：社内PCの代わりにWebにアクセスする。アクセスログ取得や危険サイトのブロックも","<b>NAT</b>：社内のプライベートIPとインターネット用のグローバルIPを変換する","金融機関では、開発PCからインターネットに自由につながらないことも多い"],
+ v:"「pip や npm が社内からつながらない」はプロキシ設定が原因のことが多いです。",
+ q:"プライベートIPとグローバルIPを変換する仕組みは？",o:["NAT","DNS","SMTP"],a:0,x:"NAT（Network Address Translation）がアドレスを変換します。"},
+{id:"n10",e:"🩺",t:"つながらない時のコマンド",h:"障害調査の“聴診器”たち。",
+ p:["<b>ping</b>：相手まで届くか確認","<b>tracert / traceroute</b>：どこまで届いているか経路を確認","<b>nslookup</b>：名前解決（DNS）ができるか確認","<b>ipconfig / ip a</b>：自分のIPアドレスを確認"],
+ v:"切り分けは「自分のIP → 近くのルータ → 相手のIP → 名前解決 → アプリ」と下から順に確認すると迷いません。",
+ q:"DNSの名前解決ができているかを確認するコマンドは？",o:["ping","nslookup","ipconfig"],a:1,x:"nslookupでドメイン名からIPアドレスが引けるかを確認できます。"},
+],
+/* ===== 6 インフラ・運用 ===== */
+[
+{id:"o01",e:"🛡",t:"冗長化と稼働率",h:"金融システムは「止まらない」ことが価値。",
+ p:["<b>冗長化</b>：同じ機能を2つ以上用意し、片方が壊れても動き続けるようにする","<b>稼働率</b>：システムが正常に動いている割合","直列（両方必要）：A×B ／ 並列（どちらか動けばOK）：1−(1−A)(1−B)"],
+ v:"稼働率の計算は基本情報技術者試験でも頻出。電卓なしで解けるようにしておくとお得です。",
+ q:"稼働率0.9の装置を2台「並列」にしたときの稼働率は？",o:["0.81","0.9","0.99"],a:2,x:"1−(1−0.9)×(1−0.9)=1−0.01=0.99。並列にすると稼働率が上がります。"},
+{id:"o02",e:"🗄",t:"サーバとOS、3層構成",h:"システムはどんなサーバでできている？",
+ p:["主なOS：<b>Linux</b>（Red Hatなど）、<b>Windows Server</b>、メインフレームの<b>z/OS</b>","Webシステムの定番は<b>3層構成</b>：Webサーバ → APサーバ（業務処理）→ DBサーバ","層を分けることで、役割ごとに増強や障害対応ができる"],
+ v:"システム構成図の箱が何をしているか分かるだけで、会議の理解度がぐっと上がります。",
+ q:"Webシステムの3層構成に含まれないものは？",o:["Webサーバ","APサーバ","メールサーバ"],a:2,x:"3層構成はWeb・AP（アプリケーション）・DBの3つです。"},
+{id:"o03",e:"💾",t:"バックアップとDR",h:"大災害が起きても、お金の記録は消せない。",
+ p:["<b>DR（ディザスタリカバリ）</b>：災害時に別拠点でシステムを復旧させる仕組み","<b>RPO</b>：どの時点のデータまで戻せるか","<b>RTO</b>：どれくらいの時間で復旧させるか"],
+ v:"金融機関は東西にバックアップセンターを持つことが多いです。年に一度の切替訓練に参加することも。",
+ q:"「何時間以内に復旧するか」を表す指標は？",o:["RPO","RTO","SLA"],a:1,x:"RTO＝Recovery Time Objective（目標復旧時間）。RPOは目標復旧時点です。"},
+{id:"o04",e:"📦",t:"仮想化",h:"1台のサーバを何台分にも使う技術。",
+ p:["1台の物理サーバの上で、複数の<b>仮想マシン（VM）</b>を動かす","仮想マシンを動かすソフトを<b>ハイパーバイザー</b>という（VMware、Hyper-Vなど）","サーバの台数を減らせて、構築や複製も速い"],
+ v:"開発環境やテスト環境はほぼ仮想マシン。「環境を1台増やして」が数分でできる時代です。",
+ q:"仮想マシンを動かすためのソフトウェアは？",o:["ハイパーバイザー","コンパイラ","ブラウザ"],a:0,x:"ハイパーバイザーが物理サーバの資源を分け、複数の仮想マシンを動かします。"},
+{id:"o05",e:"🌙",t:"オンラインと夜間バッチ",h:"銀行システムは夜にもうひとつの顔があります。",
+ p:["<b>オンライン処理</b>：ATMや窓口の取引をその場で処理","<b>バッチ処理</b>：大量のデータをまとめて処理（利息計算、日次締めなど）","バッチの実行順や時刻は<b>ジョブスケジューラ</b>（例：JP1）で管理"],
+ v:"運用・保守に配属されると「夜間バッチが異常終了」の連絡に対応することも。ジョブの前後関係を把握するのが大切です。",
+ q:"毎日の利息計算など、大量データをまとめて処理する方式は？",o:["オンライン処理","バッチ処理","ストリーム処理"],a:1,x:"決まった時刻に大量データをまとめて処理するのがバッチ処理です。"},
+{id:"o06",e:"⌨️",t:"Linuxの基本コマンド",h:"黒い画面も、これだけ覚えれば怖くない。",
+ p:["<b>ls</b>（一覧）・<b>cd</b>（移動）・<b>cat / less</b>（中身を見る）","<b>grep</b>（文字列を探す）・<b>tail -f</b>（ログを追いかける）","<b>ps</b>（プロセス確認）・<b>df</b>（ディスク容量確認）","本番環境での <b>rm</b>（削除）は特に慎重に"],
+ v:"「grep ERROR app.log」でエラー行だけ抜き出せると、ログ調査のスピードが段違いです。",
+ q:"ログファイルを、追記されるそばから表示し続けるコマンドは？",o:["cat","tail -f","ls -l"],a:1,x:"tail -f はファイル末尾をリアルタイムに表示し続けます。"},
+{id:"o07",e:"📡",t:"システム監視",h:"「壊れた」に一番早く気づくために。",
+ p:["<b>死活監視</b>：サーバやプロセスが生きているか","<b>リソース監視</b>：CPU・メモリ・ディスクの使用率","<b>ログ監視</b>：エラーメッセージが出ていないか","しきい値を超えたら<b>アラート</b>を出し、担当者に通知"],
+ v:"アラートが多すぎると本当に大事なものを見落とします（アラート疲れ）。監視の設計も腕の見せどころです。",
+ q:"サーバが動いているかどうかを確認する監視は？",o:["死活監視","性能監視","ログ監視"],a:0,x:"死活監視は、pingやプロセス確認でサーバが「生きているか」を見ます。"},
+{id:"o08",e:"📚",t:"ITILと運用プロセス",h:"運用にも「型」があります。",
+ p:["<b>インシデント管理</b>：とにかく早くサービスを元に戻す","<b>問題管理</b>：障害の根本原因を突き止め、再発を防ぐ","<b>変更管理</b>：承認された変更だけを本番に入れる","こうした運用のベストプラクティス集が<b>ITIL</b>"],
+ v:"「暫定対応はインシデント管理、恒久対応は問題管理」と覚えるとスッキリします。",
+ q:"障害の根本原因を突き止めて再発を防ぐプロセスは？",o:["インシデント管理","問題管理","構成管理"],a:1,x:"問題管理は、インシデントの根本原因を分析し、恒久的な対策を行うプロセスです。"},
+{id:"o09",e:"✅",t:"本番作業の鉄則",h:"本番環境は「一発勝負」。",
+ p:["事前に<b>作業手順書</b>を作り、レビューを受ける","作業は2人1組で<b>ダブルチェック</b>（読み上げ・指差し確認）","作業前後の画面やログを<b>証跡</b>として残す","<b>手順書にないことはしない</b>。想定外のときは止めて報告"],
+ v:"「ちょっとだけなら…」が大事故のもと。慎重すぎるくらいがちょうどいいのが金融の本番作業です。",
+ q:"本番作業中に手順書にない事態が起きたら？",o:["自分の判断で続ける","作業を止めて責任者に報告する","なかったことにする"],a:1,x:"想定外の事態では作業を止め、責任者に報告して判断を仰ぎます。"},
+{id:"o10",e:"🕰",t:"ログ管理と時刻同期",h:"「いつ、誰が、何をしたか」を残す。",
+ p:["誰がいつ何を操作したかを記録する<b>監査ログ（証跡）</b>は長期間保管する","ログが改ざんされないよう保護する","サーバ間の時刻がずれると調査できないため、<b>NTP</b>で時刻を合わせる"],
+ v:"複数サーバのログを時系列で並べて障害の流れを追う、は障害調査の基本。時刻がずれていると地獄です。",
+ q:"サーバ同士の時刻を合わせるためのプロトコルは？",o:["NTP","FTP","SMTP"],a:0,x:"NTP（Network Time Protocol）で時刻を同期します。"},
+],
+/* ===== 7 クラウド・モダン開発 ===== */
+[
+{id:"c01",e:"🍱",t:"IaaS・PaaS・SaaS",h:"クラウドは「どこまで任せるか」で3種類。",
+ p:["<b>IaaS</b>：サーバやネットワークを借りる（OSから上は自分で管理）","<b>PaaS</b>：アプリを動かす土台まで借りる（アプリだけ作ればよい）","<b>SaaS</b>：完成したアプリを使う（Microsoft 365、Salesforceなど）"],
+ v:"「ピザで例えると、IaaSは材料を借りる、SaaSは宅配ピザ」という説明が有名です。",
+ q:"Microsoft 365のように完成したアプリを使う形態は？",o:["IaaS","PaaS","SaaS"],a:2,x:"SaaS（Software as a Service）は完成したソフトウェアをサービスとして利用する形態です。"},
+{id:"c02",e:"☁️",t:"クラウドと金融",h:"「金融はクラウドNG」はもう過去の話。",
+ p:["AWS・Azure・Google Cloudなどを使う金融機関が増えている","勘定系までクラウドで動かす銀行も登場","ただし、安全対策や外部委託管理のルールに沿った設計・運用が求められる"],
+ v:"クラウド資格（AWS Cloud Practitioner や Azure Fundamentals）は入門として取りやすく、配属後も話が通じやすくなります。",
+ q:"金融機関がクラウドを使うとき、特に求められることは？",o:["コストを最優先すること","安全対策・委託先管理のルールに沿うこと","オンプレを全廃すること"],a:1,x:"金融ではクラウド利用でも、安全対策や委託先管理のルールに沿った設計・運用が前提になります。"},
+{id:"c03",e:"🤝",t:"責任共有モデル",h:"クラウドで事故が起きたら、誰の責任？",
+ p:["クラウド事業者は<b>基盤</b>（データセンター・物理機器など）に責任を持つ","利用者は<b>設定・データ・ID管理</b>に責任を持つ","よくある事故は利用者側の<b>設定ミス</b>（ストレージを誤って公開など）"],
+ v:"「クラウドだから安全」ではなく「正しく設定すれば安全」。設定を自動チェックする仕組み（CSPM）も広がっています。",
+ q:"クラウドのアクセス設定を誤って情報が漏れた場合、主に責任を負うのは？",o:["クラウド事業者","利用者","誰も負わない"],a:1,x:"責任共有モデルでは、アクセス権などの設定は利用者側の責任範囲です。"},
+{id:"c04",e:"🏦",t:"勘定系クラウドの実例",h:"心臓部の勘定系も、クラウドへ。",
+ p:["<b>ソニー銀行</b>：2025年5月、勘定系システム全体のAWS移行を完了","<b>住信SBIネット銀行</b>：3,000万口座規模の次世代勘定系をAWSで構築中（2028年初頭の稼働予定）","<b>三菱UFJ銀行</b>：新設するデジタルバンクの勘定系をGoogle Cloud上に構築","信用金庫向けにも、Azure上で動く共同利用型の勘定系サービスが登場"],
+ v:"メインフレームの知識とクラウドの知識、両方わかる人材は今とても求められています。",
+ q:"2025年5月に勘定系システム全体のAWS移行を完了した銀行は？",o:["ソニー銀行","ゆうちょ銀行","日本銀行"],a:0,x:"ソニー銀行は2025年5月に勘定系システム全体のAWSへの移行を完了しました。"},
+{id:"c05",e:"🔌",t:"APIとREST",h:"システム同士の「窓口」。",
+ p:["<b>API</b>：機能やデータを外部のプログラムから使えるようにした窓口","<b>REST API</b>：URLとHTTPメソッドで操作する（<b>GET</b>取得・<b>POST</b>作成・<b>PUT</b>更新・<b>DELETE</b>削除）","データ形式は<b>JSON</b>が主流"],
+ v:"家計簿アプリが銀行残高を表示できるのも、銀行がAPIを公開しているから。API設計書を読む機会は増えています。",
+ q:"REST APIでデータを取得するときに使うHTTPメソッドは？",o:["GET","POST","DELETE"],a:0,x:"GETは取得、POSTは作成、PUTは更新、DELETEは削除に使います。"},
+{id:"c06",e:"🐳",t:"コンテナとKubernetes",h:"「自分のPCでは動いたのに」をなくす技術。",
+ p:["<b>コンテナ</b>：アプリと動作環境を1つの箱にまとめる（代表例：Docker）","仮想マシンより軽く、すぐ起動できる","大量のコンテナを自動で配置・復旧・スケールさせるのが<b>Kubernetes</b>"],
+ v:"新しめの金融システムではコンテナ前提の構成も増えています。Dockerを一度触っておくと理解が早いです。",
+ q:"大量のコンテナを自動で管理・運用する仕組みは？",o:["Kubernetes","Excel","COBOL"],a:0,x:"Kubernetesはコンテナのオーケストレーション（自動管理）ツールです。"},
+{id:"c07",e:"🧩",t:"マイクロサービス",h:"大きな1つのアプリを、小さな部品に分ける。",
+ p:["<b>モノリス</b>：1つの大きなアプリとして作る従来の構成","<b>マイクロサービス</b>：機能ごとの小さなサービスに分け、APIでつなぐ","部分ごとに改修・リリースできる反面、サービスをまたぐデータの整合性を保つのが難しい"],
+ v:"「振込サービス」「口座サービス」に分けると、片方の失敗をどう取り消すかが課題に。金融ならではの難しさです。",
+ q:"1つの大きなアプリケーションとして作る構成を何という？",o:["モノリス","マイクロサービス","サーバーレス"],a:0,x:"機能をまとめて1つのアプリとして作る構成をモノリス（モノリシック）と呼びます。"},
+{id:"c08",e:"♻️",t:"CI/CDとIaC",h:"リリースを自動化して、速く・安全に。",
+ p:["<b>CI</b>（継続的インテグレーション）：コードを変えるたびに自動でビルド・テスト","<b>CD</b>（継続的デリバリー）：いつでもリリースできる状態を自動で保つ","<b>IaC</b>：サーバやネットワークの構成をコードで管理（Terraformなど）"],
+ v:"手作業を減らすほどミスも減ります。「手順書を自動化できないか」を考えられる人は重宝されます。",
+ q:"インフラの構成をコードで管理することを何という？",o:["IaC","CI","SaaS"],a:0,x:"IaC（Infrastructure as Code）でインフラ構成をコードとして管理・再現できます。"},
+{id:"c09",e:"🏚",t:"レガシーシステムの刷新",h:"古いシステムをどう作り直す？",
+ p:["経済産業省は2018年、古いシステムを放置すると大きな経済損失が出ると警告（<b>2025年の崖</b>）","刷新の手法：基盤だけ移す<b>リホスト</b>、別の言語に書き換える<b>リライト</b>、作り直す<b>リビルド</b>","仕様書が残っていない「ブラックボックス化」が最大の壁"],
+ v:"古いプログラムを読んで「何をしているか」を調べる仕事は、新人でも任されやすく、業務知識もつきます。",
+ q:"既存のプログラムを別のプログラミング言語に書き換える手法は？",o:["リホスト","リライト","リプレイス"],a:1,x:"リライトは、COBOLからJavaへのように、言語を書き換える刷新手法です。"},
+{id:"c10",e:"🤖",t:"生成AIと金融システム開発",h:"勘定系の開発にもAIが入ってきています。",
+ p:["ソニー銀行と富士通は2025年9月から、勘定系システムの実開発に生成AIを適用","設計書・ソースコード・テスト資産をAIが工程横断で活用し、基本設計〜結合テストの期間を従来比<b>30%短縮</b>（2026年7月時点）","金融庁も、AIの健全な活用を後押しする姿勢を示している"],
+ v:"AIを使うときは、機密情報を入れない・出力をうのみにせず必ず確認する、の2つが鉄則。会社のルールを必ず確認しましょう。",
+ q:"業務で生成AIを使うとき、特に注意すべきことは？",o:["機密情報の扱いと出力内容の確認","できるだけ長い文章を入力すること","AIの出力はそのまま本番に使うこと"],a:0,x:"機密情報を入力しないこと、AIの出力を人がレビューすることが基本です。"},
+],
+/* ===== 8 セキュリティ ===== */
+[
+{id:"x01",e:"🔐",t:"セキュリティのCIA",h:"セキュリティの“3本柱”を覚えましょう。",
+ p:["<b>機密性（C）</b>：見てはいけない人に見せない","<b>完全性（I）</b>：データが改ざんされず正しい","<b>可用性（A）</b>：使いたいときに使える"],
+ v:"金融は3つとも最高レベルが求められる珍しい業界。特に「完全性」＝金額が正しいことは命です。",
+ q:"「データが改ざんされていないこと」はどれ？",o:["機密性","完全性","可用性"],a:1,x:"完全性（Integrity）はデータが正確で改ざんされていないことを指します。"},
+{id:"x02",e:"🎣",t:"フィッシング",h:"金融機関を名乗る偽メール・偽SMSに注意。",
+ p:["本物そっくりのメールやSMSで<b>偽サイト</b>に誘導し、IDやパスワードを盗む","ネットバンキングの不正送金や、証券口座の乗っ取りに悪用される","対策：メールやSMSのリンクを開かず、<b>ブックマークや公式アプリ</b>からアクセスする"],
+ v:"金融SE自身も狙われます。社内の訓練メールに引っかからないよう、送信元とURLを確認する癖を。",
+ q:"金融機関を名乗るSMSのリンクを受け取ったら？",o:["すぐ開いてログインする","リンクは開かず、公式アプリやブックマークから確認する","友人に転送する"],a:1,x:"リンクは開かず、自分で登録した公式の入口から確認するのが基本です。"},
+{id:"x03",e:"🪪",t:"認証と認可・MFA",h:"「あなたは誰？」と「何をしていい？」は別の話。",
+ p:["<b>認証</b>：本人かどうかを確かめる（ログイン）","<b>認可</b>：その人に何を許可するかを決める（権限）","<b>MFA（多要素認証）</b>：知識（パスワード）・所持（スマホ）・生体（指紋）のうち2つ以上を組み合わせる"],
+ v:"開発環境でも本番環境でも、権限は「必要最小限」が原則。気軽に管理者権限を求めないようにしましょう。",
+ q:"「パスワード＋スマホのワンタイムコード」は何要素認証？",o:["1要素","2要素","3要素"],a:1,x:"知識（パスワード）と所持（スマホ）で2要素。パスワードを2つ使っても1要素のままです。"},
+{id:"x04",e:"🗝",t:"パスキー",h:"パスワードのいらないログイン。",
+ p:["<b>パスキー</b>：FIDOという規格を使った、パスワードなしの認証","スマホなどの端末に秘密鍵を保存し、指紋や顔認証で使う","登録した<b>正規のサイトでしか使えない</b>ため、偽サイトにだまされにくい（フィッシング耐性）"],
+ v:"2025年の証券口座乗っ取り事件以降、証券会社でパスキーの導入が一気に進みました。",
+ q:"パスキーがフィッシングに強い理由は？",o:["パスワードが長いから","正規のサイト以外では認証が成立しないから","毎日変更されるから"],a:1,x:"パスキーはサイトのドメインに紐づくため、偽サイトでは使えません。"},
+{id:"x05",e:"🔑",t:"暗号化のキホン",h:"鍵の使い方で2種類あります。",
+ p:["<b>共通鍵暗号</b>：暗号化と復号に同じ鍵を使う。速い","<b>公開鍵暗号</b>：公開鍵で暗号化し、秘密鍵で復号する。鍵の受け渡しが安全","<b>ハッシュ</b>：元に戻せない要約値。パスワードの保存などに使う"],
+ v:"HTTPSは両方のいいとこ取り。公開鍵で共通鍵を安全に渡し、本番の通信は速い共通鍵で暗号化します。",
+ q:"パスワードを安全に保存するために使うのは？",o:["共通鍵暗号","ハッシュ","Base64"],a:1,x:"パスワードはハッシュ化（＋ソルト）して保存します。Base64は暗号ではなく、ただの変換です。"},
+{id:"x06",e:"💀",t:"ランサムウェア",h:"データを人質にとる攻撃。",
+ p:["データを勝手に暗号化し、元に戻す代わりに<b>身代金</b>を要求する","盗んだデータを「公開するぞ」と脅す<b>二重恐喝</b>も一般的","侵入口はVPN機器やリモートデスクトップの弱点が多い","対策：パッチ適用、<b>ネットワークから切り離したバックアップ</b>"],
+ v:"ネットワークにつながったバックアップごと暗号化される被害も。「バックアップから戻せるか」の訓練も大事です。",
+ q:"ランサムウェア対策として特に重要なバックアップは？",o:["同じサーバ内のバックアップ","ネットワークから切り離したバックアップ","バックアップは不要"],a:1,x:"オフラインのバックアップなら、ランサムウェアに一緒に暗号化されるのを防げます。"},
+{id:"x07",e:"💉",t:"SQLインジェクションとXSS",h:"入力欄から攻撃される、代表的な脆弱性。",
+ p:["<b>SQLインジェクション</b>：入力欄に悪意あるSQLを入れて、DBを不正に操作する","対策：<b>プレースホルダ（バインド変数）</b>を使ってSQLを組み立てる","<b>XSS</b>：Webページに悪意あるスクリプトを埋め込む。対策は出力時の<b>エスケープ</b>"],
+ v:"開発で文字列連結してSQLを作ったら、レビューで必ず指摘されます。最初から正しい書き方を覚えましょう。",
+ q:"SQLインジェクションの基本的な対策は？",o:["プレースホルダを使う","パスワードを長くする","画面を暗くする"],a:0,x:"プレースホルダを使うと、入力値がSQLの命令として解釈されなくなります。"},
+{id:"x08",e:"🚫",t:"ゼロトラスト",h:"「社内だから安全」はもう通用しない。",
+ p:["従来は社内と社外の境界を守る<b>境界防御</b>が中心だった","<b>ゼロトラスト</b>：社内外を問わず、すべてのアクセスをその都度検証する","金融庁のサイバーセキュリティガイドラインでも境界防御の限界が指摘されている"],
+ v:"クラウドやリモートワークが当たり前になり、「境界」があいまいに。これからのセキュリティの基本の考え方です。",
+ q:"ゼロトラストの考え方として正しいのは？",o:["社内ネットワークは無条件に信頼する","すべてのアクセスを都度検証する","ファイアウォールだけで守る"],a:1,x:"ゼロトラストは「何も信頼しない」前提で、アクセスごとに検証します。"},
+{id:"x09",e:"🚒",t:"CSIRTとSOC",h:"サイバー攻撃に立ち向かうチーム。",
+ p:["<b>SOC</b>：ログや通信を24時間監視し、攻撃を検知する","<b>CSIRT</b>：インシデントが起きたときに対応・調整するチーム","金融機関同士はサイバー攻撃の情報を<b>金融ISAC</b>で共有している"],
+ v:"金融業界は、ライバル同士でも攻撃情報は共有する文化。1社が狙われたら、他社も狙われる可能性が高いからです。",
+ q:"金融機関同士でサイバー攻撃の情報を共有する団体は？",o:["金融ISAC","FISC","全銀ネット"],a:0,x:"金融ISACは、金融機関がサイバーセキュリティ情報を共有・分析する団体です。"},
+{id:"x10",e:"⚛️",t:"量子コンピュータと暗号",h:"今の暗号が破られる日に備える。",
+ p:["量子コンピュータが実用化すると、今広く使われる公開鍵暗号（RSAなど）が破られるおそれがある","今のうちに盗んだ暗号データを、将来解読する攻撃も懸念されている","量子コンピュータに耐える<b>耐量子計算機暗号（PQC）</b>への移行が始まっている（FISC安全対策基準の第14版にも反映）"],
+ v:"暗号の入れ替えはシステムの奥深くまで影響する大工事。長期の取り組みになるテーマです。",
+ q:"量子コンピュータに耐える暗号の略称は？",o:["PQC","PCI","QRC"],a:0,x:"PQC（Post-Quantum Cryptography）は耐量子計算機暗号のことです。"},
+],
+/* ===== 9 規制・事件に学ぶ ===== */
+[
+{id:"r01",e:"📘",t:"FISC安全対策基準",h:"金融SEなら一度は聞く名前。",
+ p:["<b>FISC</b>：金融情報システムセンター","<b>安全対策基準</b>：金融機関のシステムが満たすべき安全対策をまとめたガイドライン","法律ではないが、金融庁の検査でも参照される事実上の標準。2026年3月の第14版では生成AIや耐量子暗号への対応が加わった"],
+ v:"設計書に「FISC対応」と書かれていることがあります。中身を全部覚える必要はなく、存在と役割を知っていればOK。",
+ q:"FISC安全対策基準の位置づけとして正しいのは？",o:["違反すると刑事罰のある法律","業界の事実上の標準となるガイドライン","海外の金融規制"],a:1,x:"法律ではありませんが、金融機関のシステム設計・監査で広く参照されるガイドラインです。"},
+{id:"r02",e:"📜",t:"金融の法律マップ",h:"業態ごとに「ルールブック」が違います。",
+ p:["<b>銀行法</b>：銀行","<b>金融商品取引法</b>：証券会社など","<b>保険業法</b>：保険会社","<b>資金決済法</b>：電子マネー・送金サービス（資金移動業）・暗号資産・ステーブルコイン","<b>割賦販売法</b>：クレジットカード"],
+ v:"法改正があるとシステム改修が発生します。「この案件はどの法律の改正対応？」と聞けると話が早いです。",
+ q:"電子マネーや資金移動業について定めている法律は？",o:["銀行法","資金決済法","保険業法"],a:1,x:"資金決済法は、前払式支払手段（電子マネー）や資金移動業、暗号資産などを定めています。"},
+{id:"r03",e:"🏢",t:"金融庁とシステム障害",h:"金融機関は「監督される」業界です。",
+ p:["銀行・証券・保険などは<b>金融庁</b>の監督を受ける","大きなシステム障害は金融庁への報告対象になり、業務改善命令が出ることもある","2024年には金融庁がサイバーセキュリティに関するガイドラインを公表"],
+ v:"だから金融のリリースは慎重で手順が多い。面倒に見える手順にも理由がある、と知っておくと気持ちが楽になります。",
+ q:"銀行などを監督する行政機関は？",o:["金融庁","総務省","経済産業省"],a:0,x:"銀行・証券・保険などの金融機関は金融庁が監督しています。"},
+{id:"r04",e:"👤",t:"個人情報保護法",h:"顧客情報は「預かりもの」。",
+ p:["氏名・住所・口座番号などは<b>個人情報</b>","病歴などは特に慎重に扱う<b>要配慮個人情報</b>","漏えいなどが起きたら<b>個人情報保護委員会</b>への報告と本人への通知が必要な場合がある","マイナンバーはさらに厳しい<b>番号法</b>で守られている"],
+ v:"テストに本番データを使わない、個人情報の入ったファイルを持ち出さない。現場で最初に教わるルールです。",
+ q:"個人データの漏えい時に報告する先は？",o:["個人情報保護委員会","日本銀行","全銀ネット"],a:0,x:"一定の漏えい等が発生した場合、個人情報保護委員会への報告と本人への通知が義務づけられています。"},
+{id:"r05",e:"🕵️",t:"マネロン対策と本人確認",h:"金融システムは「悪いお金」を見張る役割も。",
+ p:["<b>AML（マネー・ローンダリング対策）</b>：犯罪で得たお金の出どころを隠す行為を防ぐ","<b>KYC（本人確認）</b>：口座開設時などにお客さんの本人確認を行う（根拠は犯罪収益移転防止法）","疑わしい取引を見つけるための<b>取引モニタリング</b>システムがある"],
+ v:"本番データを手元にコピーしない、画面の写真を撮らない。新人が最初に叩き込まれるルールです。",
+ q:"口座開設時などの本人確認を指す言葉は？",o:["AML","KYC","SLA"],a:1,x:"KYC＝Know Your Customer（顧客を知る）。AMLはマネロン対策全般を指します。"},
+{id:"r06",e:"🛡",t:"金融庁のサイバーガイドライン",h:"2024年10月、金融業界のセキュリティの新しい物差しができました。",
+ p:["正式名は「金融分野におけるサイバーセキュリティに関するガイドライン」","<b>ガバナンス・特定・防御・検知・対応/復旧・サードパーティリスク管理</b>の6つの観点","「基本的な対応事項」と「対応が望ましい事項」に分けて整理"],
+ v:"委託先（SIerなど）のセキュリティも金融機関の責任範囲に含まれる、というのがポイント。私たちベンダー側にも関係大です。",
+ q:"このガイドラインで重視されている、委託先などに関するリスクは？",o:["為替リスク","サードパーティリスク","金利リスク"],a:1,x:"委託先や外部サービスに起因するサードパーティリスクの管理が、独立した観点として示されています。"},
+{id:"r07",e:"📴",t:"事件に学ぶ①：東証の終日停止（2020年）",h:"日本の株式市場が丸一日止まった日。",
+ p:["2020年10月1日、東証の売買システム arrowhead で機器が故障","本来は予備機に自動で切り替わるはずが、<b>設定の不備</b>で切り替わらなかった","全銘柄の売買が終日停止。再開ルールが決まっていなかったことも課題に"],
+ v:"「冗長化しているから大丈夫」ではなく「切り替わることを確認したか」が大事、という教訓です。",
+ q:"自動切替が働かなかった主な原因は？",o:["サイバー攻撃","切替に関する設定の不備","停電"],a:1,x:"機器故障時に自動で切り替わるための設定に不備があり、バックアップへの切替が行われませんでした。"},
+{id:"r08",e:"🏧",t:"事件に学ぶ②：みずほ銀行の連続障害（2021年）",h:"1年足らずの間に何度もシステム障害が起きた例。",
+ p:["2021年2月以降、ATMでカードや通帳が取り込まれるなどの障害が相次いだ","金融庁から<b>業務改善命令</b>を受けた","原因はシステムだけでなく、組織体制・人材・顧客目線の不足などにもあるとされた"],
+ v:"障害は「技術の問題」と「人と組織の問題」の両方から起きる。この視点を持てるSEは強いです。",
+ q:"この障害でATMを使っていた顧客に起きたことは？",o:["カードや通帳が取り込まれた","預金が増えた","ATMが自動で修理された"],a:0,x:"多くのATMでカードや通帳が取り込まれたまま戻らない事態が発生しました。"},
+{id:"r09",e:"🔌",t:"事件に学ぶ③：全銀システム障害（2023年）",h:"銀行間の振込が大量に遅れた2日間。",
+ p:["2023年10月10〜11日、一部金融機関の<b>中継コンピュータ（RC）</b>の更改作業後に不具合が発生","送金と着金で計約566万件に遅延が出た","教訓：更改時のテストの十分性と、障害時の代替手段（コンティンジェンシープラン）"],
+ v:"「入れ替え（更改）」のタイミングは事故が起きやすい。だからこそリハーサルとテストに時間をかけます。",
+ q:"障害が起きたのは、どの装置の更改後？",o:["ATM","中継コンピュータ（RC）","日銀ネット"],a:1,x:"金融機関と全銀システムをつなぐ中継コンピュータの更改に伴って不具合が発生しました。"},
+{id:"r10",e:"🤝",t:"外部委託と責任",h:"SIerとして金融機関の仕事をする、ということ。",
+ p:["金融機関はシステム開発や運用を外部（SIerなど）に<b>委託</b>することが多い","委託しても、最終的な<b>責任は金融機関に残る</b>ため、委託先の管理が厳しい","再委託（下請け）にも同じ管理が求められる"],
+ v:"お客さん（金融機関）から細かい報告やチェックを求められるのはこのため。信頼が何より大事な関係です。",
+ q:"システムを外部に委託した場合、最終的な責任は？",o:["委託先にすべて移る","委託元の金融機関に残る","誰も責任を負わない"],a:1,x:"業務を委託しても、金融機関としての責任はなくなりません。だから委託先管理が重視されます。"},
+],
+/* ===== 10 フィンテック・トレンド ===== */
+[
+{id:"f01",e:"📱",t:"キャッシュレスの今",h:"日本のキャッシュレス比率、何%か知ってる？",
+ p:["2025年のキャッシュレス決済比率は<b>58.0%</b>（経済産業省の新しい国内指標）、決済額は約162.7兆円","内訳はクレジットカードが8割超と圧倒的、次がコード決済","政府目標は2030年に65%、将来的に80%"],
+ v:"キャッシュレスが増えるほど、決済システムは「止まると生活が止まる」インフラになっていきます。",
+ q:"2025年のキャッシュレス決済額の内訳で一番大きいのは？",o:["クレジットカード","コード決済","電子マネー"],a:0,x:"クレジットカードが8割超を占め、コード決済が約1割で続きます。"},
+{id:"f02",e:"🔳",t:"QRコード決済のしくみ",h:"スマホでピッ、の裏側。",
+ p:["お店のQRを読む<b>利用者読取型</b>と、スマホのQRを見せる<b>店舗読取型</b>がある","統一規格<b>JPQR</b>で、1つのQRで複数の決済サービスを使えるように","残高のチャージは銀行口座から。つまり裏では銀行システムとつながっている"],
+ v:"決済アプリ⇔銀行の口座連携も金融SEの仕事の範囲。不正チャージ対策が重要なテーマです。",
+ q:"日本のQRコード決済の統一規格は？",o:["JPQR","EMV","FIDO"],a:0,x:"JPQRは、複数のQR決済に対応できるよう定められた統一規格です。"},
+{id:"f03",e:"💸",t:"ことら送金",h:"友だちへの送金、手数料はいくら？",
+ p:["2022年10月に始まった、<b>10万円以下</b>の個人間送金を安く手軽にする仕組み","相手の口座番号の代わりに<b>携帯電話番号</b>などで送れる","銀行アプリや送金アプリ35個以上で利用可能（2026年7月時点）"],
+ v:"全銀システムでは割高だった少額送金を、別の仕組みで安く実現した例。インフラの「役割分担」の好例です。",
+ q:"ことら送金の1回あたりの送金上限は？",o:["1万円","10万円","100万円"],a:1,x:"ことら送金は1回10万円以下の個人間送金を対象としています。"},
+{id:"f04",e:"🧱",t:"BaaSと組込型金融",h:"銀行じゃない会社が「銀行サービス」を出せる時代。",
+ p:["<b>BaaS（Banking as a Service）</b>：銀行の機能をAPIなどで外部企業に提供する","<b>組込型金融</b>：お店やアプリの中に、口座・決済・融資などの機能を組み込む","例：みんなの銀行のBaaS基盤を、三菱UFJ銀行がデジタルバンクに採用"],
+ v:"「銀行は自分でサービスを作るだけでなく、部品を売る側にもなる」という大きな変化です。",
+ q:"銀行の機能をサービスとして外部に提供することを何という？",o:["BaaS","SaaS","DaaS"],a:0,x:"BaaSはBanking as a Serviceの略で、銀行機能を外部企業が使えるように提供する形態です。"},
+{id:"f05",e:"💴",t:"給与デジタル払い",h:"給料が銀行口座以外に振り込まれる？",
+ p:["2023年4月から、給料を<b>資金移動業者のアカウント</b>（○○Payなど）で受け取れるようになった","利用には<b>本人の同意</b>が必要。現金や銀行振込との併用も可能","アカウント残高の上限は100万円まで"],
+ v:"給与振込は銀行の大事なビジネス。これが変わると、銀行側のシステムや戦略にも影響が出ます。",
+ q:"給与デジタル払いで受け取るために必要なのは？",o:["会社の一方的な決定","労働者本人の同意","特に何もいらない"],a:1,x:"給与のデジタル払いには労働者本人の同意が必要です。"},
+{id:"f06",e:"🪙",t:"暗号資産とブロックチェーン",h:"ビットコインの裏の技術。",
+ p:["<b>ブロックチェーン</b>：取引記録を鎖状につなぎ、多数のコンピュータで共有する改ざんしにくい台帳","<b>暗号資産</b>：ブロックチェーン上の資産（ビットコインなど）。価格変動が大きい","日本では暗号資産交換業者は<b>登録制</b>。資産はネットから切り離した<b>コールドウォレット</b>で保管するのが基本"],
+ v:"交換業者からの大規模流出事件も過去に何度か発生。鍵の管理の重要性がよく分かる分野です。",
+ q:"インターネットから切り離して暗号資産を保管するウォレットは？",o:["ホットウォレット","コールドウォレット","ウェブウォレット"],a:1,x:"コールドウォレットはネットから切り離して保管するため、不正アクセスに強くなります。"},
+{id:"f07",e:"🔵",t:"円建てステーブルコイン",h:"「1円＝1コイン」のデジタルなお金。",
+ p:["<b>ステーブルコイン</b>：法定通貨などと価値が連動するように作られたデジタル通貨","2025年10月27日、国内初の円建てステーブルコイン<b>JPYC</b>の発行が始まった","資金決済法上の「電子決済手段」。裏付け資産は日本円の預貯金と国債"],
+ v:"全銀ネットの刷新構想でもステーブルコインとの連携が視野に入っています。銀行とブロックチェーンの距離が縮まっています。",
+ q:"JPYCの価値の裏付けになっている資産は？",o:["ビットコイン","日本円の預貯金と国債","金（ゴールド）"],a:1,x:"JPYCは発行残高以上の日本円（預貯金および国債）で価値が保全されています。"},
+{id:"f08",e:"🏦",t:"CBDC（中央銀行デジタル通貨）",h:"「デジタル円」は出るの？",
+ p:["<b>CBDC</b>：中央銀行が発行するデジタル形式のお金","日本銀行は実証実験やパイロット実験で技術的な検討を進めている","ただし、実際に発行するかどうかは現時点で決まっていない"],
+ v:"「ステーブルコイン（民間）」「CBDC（中央銀行）」「預金（銀行）」の違いを説明できると、トレンドの話についていけます。",
+ q:"CBDCを発行するのは？",o:["民間企業","中央銀行","証券取引所"],a:1,x:"CBDCはCentral Bank Digital Currencyの略で、中央銀行が発行するデジタル通貨です。"},
+{id:"f09",e:"📈",t:"「金利のある世界」へ",h:"長かった超低金利時代が終わりつつあります。",
+ p:["日本銀行は2024年3月に<b>マイナス金利政策を解除</b>","その後段階的に利上げし、2026年9月には政策金利を1.25%程度に（約31年ぶりの高い水準）","預金金利の改定、ローン金利の見直し、利息計算など、銀行システムの対応が増えている"],
+ v:"何十年も「金利ほぼゼロ」で動いていたロジックが、久しぶりに本気で使われる。思わぬバグが見つかることも。",
+ q:"日本銀行が2024年3月に解除した政策は？",o:["マイナス金利政策","預金保険制度","NISA"],a:0,x:"日本銀行は2024年3月にマイナス金利政策を解除し、その後段階的に利上げを進めています。"},
+{id:"f10",e:"🚀",t:"金融×ITのこれから",h:"ここまでの総まとめ。これからの金融の話。",
+ p:["<b>キャッシュレス・即時送金</b>：お金の移動はもっと速く、安く","<b>API・BaaS</b>：銀行機能が部品になり、いろんなサービスに組み込まれる","<b>クラウド・生成AI</b>：勘定系のモダナイズや開発へのAI活用が進む","<b>セキュリティ</b>：便利になるほど攻撃も高度化"],
+ v:"基礎があれば新しい技術もすぐ吸収できます。気になるニュースは「どのシステムの話か」で考えてみてください。",
+ q:"外部のアプリが銀行の口座情報を安全に取得する仕組みは？",o:["API連携","画面のスクリーンショット","FAX"],a:0,x:"銀行が公開するAPIを通じて、利用者の同意のもと安全にデータを連携します。"},
+],
+/* ===== 11 社会人スキル ===== */
+[
+{id:"k01",e:"📣",t:"報連相とエスカレーション",h:"技術より先に評価される力。",
+ p:["<b>報告</b>：結果を伝える（結論から）","<b>連絡</b>：事実を共有する","<b>相談</b>：迷ったら早めに聞く。「15分悩んだら聞く」くらいでOK"],
+ v:"金融の現場では「悪い報告ほど早く」。小さなミスも黙っていると大きな障害につながります。",
+ q:"作業中にミスに気づいた。正しい行動は？",o:["自分で直してから報告する","すぐに上司・先輩に報告する","次の会議で伝える"],a:1,x:"影響範囲がわからないうちに自己判断で動くのは危険。まず報告が鉄則です。"},
+{id:"k02",e:"✉️",t:"ビジネスメールの基本",h:"毎日何十通も書くメール。型を覚えれば速くなる。",
+ p:["<b>件名</b>で用件がわかるように（例：【ご確認依頼】結合テスト仕様書について）","本文は<b>結論から</b>。依頼なら「何を・いつまでに」を明記","<b>TO</b>は対応してほしい人、<b>CC</b>は共有したい人、<b>BCC</b>は他の受信者に宛先を見せたくないとき","送信前に宛先と添付ファイルを再確認（誤送信は情報漏えい事故）"],
+ v:"金融の案件では社外秘の資料が多いので、宛先チェックは本当に大事。送信前に一呼吸おきましょう。",
+ q:"他の受信者にアドレスを見せずに送りたいときに使う欄は？",o:["TO","CC","BCC"],a:2,x:"BCCに入れた宛先は、他の受信者には表示されません。"},
+{id:"k03",e:"✍️",t:"議事録とドキュメント",h:"新人の定番タスク＝議事録。ここで差がつきます。",
+ p:["冒頭に<b>決定事項</b>と<b>宿題（誰が・いつまでに）</b>をまとめる","発言を全部書くより「何が決まったか」を優先","当日中に出すのが理想"],
+ v:"5W1H（いつ・どこで・誰が・何を・なぜ・どのように）が抜けていないかチェックする癖をつけましょう。",
+ q:"議事録で最も優先して書くべきなのは？",o:["全員の発言を一言一句","決定事項とToDo","会議の雰囲気"],a:1,x:"読む人が一番知りたいのは「何が決まり、誰が何をするか」です。"},
+{id:"k04",e:"🙋",t:"上手な質問のしかた",h:"質問上手は、成長も早い。",
+ p:["<b>やりたいこと</b>（何をしようとしているか）","<b>試したこと</b>と<b>起きたこと</b>（エラーメッセージはそのまま）","<b>期待していた結果</b>","この3点をセットで聞くと、相手は一瞬で状況をつかめる"],
+ v:"「なんかうまくいきません」だけだと、先輩は一から聞き直すことに。相手の時間を大切にする質問を。",
+ q:"良い質問の例はどれ？",o:["なんかうまくいきません","〇〇を実行したら△△のエラーが出ました。□□になるはずでした","全部教えてください"],a:1,x:"やったこと・起きたこと・期待した結果がそろっていると、すぐに原因を探せます。"},
+{id:"k05",e:"📊",t:"Excelは最強の相棒",h:"金融SEは想像以上にExcelを使います。",
+ p:["<b>XLOOKUP / VLOOKUP</b>：別の表からデータを引っぱる","<b>ピボットテーブル</b>：大量データを集計","<b>フィルター・条件付き書式</b>：テスト結果の確認に便利"],
+ v:"テスト仕様書・設計書・課題管理表…ほとんどExcel。ショートカット（Ctrl+矢印、Ctrl+Shift+L など）だけでも作業が速くなります。",
+ q:"大量のデータを項目ごとに集計するのに便利な機能は？",o:["ピボットテーブル","スパークライン","ハイパーリンク"],a:0,x:"ピボットテーブルを使えば、ドラッグ操作だけで集計表が作れます。"},
+{id:"k06",e:"📒",t:"自分だけの用語集を作る",h:"配属初日、知らない略語の嵐が来ます。",
+ p:["現場は略語だらけ：RC（中継コンピュータ）、UAT（受入テスト）、IT（結合テスト）など","同じ言葉でも現場で意味が違うことがある（「IT」が情報技術ではなく結合テストを指すことも）","聞いた言葉はその場でメモ→あとで調べて<b>自分用の用語集</b>に追加"],
+ v:"3か月後には、その用語集が後輩に渡せる財産になります。このアプリで学んだ言葉から始めてみてください。",
+ q:"金融SEの現場で「IT」が指すことが多いのは？",o:["結合テスト（Integration Test）","インターネット","社内IT部門だけ"],a:0,x:"開発現場では、ITが結合テスト（Integration Test）を指すことがよくあります。文脈で判断しましょう。"},
+{id:"k07",e:"🚨",t:"障害対応の動き方",h:"障害が起きたら、まず何をする？",
+ p:["① <b>影響範囲の確認</b>：誰が・何が使えなくなっているか","② <b>暫定対応</b>：まずは業務を止めない・早く戻す","③ <b>恒久対応・再発防止</b>：原因を突き止めて二度と起きないようにする"],
+ v:"原因究明より先に「業務を戻す」。そして時系列のメモを残すこと。後の報告書作成で必ず役立ちます。",
+ q:"障害発生時、最初にやるべきことは？",o:["原因を徹底的に調べる","影響範囲を確認する","再発防止策を書く"],a:1,x:"まず影響範囲を把握し、関係者に共有。原因究明はその後です。"},
+{id:"k08",e:"⏳",t:"タスク管理と優先順位",h:"仕事が重なったとき、どれからやる？",
+ p:["<b>緊急度 × 重要度</b>の4象限で整理する","「重要だが緊急でない」こと（勉強・改善）は、意識して時間を確保しないと後回しになる","期限があいまいなら、依頼主に「いつまでに必要ですか？」と確認する"],
+ v:"作業の予定と実績を毎日メモしておくと、見積もりの精度も上がり、上司への報告も楽になります。",
+ q:"「重要だが緊急でない」タスクの扱い方は？",o:["やらなくていい","計画的に時間を確保して取り組む","他人に全部任せる"],a:1,x:"重要だが緊急でないこと（学習や改善）は、自分で時間を確保しないと手がつかなくなります。"},
+{id:"k09",e:"🎓",t:"資格ロードマップ",h:"金融SEが取っておくと話が早い資格たち。",
+ p:["<b>基本情報技術者</b>：ITの基礎を一通り。CBT方式で、科目A（90分・60問）と科目B（100分・20問）","<b>FP3級</b>：お金・税金・保険の基礎。業務知識の入口に","<b>証券外務員</b>：証券系に行くなら定番","情報処理技術者試験は2027年度から新制度に移行予定（基本情報は継続）"],
+ v:"まずはITパスポート→基本情報の順でもOK。会社が受験費用を補助してくれることも多いので確認しましょう。",
+ q:"ITの基礎を幅広く問う国家試験で、多くのIT企業が新人に推奨するのは？",o:["基本情報技術者","日商簿記1級","TOEIC"],a:0,x:"基本情報技術者試験はIT企業の新人の目標資格として定番です。"},
+{id:"k10",e:"🌸",t:"新しい現場に入る前のチェック",h:"入社・配属・プロジェクト参画を気持ちよく迎えるために。",
+ p:["<b>生活リズム</b>：新しい現場の始業時間に合わせて整えておく","<b>現場の基本情報</b>：お客さんの業態（銀行・証券・保険・カード）と、関わるシステムの名前を調べておく","<b>ニュース習慣</b>：金融庁の発表や金融×ITのニュースを1日1本","<b>復習</b>：このアプリの「復習」タブで、苦手な分野をもう一度"],
+ v:"120レッスン、本当におつかれさまでした！ ここまで続けられた習慣こそが一番の武器です。いってらっしゃい！",
+ q:"新しい現場に入る前にやっておくと良いことは？",o:["生活リズムを朝型に整える","昼夜逆転を極める","勉強をすべてやめる"],a:0,x:"新しい現場の最初の数週間は、思った以上に疲れます。生活リズムを整えておくと、スタートダッシュが切れます。"},
+],
+];
+
+/* 旧版（30レッスン）の番号 → 新ID */
+const LEGACY = ["b01","b03","b05","b07","s02","s03","d01","d02","d04","db01","db03","p02","n01","n03","o01","o03","o05","c02","x01","x03","x05","r01","r03","r05","k01","k03","k05","k07","k09","f10"];
+
+/* ===== 科目B ドリル（擬似言語25問＋セキュリティ事例5問） ===== */
+const KB = [
+{t:"変数の入れ替え",code:`整数型: a ← 3
+整数型: b ← 5
+整数型: t
+t ← a
+a ← b
+b ← t`,q:"実行後の a と b の値は？",o:["a = 3, b = 5","a = 5, b = 3","a = 5, b = 5"],a:1,
+ x:"t に a（3）を退避 → a に b（5）を代入 → b に t（3）を代入。作業用の変数 t を使うのが入れ替えの定番です。"},
+{t:"残高チェック（if文）",code:`整数型: zan ← 30000
+整数型: hiki ← 50000
+文字列型: msg
+if (zan ≧ hiki)
+  zan ← zan − hiki
+  msg ← "OK"
+else
+  msg ← "残高不足"
+endif`,q:"実行後の msg は？",o:["\"OK\"","\"残高不足\"","何も入らない"],a:1,
+ x:"30000 ≧ 50000 は偽なので else 側へ。金融システムの出金処理もこの形が基本です。"},
+{t:"合計を求める（for文）",code:`整数型: s ← 0
+整数型: i
+for (i を 1 から 10 まで 1 ずつ増やす)
+  s ← s + i
+endfor`,q:"実行後の s は？",o:["45","55","100"],a:1,
+ x:"1 + 2 + … + 10 = 55。「10まで」は10を含むことに注意。"},
+{t:"while文の繰り返し回数",code:`整数型: m ← 100
+整数型: n ← 0
+while (m < 1000)
+  m ← m × 3
+  n ← n + 1
+endwhile`,q:"実行後の n は？",o:["2","3","4"],a:1,
+ x:"m は 100 → 300（n=1）→ 900（n=2）→ 2700（n=3）。2700 < 1000 が偽になりループ終了。"},
+{t:"最大値を探す",code:`整数型の配列: a ← {3, 8, 2, 9, 4}
+整数型: mx ← a[1]
+整数型: i
+for (i を 2 から aの要素数 まで 1 ずつ増やす)
+  if (a[i] > mx)
+    mx ← a[i]
+  endif
+endfor`,q:"mx の値が書き換えられる回数は？（最初の代入は除く）",o:["1回","2回","3回"],a:1,
+ x:"3 → 8（1回目）、2 はスキップ、8 → 9（2回目）、4 はスキップ。擬似言語の配列は要素番号が1から始まります。"},
+{t:"配列の要素番号",code:`整数型の配列: a ← {10, 20, 30, 40}
+整数型: x
+x ← a[2] + a[4]`,q:"x の値は？",o:["50","60","70"],a:1,
+ x:"要素番号は1始まりなので a[2]=20、a[4]=40。合計60。0始まりの言語と混同しやすいポイントです。"},
+{t:"剰余（mod）",code:`整数型: c ← 0
+整数型: i
+for (i を 1 から 15 まで 1 ずつ増やす)
+  if (i mod 3 = 0)
+    c ← c + 1
+  endif
+endfor`,q:"実行後の c は？",o:["4","5","6"],a:1,
+ x:"3, 6, 9, 12, 15 の5個。mod は割り算の余りです。"},
+{t:"2ずつ増やす",code:`整数型: s ← 0
+整数型: i ← 1
+while (i ≦ 9)
+  s ← s + i
+  i ← i + 2
+endwhile`,q:"実行後の s は？",o:["20","25","45"],a:1,
+ x:"1 + 3 + 5 + 7 + 9 = 25。奇数だけを足しています。"},
+{t:"再帰関数（階乗）",code:`○整数型: f(整数型: n)
+  if (n ≦ 1)
+    return 1
+  endif
+  return n × f(n − 1)`,q:"f(4) の戻り値は？",o:["10","24","120"],a:1,
+ x:"f(4) = 4 × f(3) = 4 × 3 × f(2) = 4 × 3 × 2 × f(1) = 24。"},
+{t:"再帰の呼び出し回数",code:`○整数型: f(整数型: n)
+  if (n ≦ 1)
+    return 1
+  endif
+  return n × f(n − 1)`,q:"f(4) を呼び出したとき、f が呼ばれる回数は（最初の呼び出しを含む）？",o:["3回","4回","5回"],a:1,
+ x:"f(4) → f(3) → f(2) → f(1) の4回。f(1) で再帰が止まります。"},
+{t:"線形探索",code:`整数型の配列: a ← {7, 3, 9, 5, 1}
+整数型: i
+for (i を 1 から aの要素数 まで 1 ずつ増やす)
+  if (a[i] = 5)
+    return i
+  endif
+endfor`,q:"5 を見つけるまでに行う比較（a[i] = 5）の回数は？",o:["3回","4回","5回"],a:1,
+ x:"7, 3, 9, 5 と先頭から順に比べて4回目で一致。データ数nに比例して時間がかかります。"},
+{t:"二分探索",code:`整数型の配列: a ← {2, 5, 8, 12, 16, 23, 38, 56, 72, 91}
+整数型: lo ← 1, hi ← 10, mid
+while (lo ≦ hi)
+  mid ← (lo + hi) ÷ 2 の商
+  if (a[mid] = 23)
+    return mid
+  elseif (a[mid] < 23)
+    lo ← mid + 1
+  else
+    hi ← mid − 1
+  endif
+endwhile`,q:"23 が見つかるのは何回目の mid の計算か？",o:["2回目","3回目","4回目"],a:1,
+ x:"①mid=5（16 < 23 → lo=6）②mid=8（56 > 23 → hi=7）③mid=6（23 発見）。"},
+{t:"バブルソート（1周目）",code:`整数型の配列: a ← {5, 1, 4, 2}
+整数型: i, t
+for (i を 1 から 3 まで 1 ずつ増やす)
+  if (a[i] > a[i + 1])
+    t ← a[i]
+    a[i] ← a[i + 1]
+    a[i + 1] ← t
+  endif
+endfor`,q:"実行後の配列 a は？",o:["{1, 2, 4, 5}","{1, 4, 2, 5}","{1, 5, 2, 4}"],a:1,
+ x:"5と1を交換 → {1,5,4,2}、5と4を交換 → {1,4,5,2}、5と2を交換 → {1,4,2,5}。1周で最大値が末尾に来ます。"},
+{t:"バブルソートの交換回数",code:`// {3, 2, 1} をバブルソートで昇順に整列する
+// （隣同士を比べ、大きいほうを後ろへ交換）`,q:"整列が完了するまでの交換回数は？",o:["2回","3回","4回"],a:1,
+ x:"1周目：{3,2,1}→{2,3,1}→{2,1,3}（2回）、2周目：{2,1,3}→{1,2,3}（1回）。合計3回。"},
+{t:"配列を逆順にする",code:`整数型の配列: a ← {1, 2, 3, 4, 5}
+整数型: n ← aの要素数
+整数型: i, t
+for (i を 1 から n ÷ 2 の商 まで 1 ずつ増やす)
+  t ← a[i]
+  a[i] ← a[n − i + 1]
+  a[n − i + 1] ← t
+endfor`,q:"for の中身が実行される回数は？",o:["2回","3回","5回"],a:0,
+ x:"5 ÷ 2 の商は2。1番目と5番目、2番目と4番目を交換すれば、真ん中の3はそのままで逆順になります。"},
+{t:"利息の切り捨て",code:`整数型: gankin ← 1234567
+実数型: rate ← 0.001
+整数型: risoku
+risoku ← (gankin × rate) の小数点以下を切り捨てた値`,q:"risoku の値は？",o:["1234","1235","1230"],a:0,
+ x:"1234567 × 0.001 = 1234.567 → 切り捨てて1234円。四捨五入なら1235になるので、仕様の確認が大事。"},
+{t:"条件の順番",code:`整数型: c3 ← 0, c15 ← 0
+整数型: i
+for (i を 1 から 20 まで 1 ずつ増やす)
+  if (i mod 15 = 0)
+    c15 ← c15 + 1
+  elseif (i mod 3 = 0)
+    c3 ← c3 + 1
+  endif
+endfor`,q:"実行後の c3 は？",o:["5","6","7"],a:0,
+ x:"3の倍数は3,6,9,12,15,18の6個。でも15は先の条件（15の倍数）に当てはまるので c3 には数えません。答えは5。"},
+{t:"配列の配列",code:`整数型配列の配列: a ← {{1, 2, 3}, {4, 5, 6}}
+整数型: x
+x ← a[2][1] + a[1][3]`,q:"x の値は？",o:["5","7","9"],a:1,
+ x:"a[2] は {4,5,6} なので a[2][1] = 4。a[1][3] = 3。合計7。"},
+{t:"スタック（後入れ先出し）",code:`push(1)
+push(2)
+pop()
+push(3)
+push(4)
+pop()
+pop()`,q:"3回目の pop() で取り出される値は？",o:["1","3","4"],a:1,
+ x:"pop の順に 2 → 4 → 3。スタックは最後に入れたものから取り出します（LIFO）。"},
+{t:"キュー（先入れ先出し）",code:`enqueue(1)
+enqueue(2)
+enqueue(3)
+dequeue()
+enqueue(4)
+dequeue()`,q:"2回目の dequeue() で取り出される値は？",o:["1","2","4"],a:1,
+ x:"キューは先に入れたものから出ます（FIFO）。1 → 2 の順。銀行の窓口の順番待ちと同じです。"},
+{t:"残高不足の取引をスキップ",code:`整数型: zan ← 10000
+整数型の配列: t ← {5000, −3000, −15000, 2000}
+整数型: i
+for (i を 1 から tの要素数 まで 1 ずつ増やす)
+  if (zan + t[i] < 0)
+    // 残高不足：この取引は処理しない
+  else
+    zan ← zan + t[i]
+  endif
+endfor`,q:"実行後の zan は？",o:["14000","−1000","12000"],a:0,
+ x:"15000 → 12000 → （12000 − 15000 はマイナスなのでスキップ）→ 14000。"},
+{t:"二重ループの回数",code:`整数型: c ← 0
+整数型: i, j
+for (i を 1 から 3 まで 1 ずつ増やす)
+  for (j を i から 3 まで 1 ずつ増やす)
+    c ← c + 1
+  endfor
+endfor`,q:"実行後の c は？",o:["3","6","9"],a:1,
+ x:"i=1 のとき3回、i=2 のとき2回、i=3 のとき1回。合計6回。内側の開始値が i で変わる点に注意。"},
+{t:"ユークリッドの互除法",code:`整数型: a ← 48, b ← 18, r
+while (b ≠ 0)
+  r ← a mod b
+  a ← b
+  b ← r
+endwhile`,q:"while の中身が実行される回数は？（終了時の a は最大公約数）",o:["2回","3回","4回"],a:1,
+ x:"(48,18) → (18,12) → (12,6) → (6,0) で3回。最大公約数は6です。"},
+{t:"2進数に変換",code:`整数型: n ← 13
+文字列型: s ← ""
+while (n > 0)
+  s ← (n mod 2 を文字にしたもの) + s
+  n ← n ÷ 2 の商
+endwhile`,q:"実行後の s は？",o:["\"1011\"","\"1101\"","\"1110\"","\"0111\""],a:1,
+ x:"13→余り1、6→余り0、3→余り1、1→余り1。余りを前に足していくので \"1101\"（=8+4+1）。"},
+{t:"素数を数える",code:`整数型: c ← 0
+整数型: n, d
+論理型: flag
+for (n を 2 から 20 まで 1 ずつ増やす)
+  flag ← true
+  for (d を 2 から n − 1 まで 1 ずつ増やす)
+    if (n mod d = 0)
+      flag ← false
+    endif
+  endfor
+  if (flag) c ← c + 1 endif
+endfor`,q:"実行後の c は？",o:["7","8","9"],a:1,
+ x:"2, 3, 5, 7, 11, 13, 17, 19 の8個。n=2 のときは内側のループが1回も回らず flag は true のままです。"},
+/* ---- セキュリティ事例 ---- */
+{sec:true,t:"USBメモリの紛失",code:`【事例】
+営業担当のAさんが、顧客リストを保存したUSBメモリを
+帰宅途中に紛失した。データは暗号化されていなかった。`,q:"Aさんが最初にとるべき行動は？",o:["見つかるまで自分で探してから報告する","速やかに上司と情報セキュリティ責任者に報告する","顧客に直接おわびの電話をする"],a:1,
+ x:"情報漏えいの可能性がある事故は、まず速やかに報告して組織として対応します。自己判断での行動は被害を広げかねません。"},
+{sec:true,t:"不審なメールの添付を開いた",code:`【事例】
+Bさんは取引先を名乗るメールの添付ファイルを開いた。
+その後、PCの動作が急に重くなった。`,q:"Bさんがとるべき対応として適切なものは？",o:["PCをネットワークから切り離し、すぐに報告する","PCを再起動して様子を見る","添付ファイルを削除して何もなかったことにする"],a:0,
+ x:"マルウェア感染が疑われるときは、被害拡大を防ぐためにネットワークから切り離し、すぐに報告します。電源を切ると調査に必要な情報が消えることがあります。"},
+{sec:true,t:"退職者のアカウント",code:`【事例】
+半年前に退職した社員のIDで、
+社内システムにログインされた記録が見つかった。`,q:"再発防止策として最も適切なものは？",o:["パスワードの文字数を増やす","退職時のアカウント削除手順を定め、定期的にアカウントを棚卸しする","ログの保存をやめる"],a:1,
+ x:"不要なアカウントを残さないことが基本。退職・異動時の手続きと、定期的な棚卸しで漏れを防ぎます。"},
+{sec:true,t:"共有アカウント",code:`【事例】
+運用チームでは、本番サーバに全員が同じIDでログインしている。
+誤ったデータ削除が起きたが、誰の操作か分からなかった。`,q:"改善策として最も適切なものは？",o:["共有IDのパスワードを毎日変える","利用者ごとにIDを発行し、操作ログを記録する","本番サーバへのログインを禁止する"],a:1,
+ x:"個人ごとのIDと操作ログで「誰が・いつ・何をしたか」を追えるようにします。金融では監査の観点からも必須です。"},
+{sec:true,t:"パスワードの保存方法",code:`【事例】
+あるWebサービスのDBから利用者情報が流出した。
+パスワードは平文（そのままの文字列）で保存されていた。`,q:"パスワードの保存方法として適切なものは？",o:["Base64で変換して保存する","ソルトを付けてハッシュ化して保存する","共通鍵で暗号化して、鍵も同じDBに保存する"],a:1,
+ x:"パスワードはソルト付きのハッシュ値で保存し、元に戻せない形にします。Base64はただの変換で、すぐ元に戻せます。"},
+];
+
+/* ===== 仕事術（社会人スキル+）24レッスン。各レッスンに「今週のミッション」つき ===== */
+const SKT = [
+ {name:"仕組み化と時間術",e:"⏱",color:"#0e7490"},
+ {name:"会議と数字",e:"📊",color:"#7c3aed"},
+ {name:"伝える技術",e:"🗣",color:"#c2410c"},
+ {name:"考え方・学び方",e:"🧭",color:"#15803d"},
+];
+const SK = [
+/* ---- 仕組み化と時間術 ---- */
+{g:0,e:"🧱",t:"仕組みは1週に1つずつ",h:"やる気のある月曜に、改善を5つ同時に始めていませんか？",
+ p:["新しいやり方は、最初の数日は<b>覚える・慣れる・直す</b>でかえって時間がかかる。いわば「時間の前借り」","5つ同時に始めると前借りが5つ重なり、返すあてがないまま全部止まる。どれが原因で止まったのかも分からない","1つずつなら、前の週の仕組みで浮いた時間を次の仕組みづくりに回せる"],
+ ex:"「今週はこれ1つだけ」と決めて、金曜に<b>何日使えたか</b>を数える。5日中4日使えていたら、次の1つへ。",
+ m:"今週取り入れたい工夫を<b>1つだけ</b>選んで、メモに書いておく",
+ q:"新しい仕事の工夫を始めるとき、続きやすいのは？",o:["思いついたものを全部同時に始める","1週に1つずつ足していく","月末にまとめて始める"],a:1,
+ x:"1つずつなら負担が小さく、続いたかどうかも判定しやすい。浮いた時間で次の工夫を作れます。"},
+{g:0,e:"⌨️",t:"よく打つ文章を単語登録",h:"毎日同じ返信を一から打っていませんか？",
+ p:["スマホやPCの<b>ユーザー辞書</b>に、よく使う定型文を登録する","例：「しょうち」→「承知しました。確認のうえ、本日中にご連絡いたします。」","まずは<b>よく打つ3つ</b>だけ。多すぎると読みを忘れて使わなくなる"],
+ ex:"候補：「承知しました」「ご確認のほどよろしくお願いいたします」「お疲れさまです。〇〇です。」",
+ m:"よく打つ文を<b>3つ</b>、ユーザー辞書に登録する",
+ q:"定型文の単語登録を始めるときのコツは？",o:["思いつく限り50個登録する","よく使う3つから始める","登録せずに毎回打つ"],a:1,
+ x:"少なく始めて、使えているものだけ増やすのが長続きのコツです。"},
+{g:0,e:"📥",t:"「あとでやること」を1か所に",h:"メモが手帳、付箋、メール、チャットに散らばっていませんか？",
+ p:["頼まれごとや思いつきは、全部<b>同じ1か所</b>（メモアプリ1つ、ノート1冊など）に書く","置き場所が1つなら「どこに書いたっけ」が消え、抜け漏れが減る","書くときは「何を・誰に・いつまでに」をセットで"],
+ ex:"例：「□ 結合テスト仕様書のレビュー依頼（田中さんへ）11/28まで」",
+ m:"今日から「あとでやること」の置き場所を<b>1つ</b>に決める",
+ q:"タスクの書き留め方として良いのは？",o:["思いついた場所にその都度書く","決めた1か所にまとめて書く","覚えておけば書かなくていい"],a:1,
+ x:"1か所に集めておけば、見落としが減り、次の「今日やることを選ぶ」にもつなげやすくなります。"},
+{g:0,e:"🌅",t:"朝5分で「今日の3つ」を選ぶ",h:"1日の始まりに、やることを決めていますか？",
+ p:["朝いちばんに、1か所に集めたリストから<b>今日やる3つ</b>を選ぶ","3つに絞ると、割り込みが入っても「これだけは」が守れる","選ぶ基準は「期限が近い」「人を待たせている」「重要だけど後回しにしがち」"],
+ ex:"夕方に3つ終わっていたら、それで今日は合格。残りはボーナス。",
+ m:"明日の朝、<b>5分だけ</b>使って今日の3つを書き出す",
+ q:"朝のタスク選びで、選ぶ数の目安として紹介したのは？",o:["1つ","3つ","10個"],a:1,
+ x:"3つなら現実的にこなせて、達成感も得やすい数です。"},
+{g:0,e:"📅",t:"金曜に「使った日数」を数える",h:"始めた工夫が続いているか、どう判断する？",
+ p:["金曜に15分、今週の工夫を<b>何日使えたか</b>だけ数える","「使いやすいか」で判定すると、気分で評価がぶれる。日数なら迷わない","使えなかったなら、工夫を足すのではなく、<b>止まった1つを小さくする</b>"],
+ ex:"5日中4日 → 定着。次の工夫へ／5日中1日 → 手順を半分にして、もう1週ためす。",
+ m:"今週の金曜、取り入れた工夫を<b>何日使ったか</b>だけ数える",
+ q:"工夫が続いていないときにやるべきことは？",o:["新しい工夫をさらに足す","止まった工夫を小さく・簡単にする","全部やめる"],a:1,
+ x:"止まったときに次々足すと、どれも中途半端になります。まずは止まった1つを縮めましょう。"},
+{g:0,e:"🧹",t:"使わない仕組みは捨てる",h:"作った仕組み、全部残していませんか？",
+ p:["しばらく使っていないテンプレートやルールは、思い切って<b>捨てる</b>","残しておくだけで「どれを使えばいいか」迷う時間が生まれる","捨てて浮いた時間とスペースが、次の工夫の元手になる"],
+ ex:"数か月に一度、「この1か月使ったか？」で棚卸し。使っていなければ削除またはアーカイブ。",
+ m:"PCやスマホで、<b>1か月以上使っていない</b>テンプレや設定を1つ消す",
+ q:"作った仕組みを見直すときの考え方として良いのは？",o:["一度作ったものは全部残す","使っていないものは捨てる","毎週新しく作り直す"],a:1,
+ x:"使わない仕組みは迷いのもと。捨てることも仕組み化の一部です。"},
+/* ---- 会議と数字 ---- */
+{g:1,e:"➗",t:"数字は「比べて・割って」受け取る",h:"「今月クレームが20件です」と聞いたら、多い？少ない？",
+ p:["1つだけの数字では、良いのか悪いのか判断できない","<b>比べる</b>：先月や去年の同じ月は何件だった？","<b>割る</b>：何件中の20件？（分母は？）","どちらか1つ聞くだけで、その場の雰囲気で結論が決まるのを防げる"],
+ ex:"「先月は何件でしたか？」「全体の何件中ですか？」",
+ m:"次の会議で数字が出たら、<b>比べる質問か割る質問</b>を1つ頭の中で考える",
+ q:"「問い合わせが50件も来た」と聞いたとき、まず確かめたいことは？",o:["何人に案内して50件だったか","問い合わせた人の名前","50件の内容をすべて読む"],a:0,
+ x:"分母（何人に案内したか）が分かれば、多いのか少ないのか判断できます。"},
+{g:1,e:"🔄",t:"「悪くなってる」と感じたら反対の材料を探す",h:"人は物事を実際より悪く見がちです。",
+ p:["「最近みんなすぐ辞める」「評判が悪い」と感じたら、<b>反対の材料を1つ</b>探す","例：「3年続いている人は何人？」「選んだ人はどう言っている？」","悲観に偏ると、必要のない対策に時間とお金を使ってしまう"],
+ ex:"障害が続いて「品質が落ちている」と感じたら → 「障害のなかった月は？件数の推移は？」",
+ m:"最近「悪くなった」と感じたことを1つ選び、<b>反対の事実</b>を1つ探してみる",
+ q:"「業界全体が冷え込んでいる」と聞いたとき、反対の材料を探す質問は？",o:["伸びている会社はありますか？","いつから冷え込んでいますか？","誰が言っていましたか？"],a:0,
+ x:"反対の事実を1つ確かめるだけで、思い込みかどうかが見えてきます。"},
+{g:1,e:"🎯",t:"自分の意見には「外れる条件」を書く",h:"提案する側に回ったら、こちらが「答えを持っている人」です。",
+ p:["意見を言う前に、<b>この意見が間違っていたら何の数字で分かるか</b>を1つメモしておく","例：「A案が売れる」→「先行予約が30件未満なら外れ」","あとから都合よく解釈を変えるのを防げるし、議論も具体的になる"],
+ ex:"「この改修で問い合わせが減るはず。1か月後に前月比で減っていなければ、見直します」",
+ m:"自分の考えを1つ選んで、<b>「〇〇なら外れ」</b>という条件をメモする",
+ q:"提案するときに「外れる条件」を書いておく目的は？",o:["相手を言い負かすため","あとから判断を都合よく変えないため","会議を長引かせるため"],a:1,
+ x:"判断の基準を先に決めておけば、結果を見て冷静に見直せます。"},
+{g:1,e:"🧩",t:"会議では「事実を1つ足す」",h:"会議で発言するのが怖い…という人へ。",
+ p:["黙ってしまうのは、相手の<b>答え</b>に自分の答えでぶつかろうとするから。知識の量で負けるのは当たり前","発言は「反対意見」でなくていい。<b>確かめた事実を1つ足す</b>だけで十分","例：「データ的にも明らかです」と言われたら →「去年の同じ月と並べても同じ動きですか？」"],
+ ex:"新人の「確認の質問」は、議論の穴を見つけるいちばん役に立つ発言になることが多い。",
+ m:"次の会議で、<b>事実を確かめる質問</b>を1つだけ用意して参加する",
+ q:"新人が会議で発言するときの考え方として紹介したのは？",o:["必ず反対意見を言う","確かめた事実や質問を1つ足す","上司と同じ意見だけ言う"],a:1,
+ x:"答えでぶつからなくても、事実や確認の質問で議論に貢献できます。"},
+{g:1,e:"🗒",t:"議題は毎回「同じ3欄」で書く",h:"会議の準備、毎回ゼロから考えていませんか？",
+ p:["議題を書くときは、いつも同じ型を使う。例：<b>①目的 ②決めたいこと ③判断材料</b>","型が同じなら、準備も早く、参加者も読み慣れる","「決めたいこと」が書けないなら、その会議は報告だけで済むかもしれない"],
+ ex:"①目的：結合テストの開始可否を判断 ②決めたいこと：12/1開始でよいか ③材料：単体テスト完了率、未解決バグ数",
+ m:"次に会議やミーティングに出るとき、<b>3欄</b>でメモを作ってみる",
+ q:"議題の型を毎回同じにするメリットは？",o:["準備が早くなり、読み手も慣れる","会議の時間が必ず半分になる","議事録が不要になる"],a:0,
+ x:"同じ型をくり返すことで、書く人も読む人も楽になります。"},
+{g:1,e:"✅",t:"議事メモに「決まったこと」欄を作る",h:"会議のあと、「で、何が決まったんだっけ？」",
+ p:["議事メモの<b>いちばん上</b>に「決まったこと」「宿題（誰が・いつまでに）」の欄を作る","発言の記録より、決定事項とToDoのほうが後で何倍も役に立つ","決まったことは、あとでやることの1か所にも移しておく"],
+ ex:"【決定】12/1から結合テスト開始　【宿題】未解決バグ3件の対応方針（佐藤さん・11/28）",
+ m:"次の議事メモで、<b>「決まったこと」欄</b>を最初に作っておく",
+ q:"議事メモで最初に書いておくと良いのは？",o:["会議の雰囲気","決まったことと宿題","参加者の服装"],a:1,
+ x:"読む人が知りたいのは「何が決まり、誰が何をするか」です。"},
+/* ---- 伝える技術 ---- */
+{g:2,e:"🎤",t:"結論から話す（PREP法）",h:"話しているうちに、何が言いたいか分からなくなる…",
+ p:["<b>P</b>oint（結論）→ <b>R</b>eason（理由）→ <b>E</b>xample（具体例）→ <b>P</b>oint（結論）の順で話す","最初の一言で「何の話か」が伝わるので、忙しい上司にも聞いてもらいやすい","報告・相談・メール、どれにも使える"],
+ ex:"「テストは予定どおり終わりそうです（結論）。残り20件で、1日10件ペースだからです（理由）…」",
+ m:"今日誰かに何かを伝えるとき、<b>最初の一文を結論</b>にする",
+ q:"PREP法の最初のPは何？",o:["Plan（計画）","Point（結論）","Process（手順）"],a:1,
+ x:"Point（結論）から始め、理由・具体例を続けて、最後にもう一度結論で締めます。"},
+{g:2,e:"⏰",t:"「いつまでに」を必ず確認する",h:"「できるだけ早く」は、人によって1時間後にも1週間後にもなる。",
+ p:["頼まれたら<b>「いつまでに必要ですか？」</b>と聞く","頼むときも「〇日の〇時までに」と具体的に伝える","期限に間に合わなそうなら、期限が来る前に早めに相談する"],
+ ex:"「承知しました。明日の15時までにお送りする形でよろしいでしょうか？」",
+ m:"今週、頼まれごとを受けたら<b>必ず期限を確認</b>する",
+ q:"「急ぎでお願い」と頼まれたときの良い返し方は？",o:["とりあえず全部の作業を止めて取りかかる","「何時までに必要ですか？」と確認する","急ぎかどうかは自分で判断する"],a:1,
+ x:"期限があいまいなまま動くと、優先順位を間違えやすくなります。"},
+{g:2,e:"📈",t:"進捗報告は「予定・実績・見込み」",h:"「順調です」だけでは、上司は安心できません。",
+ p:["<b>予定</b>：今日までに何をする予定だったか","<b>実績</b>：実際にどこまで終わったか","<b>見込み</b>：このままだといつ終わりそうか、困っていることはあるか"],
+ ex:"「テスト50件の予定のうち45件完了。残り5件は明日午前に終わる見込みです。1件だけ仕様の確認が必要です」",
+ m:"次の進捗報告を<b>予定・実績・見込み</b>の3点で伝える",
+ q:"進捗報告に含める3点として紹介したのは？",o:["予定・実績・見込み","感想・反省・決意","昨日・今日・明日の天気"],a:0,
+ x:"数字で予定と実績を並べ、今後の見込みを添えると、聞く側が判断しやすくなります。"},
+{g:2,e:"⚠️",t:"遅れそうなら「半分の時点」で言う",h:"締め切り直前の「できませんでした」は、誰も助けられない。",
+ p:["作業の<b>半分の時点</b>で予定より遅れていたら、その時点で相談する","早く言えば、人を増やす・範囲を減らす・期限をずらすなど、打てる手が多い","悪い報告ほど早く。それだけで信頼は落ちない、むしろ上がる"],
+ ex:"「3日の作業ですが、1.5日たって3割しか進んでいません。進め方を相談させてください」",
+ m:"今週の作業で、<b>半分の時点</b>に進み具合をチェックするタイミングを決めておく",
+ q:"遅れそうなとき、相談するのに一番良いタイミングは？",o:["締め切り当日","遅れに気づいた時点（できれば作業の途中）","終わってから"],a:1,
+ x:"早いほど対策の選択肢が多くなります。途中での相談はむしろ評価されます。"},
+{g:2,e:"📝",t:"仕事の受け方：4つの確認",h:"頼まれた仕事、言われたとおりに作ったのにやり直し…",
+ p:["<b>目的</b>：何のために使うのか","<b>期限</b>：いつまでに必要か","<b>完成イメージ</b>：どんな形で渡せばいいか（Excel？メール？どの程度の詳しさ？）","<b>優先度</b>：今の作業とどちらを先にするか"],
+ ex:"「確認させてください。この資料は来週の定例で使うもので、木曜までにExcelで、ざっくりでよい、という理解で合っていますか？」",
+ m:"次に仕事を頼まれたら、<b>4つのうち2つ以上</b>を確認する",
+ q:"頼まれた仕事の「完成イメージ」を確認する目的は？",o:["作業を断るため","手戻り（やり直し）を防ぐため","時間を稼ぐため"],a:1,
+ x:"最初に完成形をすり合わせておくと、やり直しが大幅に減ります。"},
+{g:2,e:"🙇",t:"よくある敬語の間違い",h:"新人がやりがちな、ちょっと惜しい言い回し。",
+ p:["「<b>了解しました</b>」→ 目上の人やお客さんには「<b>承知しました</b>」「かしこまりました」が無難","「<b>おっしゃられる</b>」は二重敬語 →「<b>おっしゃる</b>」","「<b>ご苦労さまです</b>」は目上から目下に使う言葉 → 社内では「<b>お疲れさまです</b>」","「〇〇部長様」は敬称の重複 →「〇〇部長」または「部長の〇〇様」"],
+ ex:"迷ったら「承知しました」「お疲れさまです」の2つでほぼ乗り切れます。",
+ m:"今週のメールで、<b>「承知しました」</b>を使ってみる",
+ q:"上司やお客さんへの返事として最も無難なのは？",o:["了解です","承知しました","ご苦労さまです"],a:1,
+ x:"「承知しました」は目上の人にも安心して使える表現です。"},
+/* ---- 考え方・学び方 ---- */
+{g:3,e:"🔎",t:"調べる→聞く、の時間の上限を決める",h:"ずっと1人で悩むのも、すぐ聞きすぎるのも困りもの。",
+ p:["まず自分で調べる。ただし<b>時間の上限</b>（例：15〜30分）を決める","上限を過ぎたら、調べたことをまとめて相談する","聞くときは「やりたいこと・試したこと・起きたこと」をセットで"],
+ ex:"「〇〇のエラーで止まっています。△△と□□は試しました。15分調べて分からなかったので相談させてください」",
+ m:"困ったときに<b>「〇分調べたら聞く」</b>という自分ルールを決める",
+ q:"分からないことがあったときの進め方として良いのは？",o:["何時間でも自分で調べ続ける","時間を決めて調べ、だめなら整理して相談する","調べずにすぐ聞く"],a:1,
+ x:"調べる力と、適切なタイミングで相談する力の両方が大事です。"},
+{g:3,e:"🪞",t:"メモは「事実」と「解釈」を分ける",h:"「お客さんが怒っていた」は事実？",
+ p:["<b>事実</b>：実際に起きたこと（「3回同じ質問をされた」）","<b>解釈</b>：自分の受け止め方（「怒っていたようだ」）","2つを分けて書くと、報告を受けた人が正しく判断できる"],
+ ex:"【事実】障害は10:05〜10:20、ATM 12台で発生　【推測】原因はネットワーク機器の可能性",
+ m:"今日のメモのうち1つを、<b>事実と推測</b>に分けて書き直してみる",
+ q:"次のうち「事実」にあたるのは？",o:["お客さんは不満そうだった","問い合わせが昨日より5件多かった","たぶんシステムが原因だ"],a:1,
+ x:"数や時刻など、確かめられるものが事実。「〜そう」「たぶん」は解釈・推測です。"},
+{g:3,e:"🧮",t:"見積もりは「実績」で上手になる",h:"「これ、どれくらいでできる？」に答えられますか？",
+ p:["作業の前に<b>予想時間</b>を書き、終わったら<b>実際にかかった時間</b>を記録する","最初は2倍くらいずれるのが普通。記録を続けると自分の「ずれ方のクセ」が分かる","答えるときは少し余裕（バッファ）を持たせる"],
+ ex:"予想2時間 → 実績3.5時間。「調べものに時間がかかるクセがある」と分かれば、次は3時間と答えられる。",
+ m:"今日の作業1つで、<b>予想時間と実績</b>をメモする",
+ q:"見積もりの精度を上げるいちばんの方法は？",o:["いつも短めに答える","予想と実績を記録してずれを知る","見積もりを聞かれたら断る"],a:1,
+ x:"予想と実績の差を知ることで、次の見積もりが確実に正確になっていきます。"},
+{g:3,e:"🔁",t:"ミスは「人」ではなく「仕組み」で防ぐ",h:"同じミスをくり返さないために。",
+ p:["ミスの原因を「不注意でした」で終わらせない","「<b>なぜ起きたか</b>」を数回くり返して、手順や仕組みの問題までたどる（なぜなぜ分析）","対策は「気をつける」ではなく、チェックリストや自動化など<b>仕組み</b>にする"],
+ ex:"宛先を間違えた → なぜ？ → 似た名前が候補に出た → なぜ？ → 自動補完に頼っていた → 対策：送信前に宛先を読み上げる手順を追加",
+ m:"最近の小さなミスを1つ選び、<b>「なぜ」を3回</b>くり返してみる",
+ q:"再発防止策として最も効果が期待できるのは？",o:["「次から気をつけます」と言う","チェックリストなどの仕組みで防ぐ","ミスをした人を外す"],a:1,
+ x:"人の注意力には限界があります。仕組みで防ぐのが再発防止の基本です。"},
+{g:3,e:"📦",t:"雛形とFAQを作って人に渡す",h:"同じ質問に何度も答えていませんか？",
+ p:["よく作る資料は<b>雛形（テンプレート）</b>を1枚作っておく","よく聞かれる質問は、答えを<b>FAQ</b>としてまとめておく","人に渡せる形にすれば、自分の時間が浮き、チームの力にもなる"],
+ ex:"新人のうちに作った「環境構築手順メモ」は、翌年の新人にとって最高の贈り物になる。",
+ m:"研修や作業で調べたことを1つ、<b>他の人が読んでも分かる形</b>でまとめる",
+ q:"FAQをまとめておくメリットとして正しいのは？",o:["同じ質問に答える時間が減る","質問されなくなるので寂しくない","自分しか分からないようにできる"],a:0,
+ x:"一度まとめれば何度でも使えます。人に渡せる形にすることで価値が大きくなります。"},
+{g:3,e:"😴",t:"体調管理も仕事のうち",h:"最後は、すべての土台の話。",
+ p:["睡眠不足は集中力と判断力を下げ、ミスの原因になる","入社直後は環境の変化で疲れやすい。<b>平日の睡眠時間</b>を一定に保つ","しんどいときは早めに相談する。休むのも立派な判断"],
+ ex:"本番作業や障害対応がある金融の現場では、「万全の状態で臨む」ことも責任の一つ。",
+ m:"今週、<b>寝る時間をそろえる</b>日を3日つくる",
+ q:"入社直後の体調管理で大切なこととして紹介したのは？",o:["休日にまとめて寝ればよい","平日の睡眠時間を一定に保つ","疲れても相談しない"],a:1,
+ x:"毎日の睡眠リズムを整えることが、集中力とミス防止の土台になります。"},
+];
+
+/* ===== 仕事術 追加（テーマ5〜9） ===== */
+SKT.push(
+ {name:"メール・チャット",e:"✉️",color:"#2563eb"},
+ {name:"資料・ドキュメント",e:"📄",color:"#b45309"},
+ {name:"チームと人間関係",e:"🤝",color:"#db2777"},
+ {name:"自己管理・成長",e:"🌱",color:"#059669"},
+ {name:"金融SEの作法",e:"🏦",color:"#334155"},
+);
+const SK2 = [
+/* ---- 4 メール・チャット ---- */
+[
+{g:4,e:"📬",t:"件名だけで用件が伝わるメール",h:"受信箱に100通。あなたのメールは開いてもらえる？",
+ p:["件名の頭に<b>【ご確認依頼】【ご報告】【至急】</b>などの種類をつける","件名に<b>何について・いつまでに</b>を入れる","本文の1行目で用件を言い切る。あいさつは短く"],
+ ex:"×「先日の件」　○「【ご確認依頼】結合テスト仕様書v1.2（11/28まで）」",
+ m:"今週送るメールの<b>件名に【種類】と期限</b>を入れる",
+ q:"件名として最も分かりやすいのは？",o:["お世話になっております","先日の件について","【ご確認依頼】設計書レビュー（12/2まで）"],a:2,
+ x:"件名だけで「何の用件で、いつまでか」が分かると、相手が優先順位をつけやすくなります。"},
+{g:4,e:"💬",t:"ビジネスチャットの作法",h:"TeamsやSlack、メールと同じ感覚で使っていませんか？",
+ p:["「お疲れさまです」の後に<b>用件をまとめて1投稿</b>で書く（「今いいですか？」だけの投稿は避ける）","スレッドで返信して、話題を散らかさない","急ぎでない連絡は、相手の勤務時間外を避ける。<b>メンション</b>は必要な人だけ"],
+ ex:"×「〇〇さん、今お時間ありますか？」→（返事待ち）　○「〇〇さん、〇〇の件で5分ほど相談したいです。内容は△△です。今日の15時以降でご都合いかがでしょうか」",
+ m:"チャットで相談するとき、<b>用件まで1回で書く</b>",
+ q:"チャットで相談したいときの書き方として良いのは？",o:["「今いいですか？」とだけ送る","用件と希望の時間までまとめて1回で送る","全員にメンションする"],a:1,
+ x:"用件まで書けば、相手は都合のよいときに読んで判断できます。往復の回数も減ります。"},
+{g:4,e:"🛋",t:"クッション言葉で角を立てない",h:"お願い・お断り・指摘を、やわらかく伝える一言。",
+ p:["お願い：「<b>お手数ですが</b>」「<b>恐れ入りますが</b>」","お断り：「<b>あいにく</b>」「<b>せっかくですが</b>」","確認・指摘：「<b>念のため確認ですが</b>」「<b>私の理解が違っていたら申し訳ないのですが</b>」"],
+ ex:"「恐れ入りますが、12/1までにご回答いただけますでしょうか」",
+ m:"依頼メールに<b>クッション言葉を1つ</b>入れてみる",
+ q:"相手の誤りを指摘するときの前置きとして適切なのは？",o:["「それ違いますよね」","「念のため確認ですが」","「前も言いましたが」"],a:1,
+ x:"クッション言葉を挟むと、内容は同じでも受け取られ方がやわらかくなります。"},
+{g:4,e:"🙅",t:"上手な断り方",h:"新人でも、すべてを引き受けられるわけではありません。",
+ p:["断るときは<b>理由＋代わりの案</b>をセットで伝える","代案の例：「明日なら対応できます」「〇〇さんが詳しいです」「この部分だけなら今日できます」","抱えきれないのに引き受けて遅れるほうが、相手に迷惑がかかる"],
+ ex:"「申し訳ありません、今日は〇〇の締め切りがあり難しいです。明日の午前中であれば対応できますが、いかがでしょうか」",
+ m:"引き受けるか迷ったら、<b>代案つき</b>で返事をしてみる",
+ q:"依頼を断るときに添えると良いのは？",o:["代わりの案","長い言い訳","無言"],a:0,
+ x:"代案があれば、相手は次の手を考えられます。断っても信頼は損なわれません。"},
+{g:4,e:"🔔",t:"催促はやわらかく、具体的に",h:"返事が来ない…どう聞く？",
+ p:["期限の<b>前日</b>など、余裕をもってリマインドする","責める言い方は避け、「<b>行き違いでしたら失礼いたします</b>」を添える","いつまでに何が必要か、を改めて書く"],
+ ex:"「先日お送りした〇〇の件、その後いかがでしょうか。明日12時までにご回答いただけると助かります。行き違いでしたら失礼いたします」",
+ m:"返事待ちの案件を1つ見つけ、<b>やわらかく催促</b>してみる",
+ q:"催促メールに添える一言として適切なのは？",o:["「まだですか？」","「行き違いでしたら失礼いたします」","「至急！！！」"],a:1,
+ x:"相手がすでに送っている可能性に配慮した一言で、角を立てずに確認できます。"},
+{g:4,e:"⚡",t:"返信は「すぐ・一言」でも価値がある",h:"調べるのに時間がかかるとき、返事を止めていませんか？",
+ p:["すぐ答えられない内容でも、<b>受け取ったことだけ先に返す</b>","「確認して〇時までにご連絡します」と、次の連絡時刻を伝える","相手は「届いているか」「いつ分かるか」が分かるだけで安心できる"],
+ ex:"「承知しました。確認のうえ、本日17時までにご連絡します」",
+ m:"今週、すぐ答えられない連絡に<b>一次返信</b>をしてみる",
+ q:"すぐ答えられない問い合わせを受けたとき、まずするべきことは？",o:["分かるまで何も返さない","受け取ったことと、いつ回答するかを返す","別の人に転送して終わり"],a:1,
+ x:"一次返信で「いつ回答するか」を伝えておけば、相手は待ち時間の予定を立てられます。"},
+],
+/* ---- 5 資料・ドキュメント ---- */
+[
+{g:5,e:"🖼",t:"1枚1メッセージ",h:"スライドに言いたいことを全部詰め込んでいませんか？",
+ p:["1枚のスライドで言いたいことは<b>1つ</b>","スライドのタイトルを、そのページの<b>結論の文</b>にする（「現状」ではなく「テスト進捗は予定より2日遅れ」）","タイトルだけ読めば全体の話が分かるのが理想"],
+ ex:"×タイトル「進捗状況」　○タイトル「結合テストは残り10件、12/3に完了見込み」",
+ m:"次に作る資料で、<b>タイトルを結論の文</b>にしてみる",
+ q:"スライドのタイトルとして分かりやすいのは？",o:["「課題」","「課題は環境の不足。12/1までに1台追加が必要」","「その他」"],a:1,
+ x:"タイトルに結論を書けば、忙しい人でもタイトルだけで要点がつかめます。"},
+{g:5,e:"🔤",t:"あいまいな言葉を使わない",h:"「なるべく早く」「適宜」「など」…読む人によって意味が変わる言葉。",
+ p:["設計書や依頼文では、<b>数字と固有名詞</b>で書く","「なるべく早く」→「12/1 17時まで」、「大量の」→「1万件の」","「〜など」は対象がぼやける。全部挙げるか、「〜を含む」と範囲をはっきり書く"],
+ ex:"×「エラー時は適宜対応する」　○「エラー時は処理を中断し、エラーコードをログに出力して運用担当にメールで通知する」",
+ m:"自分の書いた文章から、<b>あいまいな言葉を1つ</b>数字や具体的な言葉に直す",
+ q:"設計書の書き方として適切なのは？",o:["必要に応じて適宜処理する","入力が10桁以外ならエラーメッセージE001を表示する","いい感じに処理する"],a:1,
+ x:"条件と動作が具体的に書かれていれば、作る人もテストする人も迷いません。"},
+{g:5,e:"✏️",t:"主語と述語をはっきり書く",h:"「〇〇を送信する」…送るのは誰？",
+ p:["日本語は主語を省きがち。設計書では「<b>システムが</b>」「<b>利用者が</b>」「<b>運用担当が</b>」を明記する","1文は短く。1文に1つの動作","「〜して、〜して、〜する」と長くなったら箇条書きに分ける"],
+ ex:"×「入力内容を確認し、問題がなければ登録する」　○「①利用者が登録ボタンを押す ②システムが入力内容を検査する ③問題がなければシステムがDBに登録する」",
+ m:"今日書く文章で、<b>1文を短く</b>・主語を入れることを意識する",
+ q:"設計書の文として誤解が少ないのは？",o:["確認後、送信","システムは、入力チェックに成功した場合、確認メールを利用者に送信する","チェックして送る"],a:1,
+ x:"誰が・いつ・何をするかがそろうと、読み手による解釈のずれがなくなります。"},
+{g:5,e:"📊",t:"見やすいExcel資料のルール",h:"金融SEの資料はほぼExcel。見やすさで差がつきます。",
+ p:["<b>フォントと色をそろえる</b>（色は意味のあるところだけ）","数字は<b>右寄せ・3桁区切り</b>、文字は左寄せ","見出し行は<b>ウィンドウ枠の固定</b>で常に見えるように","保存するときは<b>A1セルを選択</b>し、先頭シートを表示した状態で（開いた人が迷わない）"],
+ ex:"「A1セルで保存」は地味だけど、職場によっては新人がよく注意されるポイント。",
+ m:"次に作るExcelで、<b>3桁区切りと枠の固定</b>を使う",
+ q:"Excelで数値を表示するときの基本は？",o:["中央寄せ","右寄せ・3桁区切り","色をたくさん使う"],a:1,
+ x:"数字は右寄せ・3桁区切りにすると、桁の比較がしやすくなります。"},
+{g:5,e:"🔍",t:"提出前のセルフチェック",h:"出す前の5分で、レビューの指摘は半分になる。",
+ p:["<b>誤字脱字</b>：声に出すつもりで読み直す","<b>表記ゆれ</b>：「ユーザ／ユーザー」「行う／おこなう」をそろえる","<b>数字の整合</b>：合計・日付・バージョン番号が他の資料と合っているか","<b>改版履歴</b>：いつ・誰が・何を変えたか書いたか"],
+ ex:"自分用のチェックリストを作って、提出前に毎回見るのが一番の近道。",
+ m:"自分用の<b>提出前チェックリスト</b>（3項目でOK）を作る",
+ q:"「ユーザ」と「ユーザー」が混在している状態を何という？",o:["表記ゆれ","誤変換","文字化け"],a:0,
+ x:"表記ゆれは読み手を混乱させ、品質が低く見えてしまいます。どちらかに統一しましょう。"},
+{g:5,e:"🗺",t:"図にすると一発で伝わる",h:"文章で10行かかる説明が、図なら1枚。",
+ p:["システム間のやりとりは<b>箱と矢印</b>の図にする","処理の流れは<b>フローチャート</b>、時間の流れは<b>シーケンス図</b>","打ち合わせでは、ホワイトボードやPCで<b>描きながら</b>話すと認識がそろう"],
+ ex:"「勘定系 → 全銀システム → 他行」と矢印で描くだけで、振込の流れの説明が一気に伝わる。",
+ m:"今週、誰かに何かを説明するとき、<b>簡単な図</b>を1つ描いてみる",
+ q:"処理の分岐や順番を表すのに向いている図は？",o:["フローチャート","円グラフ","名刺"],a:0,
+ x:"フローチャートは、条件による分岐や処理の順番を表すのに向いています。"},
+],
+/* ---- 6 チームと人間関係 ---- */
+[
+{g:6,e:"🙏",t:"「ありがとう」を具体的に",h:"感謝は、伝え方で効果が変わります。",
+ p:["「ありがとうございます」に<b>何が助かったか</b>を1つ添える","例：「レビューで〇〇を指摘いただいたおかげで、テストで手戻りがありませんでした」","具体的な感謝は、相手の記憶に残り、次も助けてもらいやすくなる"],
+ ex:"×「ありがとうございました」　○「教えていただいたgrepのやり方で、ログ調査が30分から5分になりました。ありがとうございます」",
+ m:"今週、誰かに<b>具体的なお礼</b>を1回伝える",
+ q:"感謝の伝え方として相手に伝わりやすいのは？",o:["「どうも」","何が助かったかを添えて伝える","心の中で思うだけ"],a:1,
+ x:"何が助かったかを具体的に言うと、相手も自分の行動の価値が分かってうれしいものです。"},
+{g:6,e:"🗂",t:"フィードバックの受け止め方",h:"厳しい指摘を受けたとき、どう反応する？",
+ p:["まずは<b>「ご指摘ありがとうございます」</b>と受け止める。言い訳から入らない","指摘の意図が分からなければ「〇〇という理解で合っていますか？」と確認する","指摘は<b>あなたという人</b>ではなく<b>成果物</b>に対するもの"],
+ ex:"指摘をメモして、同じ指摘を二度受けなければ、それだけで成長が伝わる。",
+ m:"次に指摘を受けたら、<b>まず「ありがとうございます」</b>と言ってからメモする",
+ q:"レビューで指摘を受けたときの最初の反応として良いのは？",o:["すぐに理由を説明して反論する","受け止めてお礼を言い、メモする","聞かなかったことにする"],a:1,
+ x:"受け止めてから必要に応じて確認する、という順番が信頼につながります。"},
+{g:6,e:"🧑‍🏫",t:"先輩を上手に頼る",h:"「忙しそうで聞けない…」を解決する。",
+ p:["相手の都合を聞く：「<b>5分ほどよろしいですか？</b>」と時間の目安を伝える","質問はまとめて聞く。急ぎでないものは1日1〜2回にまとめる","教わったことは<b>メモして、二度聞かない</b>"],
+ ex:"「〇〇さん、5分ほどよろしいでしょうか。〇〇の件で2点質問があります」",
+ m:"質問するとき、<b>「〇分ほど」と時間の目安</b>を添える",
+ q:"忙しそうな先輩に質問するときのコツは？",o:["時間の目安と質問の数を先に伝える","後ろから肩をたたく","聞かずに自分の想像で進める"],a:0,
+ x:"「5分で2点」と分かれば、相手も今答えるか後にするか判断できます。"},
+{g:6,e:"☕",t:"雑談は「仕事の潤滑油」",h:"雑談が苦手でも大丈夫。",
+ p:["雑談の目的は、話を盛り上げることではなく<b>話しかけやすい関係</b>を作ること","ネタは天気、季節、お昼ごはん、週末など、誰でも話せるもので十分","聞き役に回り、相手の話に「<b>それで、どうなったんですか？</b>」と1つ質問する"],
+ ex:"困ったときに相談しやすい関係は、普段の小さな会話から生まれる。",
+ m:"今週、同期や先輩に<b>仕事以外の話題</b>で1回話しかける",
+ q:"雑談の一番の目的として紹介したのは？",o:["話を盛り上げて笑いを取ること","話しかけやすい関係を作ること","情報を聞き出すこと"],a:1,
+ x:"相談しやすい関係ができると、仕事で困ったときにも助けを求めやすくなります。"},
+{g:6,e:"📛",t:"名前と顔を早く覚える",h:"配属初日、人の名前が覚えられない…",
+ p:["自己紹介の後、<b>メモに名前と特徴</b>を書く（座席表に書き込むのもおすすめ）","会話の中で相手の<b>名前を呼ぶ</b>と覚えやすい","覚えていなかったら、早めに「失礼ですが、もう一度お名前を…」と聞くほうが良い"],
+ ex:"「〇〇さん、ありがとうございます」と名前を添えるだけで、相手の印象もぐっと良くなる。",
+ m:"新しく会った人の<b>名前をメモ</b>して、次に会ったとき名前で呼ぶ",
+ q:"人の名前を覚えるコツとして紹介したのは？",o:["会話の中で名前を呼ぶ","覚えたふりをし続ける","名刺をしまい込む"],a:0,
+ x:"実際に名前を口にすると記憶に残りやすく、相手との距離も縮まります。"},
+{g:6,e:"🗓",t:"1on1は「自分の時間」",h:"上司との1対1の面談、何を話せばいい？",
+ p:["1on1は評価の場ではなく、<b>自分のための相談の時間</b>","事前に話したいことを<b>メモで3つ</b>用意する（困っていること、挑戦したいこと、聞きたいこと）","話した内容と、次までにやることを記録しておく"],
+ ex:"「最近SQLのレビューで指摘が多いので、おすすめの勉強方法を聞きたいです」",
+ m:"次の面談や相談の前に、<b>話したいことを3つ</b>メモしておく",
+ q:"上司との1on1の準備として良いのは？",o:["何も考えずに参加する","話したいことを事前にメモしておく","すべて上司に任せる"],a:1,
+ x:"準備しておくと、限られた時間で本当に話したいことを相談できます。"},
+],
+/* ---- 7 自己管理・成長 ---- */
+[
+{g:7,e:"📓",t:"日報は「明日の自分」への手紙",h:"日報、ただの作業記録になっていませんか？",
+ p:["書くのは<b>やったこと・分かったこと・明日やること</b>の3つ","「分かったこと」を1行書くだけで、学びが積み上がる","明日やることを書いておけば、朝すぐに仕事を始められる"],
+ ex:"【やったこと】単体テスト20件　【分かったこと】日付の境界値は月末も試す　【明日】残り10件と結果まとめ",
+ m:"今日の終わりに、<b>3行の日報</b>を書いてみる（自分用でOK）",
+ q:"日報に書くと学びが積み上がる項目は？",o:["分かったこと・気づいたこと","今日の天気","昼ごはんのメニュー"],a:0,
+ x:"「分かったこと」を毎日1行残すと、数か月後には自分だけのノウハウ集になります。"},
+{g:7,e:"🎯",t:"目標は「SMART」に",h:"「スキルアップする」は目標になっていない？",
+ p:["<b>S</b>pecific（具体的）、<b>M</b>easurable（測れる）、<b>A</b>chievable（達成できる）、<b>R</b>elevant（意味がある）、<b>T</b>ime-bound（期限がある）","×「SQLを頑張る」→ ○「3月末までにSQLの練習問題を30問解く」","大きな目標は、週単位の小さな目標に分ける"],
+ ex:"このアプリなら「目標日までに120レッスン完了」がまさにSMARTな目標。",
+ m:"これから3か月の目標を<b>1つ、SMART</b>の形で書いてみる",
+ q:"SMARTの「T」が表すものは？",o:["Team（チーム）","Time-bound（期限がある）","Talent（才能）"],a:1,
+ x:"期限があることで、計画が立てやすく、達成できたかどうかも判断できます。"},
+{g:7,e:"📚",t:"勉強は「毎日少し」が最強",h:"週末にまとめて5時間より、毎日15分。",
+ p:["学習は<b>間隔をあけて繰り返す</b>ほど記憶に残る（分散学習）","「朝の電車」「昼休みの10分」など、<b>いつやるか</b>を決めておく","やる気に頼らず、<b>習慣</b>にする"],
+ ex:"このアプリの「1日1レッスン＋科目B 1問」は、まさに分散学習の形。",
+ m:"毎日の勉強時間を<b>いつ取るか</b>決めて、1週間続けてみる",
+ q:"記憶に残りやすい勉強の仕方は？",o:["試験前日に一気に詰め込む","間隔をあけて少しずつ繰り返す","1回読んだら終わり"],a:1,
+ x:"時間をおいて何度も思い出すほど、長く記憶に残ります。"},
+{g:7,e:"🔄",t:"週に1回、15分の振り返り",h:"忙しいときほど、立ち止まる時間が大事。",
+ p:["金曜などに15分、<b>うまくいったこと・うまくいかなかったこと・次に試すこと</b>を書く（KPT法）","Keep（続ける）、Problem（問題）、Try（次に試す）","Tryは<b>1つだけ</b>。たくさん決めても続かない"],
+ ex:"K：朝に3つ選ぶのは続いた　P：午後に集中が切れる　T：15時に5分休憩を入れる",
+ m:"今週の金曜に、<b>KPTを1つずつ</b>書いてみる",
+ q:"KPT法の「T」は何？",o:["Task（作業）","Try（次に試すこと）","Time（時間）"],a:1,
+ x:"Keep・Problem・Tryで振り返り、Tryを次の週の行動につなげます。"},
+{g:7,e:"🧘",t:"ストレスとの付き合い方",h:"新しい環境は、思った以上に疲れます。",
+ p:["「疲れている」と<b>気づく</b>ことが第一歩（眠れない、食欲がない、休日も仕事が頭から離れない）","自分なりの<b>気分転換リスト</b>を作っておく（散歩、音楽、運動、好きな食べ物など）","つらいときは<b>早めに相談</b>する。上司、同期、人事、産業医など頼れる先はたくさんある"],
+ ex:"相談することは弱さではなく、長く働くための大事なスキル。",
+ m:"自分の<b>気分転換リスト</b>を3つ書いておく",
+ q:"つらさが続いているときの対応として適切なのは？",o:["誰にも言わずに我慢する","早めに信頼できる人や窓口に相談する","休日も仕事をして気を紛らわす"],a:1,
+ x:"早めに相談すれば、打てる手が多いうちに対処できます。"},
+{g:7,e:"💪",t:"失敗したあとの立ち直り方",h:"新人のうちは、失敗して当たり前。",
+ p:["まずは<b>事実を報告</b>し、影響を小さくすることに集中する","落ち着いたら「<b>次はどうするか</b>」を1つ決める。自分を責め続けない","失敗の経験談は、後輩にとって一番役に立つ知識になる"],
+ ex:"「何が起きたか・なぜ起きたか・次にどうするか」の3点をメモにしておけば、同じ失敗は防げる。",
+ m:"最近の小さな失敗を1つ思い出し、<b>次はどうするか</b>を1行で書く",
+ q:"失敗した直後に最優先すべきことは？",o:["自分を責め続ける","事実を報告して影響を小さくする","なかったことにする"],a:1,
+ x:"まず報告と影響の抑え込み。振り返りは、落ち着いてからで大丈夫です。"},
+],
+/* ---- 8 金融SEの作法 ---- */
+[
+{g:8,e:"🗄",t:"クリアデスクとクリアスクリーン",h:"金融の現場の、毎日の基本ルール。",
+ p:["<b>クリアデスク</b>：席を離れるときや帰るときは、書類を机に出しっぱなしにしない（鍵付きの引き出しへ）","<b>クリアスクリーン</b>：席を立つときは必ずPCを<b>画面ロック</b>（Windowsなら「Windowsキー＋L」）","印刷した資料はすぐ取りに行き、不要になったらシュレッダーへ"],
+ ex:"「Windowsキー＋L」は今日から指に覚えさせておくと、入社後に困りません。",
+ m:"今日から、席を立つときに<b>画面ロック</b>する習慣をつける",
+ q:"席を離れるとき、PCで必ずすることは？",o:["画面の明るさを下げる","画面ロックをかける","音量を消す"],a:1,
+ x:"短時間でも画面ロック。金融の現場では徹底されている基本ルールです。"},
+{g:8,e:"🤐",t:"守秘義務とSNS",h:"「今日〇〇銀行の案件でさ…」は絶対NG。",
+ p:["仕事で知ったお客さんの情報、案件名、システムの中身は<b>社外に話さない</b>","SNSに職場の写真や仕事の愚痴を投稿しない（画面やホワイトボードが写り込むことも）","電車や飲食店など、<b>人のいる場所で仕事の話をしない</b>"],
+ ex:"案件名がコードネームで呼ばれるのは、外で聞かれても分からないようにするため。",
+ m:"SNSのプロフィールや投稿に、<b>勤務先が特定できる情報</b>がないか見直す",
+ q:"仕事の話をしてもよいのはどこ？",o:["満員電車の中","社内の会議室など決められた場所","居酒屋"],a:1,
+ x:"お客さんの情報や案件の話は、社内の決められた場所でだけ。外では話さないのが原則です。"},
+{g:8,e:"🏢",t:"お客さん先に常駐するとき",h:"SIerの金融SEは、銀行などに常駐して働くこともあります。",
+ p:["入館証は<b>常に身につけ</b>、他人を一緒に入れない（共連れ禁止）","持ち込み・持ち出しのルール（私物のスマホやUSBの扱い）を最初に確認する","お客さんの社員の前では、自社の内部の話や不満を口にしない"],
+ ex:"セキュリティルームでは、スマホを入口のロッカーに預けるのが一般的な現場もある。",
+ m:"入社したら最初の週に<b>入館・持ち込みルール</b>を確認するとメモしておく",
+ q:"入館時に後ろの人が一緒に入ろうとしたら？",o:["親切にドアを押さえる","各自でカードをかざしてもらう","気づかないふりをする"],a:1,
+ x:"共連れはセキュリティ違反です。相手が社員でも、一人ずつ認証するのが原則です。"},
+{g:8,e:"🧪",t:"本番データとテストデータ",h:"本物の顧客データは、テストに使えません。",
+ p:["テストには<b>架空のテストデータ</b>を使う。本番データの持ち出し・コピーは原則禁止","どうしても本番データが必要な場合は、<b>マスキング</b>（氏名や口座番号を置き換える）と正式な承認が必要","テストデータに実在しそうな名前や電話番号を使わない"],
+ ex:"テスト用の名前は「テスト太郎」「金融花子」など、明らかに架空と分かるものに。",
+ m:"「本番データは<b>見ない・持ち出さない・使わない</b>」を覚えておく",
+ q:"本番データをテストで使う必要があるとき、最低限必要なのは？",o:["自分の判断でコピーする","マスキングと正式な承認","USBに入れて持ち帰る"],a:1,
+ x:"個人を特定できないようにマスキングし、決められた承認を経て使うのがルールです。"},
+{g:8,e:"🕐",t:"作業時間と記録を正確に",h:"金融の現場では「いつ・誰が・何をしたか」がすべて記録されます。",
+ p:["本番作業は<b>作業時刻と結果</b>を記録する（何時何分に何をして、どうなったか）","作業の<b>開始・終了の連絡</b>を決められた相手に必ず入れる","勤怠や工数の入力も正確に。工数はお客さんへの請求や見積もりの元データになる"],
+ ex:"「10:00 作業開始連絡 → 10:05 手順3実施、正常終了 → 10:30 作業終了連絡」",
+ m:"今週、何かの作業で<b>時刻つきのメモ</b>を取ってみる",
+ q:"工数（作業時間）を正確に入力すべき理由として正しいのは？",o:["特に理由はない","見積もりや請求の元データになるから","入力すると給料が増えるから"],a:1,
+ x:"工数の記録は、プロジェクトの管理や次の見積もりの精度にも直結します。"},
+{g:8,e:"🏅",t:"金融SEに求められる信頼",h:"最後に、いちばん大事なこと。",
+ p:["金融システムは、人の財産と社会のお金の流れを支えている","だからこそ<b>正確さ・誠実さ・ルールを守ること</b>が技術力と同じくらい評価される","「分からない」「ミスしました」を正直に言える人が、いちばん信頼される"],
+ ex:"派手さはなくても、毎日「当たり前」が動き続ける。その当たり前を守るのが金融SEの誇りです。",
+ m:"「<b>正直に・早く・正確に</b>」を、入社後の自分の行動指針としてメモしておく",
+ q:"金融SEが技術力と同じくらい求められるものは？",o:["正確さと誠実さ","派手なプレゼン力","人より早く帰ること"],a:0,
+ x:"金融は信頼のビジネス。正確さと誠実さが、技術を活かす土台になります。"},
+],
+];
+/* テーマを順番に回して追加（毎回ちがうテーマになるように） */
+for(let k=0;k<6;k++)SK2.forEach(t=>{if(t[k])SK.push(t[k]);});
+
+/* ===== 特集：AI時代のエンジニアに生まれる「新しい問題」 ===== */
+const FEAT = {
+ title:"AI時代、エンジニアの仕事はなくならない",
+ sub:"AnthropicのKatelyn Lesse氏（プラットフォーム責任者）の英語記事を、金融SEの目線で6回にまとめました",
+ color:"#d97706",
+ items:[
+{e:"🤖",t:"「仕事が奪われる」より「新しい問題が増える」",h:"AIの進化で、エンジニアの仕事はどう変わる？",
+ p:["記事の主張：AIがすごい成果を出すには、<b>エンジニアが新しい問題を解いてそれを可能にする</b>必要がある","AIエージェントの進化：人が毎回確認するチャット → 長時間ひとりで動く → クラウドで動く → <b>複数のエージェントが協力</b>（マルチエージェント）","全体を指揮する<b>オーケストレーター</b>が仕事を分けて<b>サブエージェント</b>に任せたり、実行以外に「採点役」「助言役」を置いたりする","研究や設計など難しい課題に、何千ものエージェントが粘り強く取り組む時代が近づいている"],
+ v:"不安になるより「誰が解くの？ 私たちでしょ」と考えるほうがワクワクする、というのが記事のメッセージ。金融SEにとっても、AIを安全に使う仕組みづくりは大きな仕事になります。",
+ q:"マルチエージェントで、仕事を分けて他のエージェントに任せる指揮役は？",o:["オーケストレーター","サブエージェント","ロードバランサ"],a:0,
+ x:"オーケストレーターが全体を指揮し、個々の作業をサブエージェントに割り振ります。"},
+{e:"🏗",t:"問題①：インフラの進化が必要",h:"今のクラウド基盤は、エージェントに向いている？",
+ p:["今の主流の<b>Kubernetes</b>は、<b>状態を持たず複製して並べる</b>アプリを想定して作られている","エージェントは反対に、<b>状態を持つ</b>・<b>1つずつ独立</b>・作業の合間に長く止まる・ツールやAIの応答や人の入力を<b>待つ時間が長い</b>","求められるのは、すぐ起動できること、ムダな計算資源を使わないこと、桁違いの規模に広げられること","安全に実行する<b>サンドボックス</b>や新しいファイルシステム、新しい実行基盤づくりが進んでいる"],
+ v:"金融でも「オンラインとバッチで基盤の作りが違う」ように、処理の“形”に合わせて基盤を選ぶのが基本。エージェントは新しい“形”なんです。",
+ q:"記事で紹介された、エージェントの処理の特徴は？",o:["状態を持たず、同じものを大量に複製して動く","状態を持ち、ツールや人の入力を待つ時間が長い","1秒以内に必ず終わる"],a:1,
+ x:"状態を持ち、待ち時間が長く、1つずつ独立して動く点が、これまでのWebアプリと大きく違います。"},
+{e:"🪪",t:"問題②：エージェントの「身元確認」",h:"その操作、どのエージェントがやった？",
+ p:["<b>認証</b>：操作したのがどのエージェントかを特定する必要がある","マイクロサービスの世界で鍛えられた仕組みが使える。たとえば固定の鍵ではなく、<b>有効期限の短い証明書</b>で身元を示す（ワークロードID）","この考え方を、エージェントにも当てはめる動きが始まっている"],
+ v:"仕事術で学んだ「共有アカウントはダメ、1人1IDで操作ログを残す」と同じ発想。相手が人からAIに変わっても、金融の監査で問われることは同じです。",
+ q:"エージェントの身元確認で、固定の鍵より望ましいとされたのは？",o:["有効期限の短い証明書","パスワードをメモに書いておく","全エージェントで同じ鍵を共有する"],a:0,
+ x:"有効期限が短ければ、万一盗まれても悪用できる時間が限られます。"},
+{e:"🔑",t:"問題③：何をさせていいか（認可と同意）",h:"エージェントに、どこまでの権限を渡す？",
+ p:["多くのエージェントは<b>人の代わりに</b>、その人の権限で動く（<b>OBO</b>：on-behalf-of）","まず「操作したのは本人か、エージェントか」を区別する必要がある","さらに難しいのが<b>同意</b>。何週間も動き続けるエージェントに、人はどうやって意味のある承認をするのか","エージェントが自分のIDで動く場合や、<b>エージェント同士</b>が頼みごとをするときの信頼は、まだ未解決の部分が多い"],
+ v:"金融の「必要最小限の権限」「稟議による承認」の考え方が、そのままAIの世界の課題になっています。銀行のルールを知っている人は強いですよ。",
+ q:"エージェントが人の代わりに、その人の権限で操作する形を何と呼ぶ？",o:["OBO（on-behalf-of）","SLA","KYC"],a:0,
+ x:"OBOは「〜に代わって」という意味。誰の代わりに、何を許したのかの管理が課題です。"},
+{e:"🧱",t:"問題④：セキュリティと隔離",h:"1つが乗っ取られたら、どこまで被害が広がる？",
+ p:["最近は、脆弱性が<b>修正（パッチ）より速いペースで見つかる</b>状況。カーネル、ブラウザ、ランタイム、共通ライブラリなど土台のソフトを固める工夫が重要","乗っ取られたエージェントが、仲間のエージェントに<b>不正な指示を紛れ込ませ</b>、それが記憶に残って後のエージェントまでだまされるおそれ","1つがやられたとき影響が及ぶ範囲＝<b>被害範囲（blast radius）</b>を小さくする","エージェントは<b>強く隔離されたサンドボックス</b>の中で動かすべき"],
+ v:"「社内だから安全」を捨てるゼロトラストや、被害を広げない隔離の考え方は、金融のセキュリティでも基本中の基本です。",
+ q:"1つのエージェントが乗っ取られたとき、影響が及ぶ範囲を表す言葉は？",o:["被害範囲（blast radius）","稼働率","クリティカルパス"],a:0,
+ x:"隔離して被害範囲を小さくしておけば、1つの侵害がシステム全体に広がるのを防げます。"},
+{e:"🛑",t:"問題⑤：監視と停止、そして結び",h:"AIが間違った方向に進んだら、どう止める？",
+ p:["エージェントをまたいで処理を追う<b>トレース</b>（OpenTelemetryなど）が必要。しかもエージェントが<b>自分や他者の記録を書き換えられない</b>ようにする","監視から発動でき、システム全体を<b>一度に止めて資格情報も無効化</b>できる<b>キルスイッチ</b>が必要","いちばん難しいのは「間違った方向」の見極め。<b>善意の粘り強さが悪意に見える</b>ことがある（許可されていない接続先に何度もアクセスを試すなど）","結び：自分のスキルが不要になると不安な人へ。これらの問題を解けるかどうかは<b>あなたのスキル次第</b>。深く学び、自分の意見を持とう"],
+ v:"監査ログを改ざんさせない、異常時は止める判断をする。金融システムで大切にしてきたことが、AIの時代にますます重要になります。今学んでいることは、ちゃんと未来につながっています。",
+ q:"監視の仕組みから発動し、システム全体を即座に止めるものは？",o:["キルスイッチ","ロードバランサ","バックアップ"],a:0,
+ x:"異常を検知したら全体を止め、資格情報も無効化する。安全に任せるための最後の砦です。"},
+ ]
+};
+
+/* ===== 数学・算数ドリル：金融の算数10＋情報処理の数学10（各2問） ===== */
+const MTG = [
+ {name:"金融の算数",e:"💴",color:"#0f766e"},
+ {name:"情報処理の数学",e:"🔢",color:"#6d28d9"},
+];
+const MT0 = [
+{g:0,e:"📏",t:"%と%ポイントの違い",h:"「金利が1%から1.5%に上がった」は何%上がった？",
+ p:["<b>%ポイント</b>：割合どうしの「差」。1% → 1.5% は <b>0.5%ポイント</b>上昇","<b>%</b>：もとの値に対する「変化の割合」。1% → 1.5% は <b>50%</b>上昇（0.5 ÷ 1）","ニュースや会議ではこの2つが混ざりやすい。報告するときはどちらの意味かをはっきり言う"],
+ w:"例：政策金利 0.5% → 0.75%<br>→ 差は <b>0.25%ポイント</b>、変化率は 0.25 ÷ 0.5 = <b>50%</b>",
+ qs:[{q:"預金金利が0.2%から0.3%になった。何%ポイント上がった？",o:["0.1%ポイント","50%ポイント","0.5%ポイント"],a:0,x:"0.3 − 0.2 = 0.1%ポイント。変化率で言えば50%の上昇です。"},
+     {q:"金利が2%から3%になったときの変化率は？",o:["1%","50%","150%"],a:1,x:"(3 − 2) ÷ 2 = 0.5 → 50%。差は1%ポイントです。"}]},
+{g:0,e:"📆",t:"日割りの利息計算",h:"利息は「日数」で計算するのが基本です。",
+ p:["日割り計算：<b>元金 × 年利 × 日数 ÷ 365</b>","<b>片落とし</b>：預け入れた日（初日）を数えない数え方。預金の利息で一般的","<b>両端入れ</b>：初日も最終日も数える。貸出の一部で使われることがある","うるう年でも365で割るか366で割るかは、商品ごとのルールで決まっている"],
+ w:"例：100万円を年0.5%で73日間<br>→ 1,000,000 × 0.005 × 73 ÷ 365 = <b>1,000円</b>（税引前）",
+ qs:[{q:"200万円を年0.365%で100日預けたときの利息（税引前）は？",o:["2,000円","7,300円","200円"],a:0,x:"2,000,000 × 0.00365 × 100 ÷ 365 = 2,000円。"},
+     {q:"4月1日に預けて4月11日に引き出した。片落としで数えた日数は？",o:["10日","11日","12日"],a:0,x:"片落としは初日を数えないので、11 − 1 = 10日。両端入れなら11日です。"}]},
+{g:0,e:"🧾",t:"利息にかかる税金",h:"預金の利息は、まるごと受け取れるわけではありません。",
+ p:["預金利息には<b>20.315%</b>の税金がかかる（所得税15%＋復興特別所得税0.315%＋住民税5%）","国の税（15.315%）と地方の税（5%）は<b>別々に計算</b>し、それぞれ1円未満を切り捨てる","システムでは「税引前利息」「税額」「税引後利息」を別々に持つことが多い"],
+ w:"例：利息10,000円<br>国税 10,000 × 15.315% = 1,531.5 → <b>1,531円</b><br>地方税 10,000 × 5% = <b>500円</b><br>→ 手取り 10,000 − 1,531 − 500 = <b>7,969円</b>",
+ qs:[{q:"預金利息にかかる税率の合計は？",o:["10%","20.315%","30%"],a:1,x:"所得税15%、復興特別所得税0.315%、住民税5%で合計20.315%です。"},
+     {q:"税引前の利息が10,000円のとき、手取り（税引後）は？",o:["7,969円","8,000円","7,968円"],a:0,x:"国税1,531円（切り捨て）＋地方税500円 ＝ 2,031円。10,000 − 2,031 = 7,969円。"}]},
+{g:0,e:"📈",t:"複利と72の法則",h:"利息にも利息がつくと、お金はどう増える？",
+ p:["<b>単利</b>：毎年、元金にだけ利息がつく","<b>複利</b>：前年までの利息も含めた金額に利息がつく。元金 × (1 + 年利)<sup>年数</sup>","<b>72の法則</b>：72 ÷ 年利（%）＝ お金が約2倍になる年数"],
+ w:"例：100万円を年2%で3年<br>単利：1,000,000 × (1 + 0.02 × 3) = <b>1,060,000円</b><br>複利：1,000,000 × 1.02³ = <b>1,061,208円</b>",
+ qs:[{q:"年6%の複利で運用すると、お金が約2倍になるのは何年後？（72の法則）",o:["約6年","約12年","約36年"],a:1,x:"72 ÷ 6 = 12年。正確に計算すると約11.9年で、ほぼ一致します。"},
+     {q:"100万円を年2%の複利で3年運用したときの元利合計は？",o:["1,060,000円","1,061,208円","1,020,000円"],a:1,x:"1,000,000 × 1.02 × 1.02 × 1.02 = 1,061,208円。単利なら1,060,000円です。"}]},
+{g:0,e:"🏠",t:"ローンの返済方式",h:"住宅ローンの「元利均等」と「元金均等」の違いは？",
+ p:["<b>元利均等返済</b>：毎回の返済額（元金＋利息）が<b>一定</b>。最初は利息の割合が大きい","<b>元金均等返済</b>：毎回返す元金が一定。利息は残高に応じて減るので、返済額は<b>だんだん減る</b>","同じ条件なら、元金均等のほうが利息の総額は少ない","年利を月利にするときは、一般的に <b>年利 ÷ 12</b>"],
+ w:"例：100万円を年1.2%（月0.1%）、12回の元利均等で借りる<br>→ 毎月の返済は<b>約83,876円</b>、利息の合計は約6,500円",
+ qs:[{q:"毎回の返済額が一定になるのはどちら？",o:["元利均等返済","元金均等返済","どちらも同じ"],a:0,x:"元利均等は元金と利息の合計が毎回同じになるよう計算します。"},
+     {q:"年利2.4%を月利に直すと？（年利÷12）",o:["0.2%","0.24%","2.4%"],a:0,x:"2.4 ÷ 12 = 0.2%です。"}]},
+{g:0,e:"⏳",t:"現在価値（お金の時間価値）",h:"今の100万円と1年後の100万円、どちらが価値がある？",
+ p:["金利がある世界では、<b>今のお金のほうが価値が高い</b>（預ければ増えるから）","将来のお金を今の価値に直したもの＝<b>現在価値</b>","現在価値 ＝ 将来の金額 ÷ (1 + 金利)<sup>年数</sup>","投資の判断や、債券・リースの評価で使う考え方"],
+ w:"例：金利10%のとき、1年後の110万円の現在価値は<br>1,100,000 ÷ 1.1 = <b>100万円</b>",
+ qs:[{q:"金利10%のとき、1年後に受け取る220万円の現在価値は？",o:["200万円","198万円","242万円"],a:0,x:"2,200,000 ÷ 1.1 = 2,000,000円です。"},
+     {q:"金利が上がると、将来のお金の現在価値はどうなる？",o:["上がる","下がる","変わらない"],a:1,x:"割る数（1 + 金利）が大きくなるので、現在価値は下がります。金利が上がると債券価格が下がるのも同じ理由です。"}]},
+{g:0,e:"💱",t:"為替の換算と手数料",h:"ドルを円に、円をドルに。",
+ p:["<b>TTM</b>：銀行が決める、その日の基準となる仲値","<b>TTS</b>：お客さんが円を外貨に替えるときのレート（銀行が外貨を売る）＝ TTM ＋ 手数料","<b>TTB</b>：お客さんが外貨を円に替えるときのレート（銀行が外貨を買う）＝ TTM − 手数料","米ドルの場合、手数料は1ドルあたり<b>1円</b>程度が一般的"],
+ w:"例：TTM 150円、手数料1円のとき 2,000ドル買う<br>→ TTS 151円 × 2,000 = <b>302,000円</b>",
+ qs:[{q:"TTMが150円のとき、30万円で何ドルになる？（手数料なし）",o:["2,000ドル","4,500ドル","200ドル"],a:0,x:"300,000 ÷ 150 = 2,000ドル。"},
+     {q:"お客さんが円を外貨に替える（外貨を買う）ときに使うレートは？",o:["TTS","TTB","TTM"],a:0,x:"TTS（Telegraphic Transfer Selling）は銀行から見た「売り」のレートです。"}]},
+{g:0,e:"🛒",t:"消費税と端数処理",h:"税込・税抜の計算、すぐできますか？",
+ p:["標準税率は<b>10%</b>（食品などの軽減税率は8%）","税込価格 ＝ 税抜価格 × 1.1","税抜価格 ＝ 税込価格 ÷ 1.1","1円未満の端数を切り捨て・切り上げ・四捨五入のどれにするかは事業者が決める。システムでは仕様の確認が必須"],
+ w:"例：税抜1,980円 → 1,980 × 1.1 = <b>2,178円</b><br>税込1,100円 → 1,100 ÷ 1.1 = <b>1,000円</b>（消費税100円）",
+ qs:[{q:"税抜3,000円の商品の税込価格（税率10%）は？",o:["3,300円","3,030円","3,100円"],a:0,x:"3,000 × 1.1 = 3,300円です。"},
+     {q:"税込2,200円（税率10%）の商品に含まれる消費税は？",o:["200円","220円","2,000円"],a:0,x:"2,200 ÷ 1.1 = 2,000円が税抜価格。差額の200円が消費税です。"}]},
+{g:0,e:"⚖️",t:"平均と加重平均",h:"株を何回かに分けて買ったとき、平均の買値は？",
+ p:["ふつうの平均：値を全部足して、個数で割る","<b>加重平均</b>：量（株数など）で重みをつけた平均","平均取得単価 ＝ 買った金額の合計 ÷ 株数の合計","単価だけを足して割ると、量の違いを無視してしまい間違える"],
+ w:"例：1,000円で100株、1,200円で300株<br>(100,000 + 360,000) ÷ 400 = <b>1,150円</b><br>（単純平均だと1,100円になってしまう）",
+ qs:[{q:"1,000円で100株、1,200円で300株買った。平均取得単価は？",o:["1,100円","1,150円","1,200円"],a:1,x:"合計460,000円 ÷ 400株 = 1,150円。株数の多い1,200円側に寄ります。"},
+     {q:"加重平均を使うべき場面はどれ？",o:["量の違うものの平均を出すとき","全部同じ量のとき","最大値を求めるとき"],a:0,x:"量（重み）が違うときは加重平均を使います。"}]},
+{g:0,e:"🔢",t:"大きな金額の桁と単位",h:"「1,000,000」をすぐ「100万」と読めますか？",
+ p:["数字の区切り：英語式は<b>3桁ごと</b>（千・百万・十億）、日本語は<b>4桁ごと</b>（万・億・兆）","1,000＝千、1,000,000＝<b>百万</b>、1,000,000,000＝<b>10億</b>","資料では「千円単位」「百万円単位」の表に注意。表の単位を見落とすと桁を大きく間違える","1億 ＝ 10<sup>8</sup>、1兆 ＝ 10<sup>12</sup>"],
+ w:"「単位：百万円」の表で「1,234」とあれば → <b>12億3,400万円</b>",
+ qs:[{q:"1,000,000,000円を日本語の単位で言うと？",o:["1億円","10億円","100億円"],a:1,x:"カンマが3つで10億。1億は100,000,000（カンマ2つと数字9桁）です。"},
+     {q:"「単位：千円」の表に「52,300」とある。実際の金額は？",o:["52,300円","5,230万円","523万円"],a:1,x:"52,300 × 1,000 = 52,300,000円 ＝ 5,230万円です。"}]},
+];
+const MT1 = [
+{g:1,e:"0️⃣",t:"2進数・16進数",h:"コンピュータの数の数え方。",
+ p:["<b>2進数</b>：0と1だけ。右から 1, 2, 4, 8, 16… の位","<b>16進数</b>：0〜9とA〜F（A=10 … F=15）。2進数4桁を1桁で表せる","メモリのアドレスや文字コード、色（#FF0000）などで使われる"],
+ w:"2進数 1101 → 8 + 4 + 0 + 1 = <b>13</b><br>16進数 FF → 15 × 16 + 15 = <b>255</b>",
+ qs:[{q:"2進数の 1101 を10進数にすると？",o:["11","13","15"],a:1,x:"8×1 + 4×1 + 2×0 + 1×1 = 13です。"},
+     {q:"16進数の 2A を10進数にすると？",o:["42","26","210"],a:0,x:"2 × 16 + 10（A）= 42です。"}]},
+{g:1,e:"➖",t:"負の数と2の補数",h:"コンピュータはマイナスをどう表す？",
+ p:["負の数は<b>2の補数</b>で表すのが一般的：ビットを反転して1を足す","8ビットで表せる範囲は <b>−128 〜 127</b>（2<sup>8</sup> = 256通り）","範囲を超えると<b>オーバーフロー</b>して、思わぬ値になる。金額の項目の桁数設計で要注意"],
+ w:"8ビットで −1 を表す：1 = 00000001 → 反転 11111110 → ＋1 → <b>11111111</b>",
+ qs:[{q:"8ビットの2の補数で表せる数の範囲は？",o:["0〜255","−128〜127","−127〜127"],a:1,x:"256通りのうち、負の側が−128まで、正の側が127までです。"},
+     {q:"nビットで表せるパターンの数は？",o:["2n通り","n²通り","2ⁿ通り"],a:2,x:"1ビット増えるごとに2倍。8ビットなら2⁸ = 256通りです。"}]},
+{g:1,e:"🔀",t:"論理演算（AND・OR・XOR）",h:"条件を組み合わせる基本の計算。",
+ p:["<b>AND</b>：両方1なら1（かつ）","<b>OR</b>：どちらかが1なら1（または）","<b>XOR</b>：違うときだけ1（排他的論理和）","SQLの条件（WHERE A AND B）や、権限フラグのチェックにも使う考え方"],
+ w:"1100 AND 1010 = <b>1000</b><br>1100 OR 1010 = <b>1110</b><br>1100 XOR 1010 = <b>0110</b>",
+ qs:[{q:"1010 XOR 0110 の結果は？",o:["1100","0010","1110"],a:0,x:"各桁で違うところだけ1になるので 1100 です。"},
+     {q:"「残高が十分」かつ「口座が凍結されていない」ときだけ出金を許可する。使う演算は？",o:["AND","OR","XOR"],a:0,x:"両方の条件を満たすときだけ真になるのはANDです。"}]},
+{g:1,e:"🎯",t:"誤差の種類",h:"コンピュータの計算は、いつも正確とは限らない。",
+ p:["<b>丸め誤差</b>：桁数に収まらない部分を切り捨てたり丸めたりして出る誤差（0.1 + 0.2 が 0.30000000000000004 になる）","<b>桁落ち</b>：ほぼ同じ大きさの数どうしを引き算して、有効な桁が減る","<b>情報落ち</b>：とても大きな数に小さな数を足しても、小さな数が反映されない","金額は小数で扱わず、<b>整数（円）や10進数型</b>で扱うのが鉄則"],
+ w:"1億円の残高に0.0001円の利息を何度足しても、浮動小数点だと残高が変わらないことがある → <b>情報落ち</b>",
+ qs:[{q:"とても大きな数に小さな数を足したとき、小さな数が無視されてしまう誤差は？",o:["桁落ち","情報落ち","打切り誤差"],a:1,x:"大きさの差がありすぎると、小さい側の値が有効桁からはみ出して消えてしまいます。"},
+     {q:"金額計算で誤差を防ぐ方法として適切なのは？",o:["doubleで計算する","整数（円）や10進数型で扱う","四捨五入を毎回2回する"],a:1,x:"整数や10進数型（JavaならBigDecimal）なら、2進数の丸め誤差が出ません。"}]},
+{g:1,e:"🛠",t:"MTBF・MTTRと稼働率",h:"「故障しにくさ」と「直しやすさ」を数字で表す。",
+ p:["<b>MTBF</b>：平均故障間隔（故障せずに動き続ける平均時間）。長いほど良い","<b>MTTR</b>：平均修理時間（故障から復旧までの平均時間）。短いほど良い","<b>稼働率 ＝ MTBF ÷ (MTBF ＋ MTTR)</b>"],
+ w:"MTBF 990時間、MTTR 10時間 → 990 ÷ 1,000 = <b>0.99</b>（稼働率99%）",
+ qs:[{q:"MTBF 990時間、MTTR 10時間のときの稼働率は？",o:["0.90","0.99","0.999"],a:1,x:"990 ÷ (990 + 10) = 0.99です。"},
+     {q:"稼働率0.99の装置を2台「直列」につないだときの全体の稼働率は？",o:["0.9801","0.9999","0.99"],a:0,x:"直列は両方動く必要があるので 0.99 × 0.99 = 0.9801。並列なら 1 − 0.01 × 0.01 = 0.9999 です。"}]},
+{g:1,e:"🎲",t:"確率の基本",h:"2台同時に壊れる確率は？",
+ p:["独立した2つのことが<b>両方起きる確率</b>：掛け算（A × B）","<b>少なくとも1つ起きる確率</b>：1 −（どちらも起きない確率）","「1 − ○○」で考えると、複雑な確率も計算しやすい"],
+ w:"故障率1%の機器が2台。両方故障する確率は 0.01 × 0.01 = <b>0.0001</b>（0.01%）",
+ qs:[{q:"故障率1%の機器2台が、同時に両方故障する確率は？（独立とする）",o:["2%","0.01%","1%"],a:1,x:"0.01 × 0.01 = 0.0001 ＝ 0.01%です。"},
+     {q:"故障率1%の機器2台のうち、少なくとも1台が故障する確率は？",o:["約2%（1.99%）","1%","0.01%"],a:0,x:"1 − 0.99 × 0.99 = 0.0199 ＝ 1.99%です。"}]},
+{g:1,e:"🔐",t:"場合の数（順列・組合せ）",h:"暗証番号4桁は何通り？",
+ p:["<b>重複を許して並べる</b>：n種類からr個 → n<sup>r</sup>通り（暗証番号など）","<b>順列</b>：異なるn個からr個を選んで並べる → nPr","<b>組合せ</b>：異なるn個からr個を選ぶだけ（順番は関係ない）→ nCr","パスワードの強さ（何通り試せば破られるか）を考えるときに使う"],
+ w:"数字4桁の暗証番号：10<sup>4</sup> = <b>10,000通り</b><br>英小文字4文字：26<sup>4</sup> = <b>456,976通り</b>",
+ qs:[{q:"0〜9の数字4桁の暗証番号は何通り？",o:["40通り","5,040通り","10,000通り"],a:2,x:"各桁に10通り、それが4桁なので 10⁴ = 10,000通りです。"},
+     {q:"5人の中から2人の当番を選ぶ（順番は関係ない）方法は？",o:["10通り","20通り","25通り"],a:0,x:"組合せ 5C2 = (5 × 4) ÷ (2 × 1) = 10通り。順番も区別するなら20通りです。"}]},
+{g:1,e:"📶",t:"データ量と転送時間",h:"100MBのファイル、送るのに何秒かかる？",
+ p:["<b>1バイト ＝ 8ビット</b>。回線の速さは「bps（ビット毎秒）」、ファイルは「B（バイト）」で表すことが多い","転送時間 ＝ データ量（ビット）÷ 回線速度（bps）","実際は<b>伝送効率</b>（回線の何%を使えるか）も考える","1KB ≒ 1,000バイト、1MB ≒ 1,000KB（試験では1,000倍で計算することが多い）"],
+ w:"100MB を 100Mbps で送る<br>100MB × 8 = 800Mビット → 800 ÷ 100 = <b>8秒</b><br>伝送効率80%なら 800 ÷ 80 = <b>10秒</b>",
+ qs:[{q:"100MBのファイルを100Mbpsの回線で送る。伝送効率100%のときの時間は？",o:["1秒","8秒","100秒"],a:1,x:"バイトをビットに直す（×8）のを忘れずに。800Mビット ÷ 100Mbps = 8秒です。"},
+     {q:"1バイトは何ビット？",o:["4ビット","8ビット","16ビット"],a:1,x:"1バイト = 8ビットです。速度（bps）とデータ量（B）の単位の違いに注意。"}]},
+{g:1,e:"📊",t:"平均値・中央値・最頻値",h:"「平均」だけを信じると、判断を誤ることがあります。",
+ p:["<b>平均値</b>：合計 ÷ 個数。極端な値（外れ値）に引っぱられやすい","<b>中央値</b>：小さい順に並べた真ん中の値。外れ値に強い","<b>最頻値</b>：いちばん多く出てくる値","レスポンス時間や処理時間は、平均だけでなく中央値や「遅い方から5%」なども見る"],
+ w:"処理時間 3, 5, 7, 9, 100 秒<br>平均 <b>24.8秒</b>、中央値 <b>7秒</b> → 1件だけ極端に遅いと分かる",
+ qs:[{q:"データ 3, 5, 7, 9, 100 の中央値は？",o:["7","24.8","9"],a:0,x:"小さい順に並べた真ん中（3番目）の7が中央値です。"},
+     {q:"外れ値の影響を受けにくい代表値は？",o:["平均値","中央値","合計値"],a:1,x:"中央値は順番の真ん中を見るので、極端な値に引っぱられにくいです。"}]},
+{g:1,e:"⭕",t:"集合とベン図",h:"SQLの結合も、実は集合の考え方。",
+ p:["<b>積集合（A ∩ B）</b>：AにもBにも含まれるもの → SQLの <b>INNER JOIN</b> のイメージ","<b>和集合（A ∪ B）</b>：AとBのどちらかに含まれるもの → SQLの <b>UNION</b>","<b>差集合（A − B）</b>：Aにあって、Bにないもの","件数の計算：|A ∪ B| ＝ |A| ＋ |B| − |A ∩ B|"],
+ w:"預金口座を持つ人300人、ローンを持つ人100人、両方持つ人40人<br>→ どちらかを持つ人 300 + 100 − 40 = <b>360人</b>",
+ qs:[{q:"預金口座300人、ローン100人、両方40人。どちらかを持つ人は何人？",o:["400人","360人","340人"],a:1,x:"両方持つ40人を二重に数えないよう引きます。300 + 100 − 40 = 360人。"},
+     {q:"「預金口座はあるが、ローンはない人」は集合で言うと？",o:["積集合","和集合","差集合"],a:2,x:"Aにあって Bにないものは差集合（A − B）です。この例なら300 − 40 = 260人。"}]},
+];
+const MT = [];
+for(let k=0;k<10;k++){MT.push(MT0[k]);MT.push(MT1[k]);}
+
+/* ===== 科目B：テーマ別の「解説 → 例題」 ===== */
+const TB = `style="width:100%;border-collapse:collapse;margin:8px 0;font-size:14px;text-align:center"`;
+const td = (r,h)=>`<tr>${r.map(c=>h?`<th style="border:1px solid var(--line);padding:6px;background:var(--bg)">${c}</th>`:`<td style="border:1px solid var(--line);padding:6px">${c}</td>`).join("")}</tr>`;
+const tbl = (head,rows)=>`<table ${TB}>${td(head,1)}${rows.map(r=>td(r)).join("")}</table>`;
+
+const KBT = [
+{e:"📦",t:"変数と代入",
+ p:["<b>x ← 3</b> は「右側の値を左側の変数に入れる」という意味。数学の「＝」とは違う","新しい値を入れると、前の値は<b>上書き</b>されて消える","トレースのコツ：変数ごとに列を作った<b>表</b>を書き、1行実行するたびに値を書き足す"],
+ code:`整数型: x ← 2
+整数型: y
+y ← x + 3
+x ← y × 2`,
+ w:"1行ずつ表に書いていく："+tbl(["実行した行","x","y"],[["x ← 2","2","−"],["y ← x + 3","2","5"],["x ← y × 2","<b>10</b>","5"]])+"答え：x = 10、y = 5"},
+{e:"🔀",t:"条件分岐（if / elseif / else）",
+ p:["<b>上から順に</b>条件を調べ、最初に当てはまった1か所だけを実行する","当てはまったら、残りの elseif / else は<b>見ない</b>","どれにも当てはまらなければ else を実行（else がなければ何もしない）","「どの条件が先に書いてあるか」がひっかけポイント"],
+ code:`整数型: score ← 75
+文字列型: r
+if (score ≧ 80)
+  r ← "A"
+elseif (score ≧ 60)
+  r ← "B"
+else
+  r ← "C"
+endif`,
+ w:"① 75 ≧ 80 → <b>偽</b>。次へ<br>② 75 ≧ 60 → <b>真</b>。r ← \"B\" を実行して終わり<br>③ else は見ない<br><br>答え：r = <b>\"B\"</b>"},
+{e:"🔁",t:"繰り返し（for / while）",
+ p:["<b>for (i を 1 から 4 まで 1 ずつ増やす)</b>：i = 1, 2, 3, 4 の4回。終わりの値を<b>含む</b>","<b>while (条件)</b>：条件が真の間くり返す。中で条件が変わらないと無限ループ","<b>二重ループ</b>：内側が全部回り終わってから、外側が1つ進む","トレース表に「i」と、変わる変数の列を作るとミスが減る"],
+ code:`整数型: s ← 0
+整数型: i
+for (i を 1 から 4 まで 1 ずつ増やす)
+  s ← s + i × 2
+endfor`,
+ w:tbl(["i","s ← s + i × 2","s"],[["1","0 + 2","2"],["2","2 + 4","6"],["3","6 + 6","12"],["4","12 + 8","<b>20</b>"]])+"答え：s = 20"},
+{e:"🗃",t:"配列",
+ p:["<b>要素番号は1から</b>始まる（擬似言語のルール）。a[1] が先頭","<b>aの要素数</b>で配列の長さが分かる","配列の配列（2次元）は <b>a[行][列]</b>。a[2][1] は「2番目の配列の1番目」","代入すると、その要素だけが書き換わる"],
+ code:`整数型の配列: a ← {4, 7, 1}
+a[1] ← a[3] + a[2]`,
+ w:"a[3] = 1、a[2] = 7 なので 1 + 7 = 8<br>a[1] に 8 を入れる"+tbl(["","a[1]","a[2]","a[3]"],[["実行前","4","7","1"],["実行後","<b>8</b>","7","1"]])+"答え：a = {8, 7, 1}"},
+{e:"📞",t:"関数と再帰",
+ p:["関数は<b>引数</b>を受け取り、<b>return</b> で値を返す","<b>再帰</b>：関数の中で自分自身を呼ぶ。必ず<b>止まる条件</b>がある","トレースのコツ：止まる条件まで呼び出しを下に書いていき、戻りながら計算する"],
+ code:`○整数型: g(整数型: n)
+  if (n = 0)
+    return 0
+  endif
+  return n + g(n − 1)`,
+ w:"g(3) を呼ぶと…<br>g(3) = 3 + g(2)<br>　g(2) = 2 + g(1)<br>　　g(1) = 1 + g(0)<br>　　　g(0) = <b>0</b>（止まる条件）<br>戻りながら：g(1) = 1、g(2) = 3、g(3) = <b>6</b><br><br>答え：6（呼び出しは g(3)〜g(0) の4回）"},
+{e:"🔍",t:"探索（線形探索・二分探索）",
+ p:["<b>線形探索</b>：先頭から1つずつ比べる。どんな並びでも使える","<b>二分探索</b>：<b>整列済み</b>のデータで、真ん中と比べて範囲を半分にしていく","mid ← (lo + hi) ÷ 2 の<b>商</b>（小数点以下は切り捨て）","真ん中より大きければ lo ← mid + 1、小さければ hi ← mid − 1"],
+ code:`// {1, 3, 5, 7, 9} から 7 を二分探索する
+// lo ← 1, hi ← 5 から始める`,
+ w:tbl(["回","lo","hi","mid","a[mid]","判定"],[["1","1","5","3","5","5 < 7 → lo ← 4"],["2","4","5","4","<b>7</b>","発見！"]])+"答え：2回目の比較で見つかる"},
+{e:"🔃",t:"整列（バブルソート）",
+ p:["<b>隣どうし</b>を比べて、順番が逆なら交換する","1周すると、いちばん大きい値が<b>末尾</b>に移動する","要素数 n なら、最大 n − 1 周で整列が終わる","問題では「何周目の後の配列」「交換回数」がよく問われる"],
+ code:`// {3, 1, 2} をバブルソートで昇順に並べる`,
+ w:tbl(["比較","結果"],[["3 と 1 → 交換","{1, 3, 2}"],["3 と 2 → 交換","{1, 2, <b>3</b>}"]])+"1周目で最大の3が末尾へ。2周目は交換なし。<br>答え：{1, 2, 3}（交換2回）"},
+{e:"📚",t:"スタックとキュー",
+ p:["<b>スタック</b>：後に入れたものから先に出る（LIFO）。push で入れ、pop で取り出す。本を積み上げるイメージ","<b>キュー</b>：先に入れたものから先に出る（FIFO）。enqueue で入れ、dequeue で取り出す。行列に並ぶイメージ","中身を図で書き足しながら追うと間違えない"],
+ code:`push(A)
+push(B)
+pop()
+push(C)
+pop()
+pop()`,
+ w:tbl(["操作","中身（下→上）","取り出した値"],[["push(A)","A","−"],["push(B)","A B","−"],["pop()","A","<b>B</b>"],["push(C)","A C","−"],["pop()","A","<b>C</b>"],["pop()","（空）","<b>A</b>"]])+"答え：B → C → A の順に出る"},
+{e:"➗",t:"数値の計算（mod・商・進数）",
+ p:["<b>a mod b</b>：a を b で割った<b>余り</b>（17 mod 5 = 2）","<b>a ÷ b の商</b>：割り算の整数部分（17 ÷ 5 の商 = 3）","<b>2進数への変換</b>：2で割った余りを並べる（下から読む）","<b>ユークリッドの互除法</b>：(a, b) → (b, a mod b) をくり返し、b が0になったときの a が最大公約数"],
+ code:`// 6 を2進数に変換する
+// 2で割った余りを、前に足していく`,
+ w:tbl(["n","n mod 2","n ÷ 2 の商"],[["6","0","3"],["3","1","1"],["1","1","0（終了）"]])+"余りを下から読んで <b>110</b>（= 4 + 2）"},
+{e:"🔐",t:"セキュリティ事例の解き方",
+ p:["まず<b>何が起きたか（事実）</b>を押さえる","初動の基本は<b>被害を広げない</b>（ネットワークから切り離す等）と<b>速やかな報告</b>","再発防止は「気をつける」ではなく<b>仕組み</b>（手順・権限・ログ・ツール）","選択肢の「自分だけで対処」「様子を見る」「隠す」は、ほぼ間違い"],
+ code:`【例題】
+Cさんは、パスワードを付箋に書いて
+モニターに貼っていた。`,
+ w:"考え方：<br>① 事実：パスワードが誰でも見られる状態<br>② 初動：すぐにパスワードを変更し、付箋は処分<br>③ 再発防止（仕組み）：パスワード管理ツールの利用、多要素認証の導入、ルールの周知<br><br>×「覚えやすい短いパスワードにする」→ 安全性が下がるので不正解"},
+];
+/* 各問題 → テーマ番号 */
+const KBMAP = [0,1,2,2,3,3,8,2,4,4,5,5,6,6,3,8,1,3,7,7,1,2,8,8,2,9,9,9,9,9];
+
+
+/* 分野を毎日入れ替えて出題（各分野のやさしい順に1つずつ） */
+const L=[];
+for(let k=0;k<10;k++){UNITS.forEach((u,ci)=>{const l=u[k];if(l){l.c=ci;L.push(l);}});}
+const IDX={};L.forEach((l,i)=>IDX[l.id]=i);
+const STAGES=[
+ {name:"STAGE 1 まずは全体像",sub:"#1〜30",emoji:"🌱"},
+ {name:"STAGE 2 しくみを理解する",sub:"#31〜60",emoji:"🌿"},
+ {name:"STAGE 3 現場に近づく",sub:"#61〜90",emoji:"🌳"},
+ {name:"STAGE 4 最新動向と仕上げ",sub:"#91〜120",emoji:"🌸"},
+];
+/* ============ 状態 ============ */
+const LEVELS = [
+  {xp:0,name:"ビギナー"},{xp:100,name:"見習いSE"},{xp:300,name:"基礎固め中"},{xp:600,name:"新人SE"},
+  {xp:1000,name:"頼れるSE"},{xp:1600,name:"業務がわかるSE"},{xp:2400,name:"金融SEの即戦力 💪"},{xp:3300,name:"金融SEマスター 🌸"}
+];
+const DAILY_LIMIT = 3; // 1日に進めるのは最大3レッスン（1つ目がノルマ、残りはボーナス）
+const DEF_GOAL_DAYS = 120;
+const KEY = "kinyuSE_v1";
+let S = {done:{}, xp:0, streak:0, lastDay:null, reviewDay:null, kb:{}, sk:{}, ms:null, ft:{}, goal:null, mt:{}};
+let store = null;
+
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function dayDiff(a,b){return Math.round((new Date(b)-new Date(a))/86400000);}
+function migrate(o){
+  if(!o||!o.done)return o;
+  const nd={};
+  Object.keys(o.done).forEach(k=>{
+    if(/^\d+$/.test(k)&&LEGACY[+k])nd[LEGACY[+k]]=o.done[k]; else if(IDX[k]!==undefined)nd[k]=o.done[k];
+  });
+  o.done=nd;return o;
+}
+function loadLocal(){try{const v=localStorage.getItem(KEY);if(v)S=Object.assign(S,migrate(JSON.parse(v)));}catch(e){}
+  if(!S.kb)S.kb={};if(!S.sk)S.sk={};if(!S.ft)S.ft={};if(!S.mt)S.mt={};}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  if(store){store.set(JSON.parse(JSON.stringify(S))).catch(()=>{});}
+}
+
+/* ============ 計算 ============ */
+const doneCount=()=>Object.keys(S.done).length;
+const doneToday=()=>Object.values(S.done).filter(d=>d===today()).length;
+const isDone=i=>!!S.done[L[i].id];
+const nextIdx=()=>{for(let i=0;i<L.length;i++){if(!isDone(i))return i;}return -1;};
+function level(){let i=0;LEVELS.forEach((l,k)=>{if(S.xp>=l.xp)i=k});return i;}
+function touch(){const t=today();if(S.lastDay!==t){S.streak=(S.lastDay&&dayDiff(S.lastDay,t)===1)?S.streak+1:1;S.lastDay=t;}}
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function goalDate(){if(S.goal)return S.goal;const d=new Date();d.setDate(d.getDate()+DEF_GOAL_DAYS);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function setGoal(v){if(!v)return;S.goal=v;save();renderHome();}
+function liveStreak(){if(!S.lastDay)return 0;const d=dayDiff(S.lastDay,today());return d<=1?S.streak:0;}
+
+/* ============ 描画 ============ */
+/* マスコット（科目Aアプリの「ビット」の金融版：胸に¥） */
+function mascot(mood="normal",extra=""){
+  const eyes=mood==="happy"?`<path d="M21 29 q4 -5 8 0 M35 29 q4 -5 8 0" fill="none" stroke-linecap="round" style="stroke:#18233b;stroke-width:2.5"/>`
+   :mood==="sad"?`<circle class="eye" cx="25" cy="30" r="3"/><circle class="eye" cx="39" cy="30" r="3"/><path d="M20 23 l8 2 M44 23 l-8 2" style="stroke:#18233b;stroke-width:2;stroke-linecap:round"/>`
+   :`<circle class="eye" cx="25" cy="29" r="3.4"/><circle class="eye" cx="39" cy="29" r="3.4"/><circle cx="26.2" cy="27.8" r="1.1" fill="#fff"/><circle cx="40.2" cy="27.8" r="1.1" fill="#fff"/>`;
+  const mouth=mood==="happy"?`<path d="M26 35 q6 6 12 0" style="fill:#ff7b8f;stroke:#18233b;stroke-width:2;stroke-linejoin:round"/>`
+   :mood==="sad"?`<path d="M27 38 q5 -4 10 0" style="fill:none;stroke:#18233b;stroke-width:2;stroke-linecap:round"/>`
+   :`<path d="M28 36 q4 3 8 0" style="fill:none;stroke:#18233b;stroke-width:2;stroke-linecap:round"/>`;
+  return `<svg class="mascot ${extra}" viewBox="0 0 64 70" role="img" aria-label="マスコット">
+    <line class="ant" x1="32" y1="11" x2="32" y2="4"/><circle class="bulb" cx="32" cy="4" r="3.5"/>
+    <rect class="body" x="9" y="11" width="46" height="38" rx="15"/><rect class="face" x="15" y="18" width="34" height="24" rx="9"/>
+    ${eyes}<circle class="cheek" cx="20" cy="36" r="2.6"/><circle class="cheek" cx="44" cy="36" r="2.6"/>${mouth}
+    <rect class="body" x="21" y="51" width="22" height="12" rx="5" style="filter:brightness(.85)"/>
+    <text x="32" y="60.5" text-anchor="middle" style="font-family:var(--font-display);font-size:8px;fill:#fff">¥</text>
+    <rect class="body" x="20" y="64" width="8" height="5" rx="2"/><rect class="body" x="36" y="64" width="8" height="5" rx="2"/></svg>`;
+}
+function greet(){const h=new Date().getHours();return h<5?"夜ふかしおつかれさま":h<11?"おはよう":h<17?"こんにちは":"おつかれさま";}
+function renderHome(){
+  const n=doneCount(),lv=level(),ni=nextIdx(),dt=doneToday();
+  document.getElementById("xp").textContent=S.xp;
+  document.getElementById("streak").textContent=liveStreak();
+  document.getElementById("lvChip").textContent="Lv."+(lv+1);
+  document.getElementById("stDone").innerHTML=`${n}<small>/${L.length}</small>`;
+  const cur=LEVELS[lv].xp,nx=LEVELS[lv+1]?LEVELS[lv+1].xp:cur;
+  const p=LEVELS[lv+1]?Math.round((S.xp-cur)/(nx-cur)*100):100;
+  document.getElementById("lvRing").style.setProperty("--p",p+"%");
+  document.getElementById("lvNum").textContent=lv+1;
+  document.getElementById("lvName").textContent=LEVELS[lv].name;
+  document.getElementById("mascotBox").innerHTML=mascot(dt?"happy":"normal","bob");
+  const cta=document.getElementById("ctaBtn");
+  if(ni<0){document.getElementById("bubble").textContent=`${greet()}！ 120レッスン完走！ 復習と計算で仕上げよう。`;cta.textContent="復習クイズに挑戦";cta.onclick=()=>startReview();}
+  else{
+    document.getElementById("bubble").textContent=dt?`${greet()}！ 今日のレッスンはクリア。計算か科目Bを1つどう？`:`${greet()}！ 次は「${L[ni].t}」。読んで、クイズで確かめよう！`;
+    cta.textContent=`学習をはじめる：${L[ni].t}`;cta.onclick=()=>startLesson(ni);}
+  const dn=L.map((l,i)=>i).filter(isDone).length,rv=document.getElementById("rvBtn");
+  if(dn>=3){rv.textContent=S.reviewDay===today()?"復習クイズ（今日はクリア済み）":"復習クイズ（ランダム3問）";rv.onclick=()=>startReview();}
+  else{rv.textContent=`復習クイズ（あと${3-dn}レッスンで解放）`;rv.onclick=null;}
+  renderPace();renderToday();renderMenu();renderMap();renderKB();renderSK();renderMT();renderFeat();renderReview();
+}
+function renderMenu(){
+  const pct=(a,b)=>Math.round(a/b*100);
+  const nm=Object.keys(S.mt).length,nk=Object.keys(S.kb).length,ns=Object.keys(S.sk).length,nf=Object.keys(S.ft).length,nd=doneCount();
+  const T=(ic,c,title,sub,meta,act,p)=>`<button class="tile" style="--c:${c}" onclick="${act}"><span class="tile-ic">${ic}</span><b>${title}</b><span class="tile-sub">${sub}</span>${p!=null?`<span class="bar"><i style="width:${p}%;background:${c}"></i></span>`:""}<span class="tile-meta">${meta}</span></button>`;
+  const G=(n,t,sub,tiles)=>`<div class="grp-h"><span class="n">${n}</span><div><b>${t}</b><small>${sub}</small></div></div><div class="tiles">${tiles}</div>`;
+  document.getElementById("menu").innerHTML=
+   G(1,"読んで理解する","金融の業務とITのしくみを、1日1つずつ",
+     T("道","#2b59c3","レッスン","銀行・証券からクラウドまで12分野",`${nd}/120 読んだ`,"goTab('map')",pct(nd,120))+
+     T("特","#d97706","AI特集","AI時代のエンジニアの新しい課題",`${nf}/${FEAT.items.length} 読んだ`,"startFeat("+Math.max(0,FEAT.items.findIndex((_,i)=>!S.ft[i]))+")",pct(nf,FEAT.items.length)))+
+   G(2,"計算と試験対策","解説 → 例題 → 練習の順で",
+     T("算","#0f766e","計算ドリル","利息・税金・為替・2進数・確率",`${nm}/${MT.length} 解いた`,"goTab('mt')",pct(nm,MT.length))+
+     T("B","#18233b","科目B","擬似言語のトレースとセキュリティ",`${nk}/${KB.length} 問`,"goTab('kb')",pct(nk,KB.length)))+
+   G(3,"社会人スキル","仕事の進め方と、金融SEの作法",
+     T("仕","#c2410c","仕事術","メール・会議・資料・人間関係",`${ns}/${SK.length} 読んだ`,"goTab('sk')",pct(ns,SK.length))+
+     T("的","#7c3aed","今週のミッション",S.ms?SK[S.ms.i].t:"仕事術を1つ読むとセット",S.ms?`直近7日で${msDays()}日実践`:"まだなし","goTab('sk')",null))+
+   G(4,"ふり返る","忘れたころにもう一度",
+     T("復","#16865a","復習クイズ","読んだレッスンからランダム3問",S.reviewDay===today()?"今日はクリア":"1日1回ボーナス",dn3()?"startReview()":"goTab('review')",null)+
+     T("読","#5a6479","読み返す","終えたレッスンを分野別に",`${nd}レッスン`,"goTab('review')",null));
+}
+function dn3(){return L.map((l,i)=>i).filter(isDone).length>=3;}
+
+function renderPace(){
+  const el=document.getElementById("pace");
+  if(!S.goal){S.goal=goalDate();save();}
+  const G=S.goal,gd=new Date(G),gl=(gd.getMonth()+1)+"/"+gd.getDate();
+  const left=L.length-doneCount();
+  const days=dayDiff(today(),G)+1-(doneToday()>0?1:0);
+  const picker=`<label style="display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;color:var(--accent);font-weight:700">🎯 目標日 <input type="date" value="${G}" onchange="setGoal(this.value)" style="font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:2px 6px;background:var(--bg)"></label>`;
+  if(left===0){el.innerHTML=`<div class="big">🌸</div><div><b>全120レッスン完走！</b><br>あとは復習で仕上げましょう。</div>`;return;}
+  if(days<=0){el.innerHTML=`<div class="big">⏰</div><div>目標日（${gl}）を過ぎました・残り<b>${left}レッスン</b><br><span style="color:var(--sub)">新しい目標日を決めて、もうひと頑張り</span><br>${picker}</div>`;return;}
+  const per=left/days;
+  let msg,em;
+  if(per<=0.9){em="🟢";msg=`余裕あり。1日1レッスンで${gl}に間に合います`;}
+  else if(per<=1.05){em="🟡";msg="ちょうどいいペース。毎日1レッスンを続けよう";}
+  else{em="🟠";msg=`少し遅れ気味。1日${Math.ceil(per*10)/10}個ペースで追いつけます`;}
+  el.innerHTML=`<div class="big">${em}</div><div>目標日（${gl}）まであと<b>${days}日</b>・残り<b>${left}レッスン</b><br><span style="color:var(--sub)">${msg}</span><br>${picker}</div>`;
+}
+
+const kbDoneToday=()=>Object.values(S.kb).filter(d=>d===today()).length;
+const kbNext=()=>{for(let i=0;i<KB.length;i++){if(!S.kb[i])return i;}return -1;};
+function renderKB(){
+  const c=document.getElementById("kbCard"),n=Object.keys(S.kb).length,i=kbNext();
+  const head=`<p style="font-size:13px;margin-bottom:10px">基本情報技術者試験の科目Bは<b>擬似言語のトレース</b>と<b>セキュリティの事例問題</b>。各問題は「解説 → 例題 → 練習問題」の順で進みます（解説を飛ばして練習もOK）。<br><b>${n} / ${KB.length} 問</b></p>`;
+  if(i<0){c.innerHTML=head+`<div class="done-box"><div class="big">🏆</div><h2>全問クリア！</h2><p>下のテーマから何度でも解き直せます。</p></div>`;}
+  else{const k=KB[i],t=KBT[KBMAP[i]];c.innerHTML=head+`<span class="tag" style="background:${k.sec?"#8a5a2b":"#0f172a"}">${t.e} ${t.t}</span> <span style="font-size:12px;color:var(--sub)">#${i+1}</span>
+    <h2>${k.t}</h2><button class="btn" onclick="startKB(${i})">解説から始める</button><button class="btn ghost small" onclick="startKB(${i},true)">いきなり練習問題へ</button>`;}
+  const list=document.getElementById("kbList");list.innerHTML="";
+  KBT.forEach((t,ti)=>{
+    const ps=KB.map((k,i)=>i).filter(i=>KBMAP[i]===ti),dn=ps.filter(i=>S.kb[i]).length;
+    const d=document.createElement("details");d.className="grp";
+    d.innerHTML=`<summary>${t.e} ${t.t}（${dn}/${ps.length}）</summary><div class="list"></div>`;
+    const inner=d.querySelector(".list");
+    const gb=document.createElement("button");gb.className="row";
+    gb.innerHTML=`<div class="n" style="background:var(--accent)">📖</div><div><div class="t">解説と例題を読む</div><div class="c">このテーマの考え方</div></div>`;
+    gb.onclick=()=>startGuide(ti);inner.appendChild(gb);
+    ps.forEach(i=>{const ok=!!S.kb[i],b=document.createElement("button");b.className="row";
+      b.innerHTML=`<div class="n" style="background:${ok?(KB[i].sec?"#8a5a2b":"#0f172a"):"var(--line)"};color:${ok?"#fff":"var(--sub)"}">${ok?"✓":"B"+(i+1)}</div><div><div class="t">練習：${KB[i].t}</div></div>`;
+      b.onclick=()=>startKB(i);inner.appendChild(b);});
+    list.appendChild(d);
+  });
+}
+function guideSlides(ti){
+  const t=KBT[ti];
+  return [
+   {type:"pts",html:`<div class="kicker">解説・${t.e} ${t.t}</div><h3>${t.t}</h3><ul>${t.p.map(p=>`<li>${p}</li>`).join("")}</ul>`},
+   {type:"voice",html:`<div class="kicker">例題・${t.e} ${t.t}</div><h3>例題を一緒に解こう</h3><pre class="code ${ti===9?"sec":""}">${esc(t.code)}</pre><div class="explain" style="font-size:15px;line-height:1.8">${t.w}</div>`},
+  ];
+}
+function startGuide(ti){
+  mode="guide";
+  slides=[...guideSlides(ti),{type:"gfin",ti}];pos=0;show();
+}
+
+const skDoneToday=()=>Object.values(S.sk).filter(d=>d===today()).length;
+const skNext=()=>{for(let i=0;i<SK.length;i++){if(!S.sk[i])return i;}return -1;};
+function msDays(){if(!S.ms)return 0;return (S.ms.days||[]).filter(d=>dayDiff(d,today())<7).length;}
+function renderSK(){
+  const mc=document.getElementById("msCard");
+  if(!S.ms){mc.innerHTML=`<div class="done-box"><div class="big">🎯</div><p>仕事術レッスンを1つ終えると、「今週のミッション」が1つセットされます。<br>ミッションは<b>1つずつ</b>。使えた日数だけ数えます。</p></div>`;}
+  else{const k=SK[S.ms.i],n=msDays(),did=(S.ms.days||[]).includes(today());
+    mc.innerHTML=`<span class="tag" style="background:${SKT[k.g].color}">${SKT[k.g].e} ${k.t}</span>
+      <h2 style="font-size:18px">${k.m}</h2>
+      <div style="display:flex;gap:6px;margin:12px 0 4px">${[0,1,2,3,4].map(j=>`<i style="flex:1;height:10px;border-radius:9px;background:${j<n?SKT[k.g].color:"var(--line)"}"></i>`).join("")}</div>
+      <p style="font-size:13px">直近7日で <b>${n}日</b> 実践。${n>=4?"🎉 定着！次のレッスンのミッションへ進もう":"5日中4日できたら定着のサイン"}</p>
+      <button class="btn ${did?"ghost":""}" onclick="msDo()" ${did?"disabled":""}>${did?"今日はできた ✓":"今日やった！（+5XP）"}</button>`;}
+  const c=document.getElementById("skCard"),i=skNext(),dt=skDoneToday(),n=Object.keys(S.sk).length;
+  const head=`<p style="font-size:13px;margin-bottom:10px">仕組み化・会議・伝え方・資料・人間関係・金融SEの作法など、社会人の基本を${SK.length}レッスンで。<b>${n} / ${SK.length}</b>（どれからでもOK）</p>`;
+  if(i<0)c.innerHTML=head+`<div class="done-box"><div class="big">🏅</div><h2>全レッスン完了！</h2><p>下から読み返せます。</p></div>`;
+  else{const k=SK[i];c.innerHTML=head+`<span class="tag" style="background:${SKT[k.g].color}">${SKT[k.g].e} ${SKT[k.g].name}</span>
+    <h2>${k.e} ${k.t}</h2><p>${k.h}</p><button class="btn" onclick="startSK(${i})">読む（約2分）</button>`;}
+  const list=document.getElementById("skList");list.innerHTML="";
+  SKT.forEach((g,gi)=>{
+    const items=SK.map((k,i)=>i).filter(i=>SK[i].g===gi),dn=items.filter(i=>S.sk[i]).length;
+    const d=document.createElement("details");d.className="grp";
+    d.innerHTML=`<summary>${g.e} ${g.name}（${dn}/${items.length}）</summary><div class="list"></div>`;
+    const inner=d.querySelector(".list");
+    items.forEach(i=>{const k=SK[i],ok=!!S.sk[i];
+      const b=document.createElement("button");b.className="row";
+      b.innerHTML=`<div class="n" style="background:${ok?g.color:"var(--line)"};color:${ok?"#fff":"var(--sub)"}">${ok?"✓":i+1}</div><div><div class="t">${k.e} ${k.t}</div></div>`;
+      b.onclick=()=>startSK(i);inner.appendChild(b);});
+    list.appendChild(d);
+  });
+}
+function msDo(){if(!S.ms)return;S.ms.days=S.ms.days||[];if(S.ms.days.includes(today()))return;S.ms.days.push(today());S.xp+=5;touch();save();confetti();renderHome();}
+function startSK(i){
+  const k=SK[i],g=SKT[k.g];mode="sk";
+  slides=[
+   {type:"intro",html:`<div class="kicker">仕事術 #${i+1}・${g.e} ${g.name}</div><div class="emoji">${k.e}</div><h3>${k.t}</h3><p>${k.h}</p>`},
+   {type:"pts",html:`<div class="kicker">ここがポイント</div><h3>${k.t}</h3><ul>${k.p.map(p=>`<li>${p}</li>`).join("")}</ul>`},
+   {type:"voice",html:`<div class="kicker">たとえば</div><div class="emoji">💡</div><div class="voice"><p>${k.ex}</p></div>`},
+   {type:"quiz",sk:i},
+   {type:"skfin",i}
+  ];pos=0;show();
+}
+
+function renderFeat(){
+  const c=document.getElementById("featCard"),it=FEAT.items,n=it.filter((_,i)=>S.ft[i]).length;
+  const nx=it.findIndex((_,i)=>!S.ft[i]);
+  c.innerHTML=`<span class="tag" style="background:${FEAT.color}">🤖 全${it.length}回・いつでも読める</span>
+    <h2>${FEAT.title}</h2><p style="font-size:13px">${FEAT.sub}</p>
+    <div style="display:flex;gap:6px;margin:12px 0">${it.map((_,i)=>`<i style="flex:1;height:8px;border-radius:9px;background:${S.ft[i]?FEAT.color:"var(--line)"}"></i>`).join("")}</div>
+    ${nx>=0?`<p style="font-size:14px;font-weight:700">第${nx+1}回：${it[nx].e} ${it[nx].t}</p><button class="btn" style="background:${FEAT.color}" onclick="startFeat(${nx})">${n?"続きを読む":"読んでみる"}（約3分）</button>`:`<p style="font-size:14px">🎉 全${it.length}回読了！</p>`}
+    ${n?`<div class="list" style="margin-top:12px">${it.map((x,i)=>S.ft[i]?`<button class="row" onclick="startFeat(${i})"><div class="n" style="background:${FEAT.color}">${i+1}</div><div><div class="t">${x.e} ${x.t}</div></div></button>`:"").join("")}</div>`:""}`;
+}
+function startFeat(i){
+  const l=FEAT.items[i];mode="ft";
+  slides=[
+   {type:"intro",html:`<div class="kicker">特集 第${i+1}回 / 全${FEAT.items.length}回</div><div class="emoji">${l.e}</div><h3>${l.t}</h3><p>${l.h}</p>`},
+   {type:"pts",html:`<div class="kicker">記事のポイント</div><h3>${l.t}</h3><ul>${l.p.map(p=>`<li>${p}</li>`).join("")}</ul>`},
+   {type:"voice",html:`<div class="kicker">金融SEの目線で</div><div class="emoji">🏦</div><div class="voice"><b>つながるポイント</b><p>${l.v}</p></div>`},
+   {type:"quiz",ft:i},
+   {type:"ftfin",i}
+  ];pos=0;show();
+}
+
+const mtDoneToday=()=>Object.values(S.mt).filter(d=>d===today()).length;
+const mtNext=()=>MT.findIndex((_,i)=>!S.mt[i]);
+function renderMT(){
+  const c=document.getElementById("mtCard"),i=mtNext(),dt=mtDoneToday(),n=Object.keys(S.mt).length;
+  const head=`<p style="font-size:13px;margin-bottom:10px">利息・税金・為替などの<b>金融の算数</b>と、2進数・確率・稼働率などの<b>情報処理の数学</b>（基本情報の科目Aでも頻出）。<b>${n} / ${MT.length}</b>（各2問・どれからでもOK）</p>`;
+  if(i<0)c.innerHTML=head+`<div class="done-box"><div class="big">🧮</div><h2>全レッスン完了！</h2><p>下から何度でも解き直せます。</p></div>`;
+  else{const k=MT[i],g=MTG[k.g];c.innerHTML=head+`<span class="tag" style="background:${g.color}">${g.e} ${g.name}</span> <span style="font-size:12px;color:var(--sub)">#${i+1}</span>
+    <h2>${k.e} ${k.t}</h2><p>${k.h}</p><button class="btn" style="background:${g.color}" onclick="startMT(${i})">解いてみる（約3分）</button>`;}
+  const list=document.getElementById("mtList");list.innerHTML="";
+  MTG.forEach((g,gi)=>{
+    const items=MT.map((k,i)=>i).filter(i=>MT[i].g===gi),dn=items.filter(i=>S.mt[i]).length;
+    const d=document.createElement("details");d.className="grp";
+    d.innerHTML=`<summary>${g.e} ${g.name}（${dn}/${items.length}）</summary><div class="list"></div>`;
+    const inner=d.querySelector(".list");
+    items.forEach(i=>{const k=MT[i],ok=!!S.mt[i];
+      const b=document.createElement("button");b.className="row";
+      b.innerHTML=`<div class="n" style="background:${ok?g.color:"var(--line)"};color:${ok?"#fff":"var(--sub)"}">${ok?"✓":i+1}</div><div><div class="t">${k.e} ${k.t}</div></div>`;
+      b.onclick=()=>startMT(i);inner.appendChild(b);});
+    list.appendChild(d);
+  });
+}
+let mtScore=0;
+function startMT(i){
+  const k=MT[i],g=MTG[k.g];mode="mt";mtScore=0;
+  slides=[
+   {type:"intro",html:`<div class="kicker">数学 #${i+1}・${g.e} ${g.name}</div><div class="emoji">${k.e}</div><h3>${k.t}</h3><p>${k.h}</p>`},
+   {type:"pts",html:`<div class="kicker">ここがポイント</div><h3>${k.t}</h3><ul>${k.p.map(p=>`<li>${p}</li>`).join("")}</ul>`},
+   {type:"voice",html:`<div class="kicker">計算してみよう</div><div class="emoji">✏️</div><div class="explain" style="font-size:16px;line-height:1.9;background:var(--accent-soft)">${k.w}</div>`},
+   ...k.qs.map((q,j)=>({type:"quiz",mt:i,qi:j})),
+   {type:"mtfin",i}
+  ];pos=0;show();
+}
+
+function catTag(l,i){const c=CATS[l.c];return `<span class="tag" style="background:${c.color}">${c.e} ${c.name}</span>`;}
+
+function renderToday(){
+  const c=document.getElementById("todayCard");
+  const i=nextIdx(),mi=mtNext(),ki=kbNext(),dt=doneToday();
+  const md=Object.values(S.mt).includes(today()),kd=Object.values(S.kb).includes(today());
+  const row=(n,done,t,s,btn,act)=>`<div class="todo ${done?"done":""}"><span class="no">${done?"✓":n}</span><div><div class="tt">${t}</div><div class="ts">${s}</div></div><button class="go" onclick="${act}">${btn}</button></div>`;
+  let h="";
+  h+=i>=0?row(1,dt>0,`レッスン：${L[i].e} ${L[i].t}`,dt>0?"今日のノルマ達成！ 続けて読んでもOK":`${CATS[L[i].c].name}・約3分`,dt>0?"もう1つ":"開く",`startLesson(${i})`):row(1,true,"レッスン120個 完走！","復習でおさらいしよう","復習","startReview()");
+  h+=mi>=0?row(2,md,`計算：${MT[mi].t}`,md?"今日は解いた！":"例題を見てから2問","解く",`startMT(${mi})`):row(2,true,"計算ドリル 全問クリア","一覧から解き直せます","一覧","goTab('mt')");
+  h+=ki>=0?row(3,kd,`科目B：${KB[ki].t}`,kd?"今日は解いた！":"解説 → 例題 → 練習","解く",`startKB(${ki})`):row(3,true,"科目B 全問クリア","テーマ別に解き直せます","一覧","goTab('kb')");
+  if(S.ms){const did=(S.ms.days||[]).includes(today());h+=row(4,did,`ミッション：${SK[S.ms.i].m.replace(/<[^>]+>/g,"")}`,did?"今日は実践できた！":"できたら✓をつけよう",did?"済":"やった",did?"goTab('sk')":"msDo()");}
+  h+=`<p class="note" style="margin-top:8px;text-align:left">全部やらなくて大丈夫。疲れている日は1つだけでOK。</p>`;
+  c.innerHTML=h;
+  document.getElementById("todayLabel").textContent=dt?"今日のノルマ達成 👏":"毎日少しずつ";
+}
+
+function renderMap(){
+  const cw=document.getElementById("cats");cw.innerHTML="";
+  CATS.forEach((c,ci)=>{
+    const tot=L.filter(l=>l.c===ci).length,dn=L.filter(l=>l.c===ci&&S.done[l.id]).length;
+    const el=document.createElement("details");el.className="cat";
+    el.innerHTML=`<summary style="list-style:none;cursor:pointer"><div class="h">${c.e} ${c.name}<span>${dn}/${tot} ▾</span></div><div class="mini"><i style="width:${dn/tot*100}%;background:${c.color}"></i></div></summary><div class="list" style="margin-top:10px"></div>`;
+    const inner=el.querySelector(".list");
+    L.map((l,i)=>i).filter(i=>L[i].c===ci).forEach(i=>{const l=L[i],ok=isDone(i);
+      const b=document.createElement("button");b.className="row";
+      b.innerHTML=`<div class="n" style="background:${ok?c.color:"var(--line)"};color:${ok?"#fff":"var(--sub)"}">${ok?"✓":i+1}</div><div><div class="t">${l.e} ${l.t}</div></div>`;
+      b.onclick=()=>startLesson(i);inner.appendChild(b);});
+    cw.appendChild(el);
+  });
+  const wrap=document.getElementById("weeks");wrap.innerHTML="";
+  const ni=nextIdx();
+  STAGES.forEach((st,si)=>{
+    const items=L.map((l,i)=>({l,i})).slice(si*30,si*30+30);
+    const dn=items.filter(x=>isDone(x.i)).length;
+    const el=document.createElement("div");el.className="week";
+    el.innerHTML=`<div class="week-h"><b>${st.emoji} ${st.name}</b><span>${st.sub}・${dn}/${items.length}</span></div><div class="dots"></div>`;
+    const dots=el.querySelector(".dots");
+    items.forEach(({l,i})=>{
+      const d=document.createElement("button");
+      const dd=isDone(i),open=i===ni;
+      d.className="dot "+(dd?"done":open?"open":"");
+      if(dd)d.style.background=CATS[l.c].color;
+      d.textContent=dd?l.e:i+1;
+      d.title=l.t;
+      d.onclick=()=>startLesson(i);
+      dots.appendChild(d);
+    });
+    wrap.appendChild(el);
+  });
+}
+
+function renderReview(){
+  const done=L.map((l,i)=>i).filter(isDone);
+  const rc=document.getElementById("reviewCard");
+  if(done.length<3){
+    rc.innerHTML=`<div class="done-box"><div class="big">🔒</div><p>レッスンを3つ終えると、ランダム復習クイズが開放されます。</p></div>`;
+  }else{
+    const did=S.reviewDay===today();
+    rc.innerHTML=`<h2 style="font-size:18px;margin-bottom:6px">🎲 ランダム3問</h2><p>終わったレッスンからシャッフル出題。${did?"今日のボーナスXPは獲得済み。":"1日1回 最大+15XP！"}</p>
+    <button class="btn ${did?"ghost":""}" onclick="startReview()">挑戦する</button>`;
+  }
+  const list=document.getElementById("doneList");list.innerHTML="";
+  if(!done.length){list.innerHTML=`<p style="color:var(--sub);font-size:13px;padding:4px">まだありません</p>`;return;}
+  CATS.forEach((c,ci)=>{
+    const mine=done.filter(i=>L[i].c===ci);if(!mine.length)return;
+    const g=document.createElement("details");g.className="grp";
+    g.innerHTML=`<summary>${c.e} ${c.name}（${mine.length}）</summary><div class="list"></div>`;
+    const inner=g.querySelector(".list");
+    mine.forEach(i=>{
+      const l=L[i];
+      const b=document.createElement("button");b.className="row";
+      b.innerHTML=`<div class="n" style="background:${c.color}">${i+1}</div><div><div class="t">${l.e} ${l.t}</div></div>`;
+      b.onclick=()=>startLesson(i);
+      inner.appendChild(b);
+    });
+    list.appendChild(g);
+  });
+}
+
+/* ============ レッスン ============ */
+let slides=[],pos=0,cur=null,answered=false,mode="lesson",rvScore=0;
+
+function lessonSlides(i){
+  const l=L[i],c=CATS[l.c];
+  return [
+    {type:"intro",html:`<div class="kicker">#${i+1}・${c.e} ${c.name}</div><div class="emoji">${l.e}</div><h3>${l.t}</h3><p>${l.h}</p>`},
+    {type:"pts",html:`<div class="kicker">ここがポイント</div><h3>${l.t}</h3><ul>${l.p.map(p=>`<li>${p}</li>`).join("")}</ul>`},
+    {type:"voice",html:`<div class="kicker">現場のひとこと</div><div class="emoji">💬</div><div class="voice"><b>先輩SEより</b><p>${l.v}</p></div>`},
+    {type:"quiz",i},
+    {type:"fin"}
+  ];
+}
+
+function startKB(i,skip){mode="kb";slides=[...(skip?[]:guideSlides(KBMAP[i])),{type:"kbq",k:i},{type:"kbfin",k:i}];pos=0;show();}
+function startLesson(i){
+  mode="lesson";cur=i;slides=lessonSlides(i);pos=0;show();
+}
+let rvSE=false;
+function startReview(se){
+  mode="review";rvScore=0;rvSE=!!se;
+  const done=L.map((l,i)=>i).filter(isDone).sort(()=>Math.random()-.5).slice(0,3);
+  slides=done.map(i=>({type:"quiz",i})).concat([{type:"rfin"}]);pos=0;show();
+}
+
+function show(){
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("tabbar").classList.add("hidden");
+  document.getElementById("lesson").classList.remove("hidden");
+  window.scrollTo(0,0);
+  const st=document.getElementById("steps");
+  slides[pos].seen=true;
+  st.innerHTML=slides.map((x,k)=>`<i class="${k<=pos?"on":""}" ${x.seen&&k!==pos?`onclick="pos=${k};show()"`:""}></i>`).join("");
+  document.getElementById("backBtn").classList.toggle("hidden",pos===0||/fin$/.test(slides[pos].type));
+  { const qs=slides.filter(x=>x.type==="quiz"||x.type==="kbq");
+    const okc=qs.filter(x=>x.ok).length;
+    if(mode==="mt")mtScore=okc; if(mode==="review")rvScore=okc;
+    if(mode==="lesson")S._lastQuizOk=!!(qs[0]&&qs[0].ok); if(mode==="kb")S._kbOk=!!(qs[0]&&qs[0].ok); if(mode==="sk")S._skOk=!!(qs[0]&&qs[0].ok); }
+  const s=slides[pos],wrap=document.getElementById("slideWrap"),nb=document.getElementById("nextBtn");
+  answered=false;nb.classList.remove("hidden");nb.textContent="次へ";
+  if(s.type==="kbq"){
+    const k=KB[s.k];const order=k.o.map((_,j)=>j).sort(()=>Math.random()-.5);
+    wrap.innerHTML=`<div class="slide"><div class="kicker">練習問題 B${s.k+1}・${KBT[KBMAP[s.k]].t}</div><h3>${k.t}</h3>
+      <pre class="code ${k.sec?"sec":""}">${esc(k.code)}</pre><p style="font-weight:700">${k.q}</p>
+      <div class="opts">${order.map(j=>`<button class="opt" data-k="${j}">${esc(k.o[j])}</button>`).join("")}</div><div id="ex"></div><button class="reveal" id="rv">わからない → 答えと解説を見る</button></div>`;
+    document.getElementById("rv").onclick=()=>revealAns({a:k.a,x:k.x});
+    if(s.ok===undefined)nb.classList.add("hidden");
+    wrap.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b,{a:k.a,x:k.x},true));
+    return;
+  }
+  if(s.type==="gfin"){
+    const ps=KB.map((k,i)=>i).filter(i=>KBMAP[i]===s.ti);
+    wrap.innerHTML=`<div class="slide"><div class="kicker">練習問題へ</div><h3>${KBT[s.ti].e} ${KBT[s.ti].t}の練習問題</h3><div class="list">${ps.map(i=>`<button class="row" onclick="startKB(${i},true)"><div class="n" style="background:${S.kb[i]?"var(--ok)":"var(--accent)"}">${S.kb[i]?"✓":"B"+(i+1)}</div><div><div class="t">${KB[i].t}</div></div></button>`).join("")}</div></div>`;
+    nb.textContent="ホームへ";return;
+  }
+  if(s.type==="kbfin"){
+    const first=!S.kb[s.k];let g=0;
+    if(first){g=10+(S._kbOk?5:0);touch();S.kb[s.k]=today();S.xp+=g;save();confetti();}
+    wrap.innerHTML=`<div class="slide fin"><div class="big">${S._kbOk?"🧠":"💪"}</div><h3>${S._kbOk?"正解！":"解説を読めばOK！"}</h3>
+      <p>${first?"🔥 連続 "+liveStreak()+" 日":"解き直しえらい。"}</p>${first?`<div class="xp">+${g} XP</div>`:""}
+      <p style="margin-top:20px;font-size:14px;color:var(--sub)">トレース問題は「表を書いて変数の値を1行ずつ追う」のが一番の近道です。</p></div>`;
+    nb.textContent="ホームへ";return;
+  }
+  if(s.type==="mtfin"){
+    const first=!S.mt[s.i];let g=0;
+    if(first){g=10+5*mtScore;touch();S.mt[s.i]=today();S.xp+=g;save();confetti();}
+    wrap.innerHTML=`<div class="slide fin"><div class="big">${mtScore===2?"🧮":"💪"}</div><h3>${mtScore} / 2 問正解</h3>
+      ${first?`<div class="xp">+${g} XP</div>`:""}
+      <p style="margin-top:18px;font-size:14px;color:var(--sub)">${mtScore===2?"ばっちり！":"計算はくり返すほど速くなります。下の一覧からいつでも解き直せます。"}</p></div>`;
+    nb.textContent="ホームへ";return;
+  }
+  if(s.type==="ftfin"){
+    const first=!S.ft[s.i];let g=0;
+    if(first){g=20;touch();S.ft[s.i]=today();S.xp+=g;save();confetti();}
+    const nx=FEAT.items.findIndex((_,i)=>!S.ft[i]);
+    wrap.innerHTML=`<div class="slide fin"><div class="big">${nx<0?"🏆":"🤖"}</div><h3>${nx<0?"特集を読み終えました！":"第"+(s.i+1)+"回 読了！"}</h3>
+      ${first?`<div class="xp">+${g} XP</div>`:""}
+      ${nx>=0?`<p style="margin-top:20px;color:var(--sub);font-size:14px">次回<br><b style="color:var(--ink)">${FEAT.items[nx].e} ${FEAT.items[nx].t}</b></p>`:`<p style="margin-top:16px;font-size:14px;color:var(--sub)">AIを安全に動かす仕組みづくりは、金融SEの知識が活きる分野です。</p>`}</div>`;
+    nb.textContent="ホームへ";return;
+  }
+  if(s.type==="skfin"){
+    const k=SK[s.i],first=!S.sk[s.i];let g=0;
+    if(first){g=15+(S._skOk?5:0);touch();S.sk[s.i]=today();S.xp+=g;S.ms={i:s.i,days:[]};save();confetti();}
+    wrap.innerHTML=`<div class="slide fin"><div class="big">🎯</div><h3>${first?"今週のミッション":"ミッション"}</h3>
+      <div class="explain" style="text-align:left;margin-top:10px;font-size:16px;background:var(--accent-soft)">${k.m}</div>
+      ${first?`<div class="xp">+${g} XP</div><p style="margin-top:16px;font-size:13px;color:var(--sub)">「仕事術」タブで、実践できた日に✓をつけよう。<br>新しいことは1つずつが続くコツです。</p>`:""}</div>`;
+    nb.textContent="ホームへ";return;
+  }
+  if(s.type==="quiz"){
+    const l=s.mt!=null?MT[s.mt].qs[s.qi]:s.ft!=null?FEAT.items[s.ft]:s.sk!=null?SK[s.sk]:L[s.i];
+    const order=[0,1,2].sort(()=>Math.random()-.5);
+    wrap.innerHTML=`<div class="slide"><div class="kicker">${mode==="mt"?"練習問題 "+(s.qi+1)+"/2":mode==="review"?"復習クイズ "+(pos+1)+"/3・"+CATS[l.c].name:"確認クイズ"}</div><h3>${l.q}</h3>
+      <div class="opts">${order.map(k=>`<button class="opt" data-k="${k}">${l.o[k]}</button>`).join("")}</div><div id="ex"></div><button class="reveal" id="rv">わからない → 答えと解説を見る</button></div>`;
+    document.getElementById("rv").onclick=()=>revealAns(l);
+    if(s.ok===undefined)nb.classList.add("hidden");
+    wrap.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b,l));
+  }else if(s.type==="fin"){
+    const first=!isDone(cur);
+    let gained=0;
+    if(first){
+      gained=20+(S._lastQuizOk?10:0);
+      const t=today();
+      touch();
+      S.done[L[cur].id]=t;S.xp+=gained;save();
+      confetti();
+    }
+    const ni=nextIdx();
+    const stageDone=first&&(cur+1)%30===0;
+    wrap.innerHTML=`<div class="slide fin"><div class="big">${stageDone?STAGES[Math.floor(cur/30)].emoji:first?"🎉":"📖"}</div><h3>${stageDone?STAGES[Math.floor(cur/30)].name.split(" ").slice(0,2).join(" ")+" クリア！":first?"レッスン完了！":"復習完了！"}</h3>
+      <p>${first?"🔥 連続 "+liveStreak()+" 日":"読み返しえらい。"}</p>${first?`<div class="xp">+${gained} XP</div>`:""}
+      ${ni>=0&&first?`<p style="margin-top:22px;color:var(--sub);font-size:14px">次回のテーマ<br><b style="color:var(--ink)">${L[ni].e} ${L[ni].t}</b><br><span style="font-size:12px">${CATS[L[ni].c].name}</span></p>`:""}</div>`;
+    nb.textContent="ホームへ";
+  }else if(s.type==="rfin"){
+    let bonus=0;
+    const key="reviewDay";if(S[key]!==today()){bonus=5*rvScore;S.xp+=bonus;S[key]=today();save();}
+    if(rvScore===3)confetti();
+    wrap.innerHTML=`<div class="slide fin"><div class="big">${rvScore===3?"🏆":rvScore===2?"👍":"💪"}</div><h3>${rvScore} / 3 問正解</h3>
+      <p>${rvScore===3?"完璧！ちゃんと定着してます。":"間違えたテーマは「読み返す」からもう一度どうぞ。"}</p>${bonus?`<div class="xp">+${bonus} XP</div>`:""}</div>`;
+    nb.textContent="ホームへ";
+  }else{
+    wrap.innerHTML=`<div class="slide">${s.html}</div>`;
+  }
+}
+
+function revealAns(l){
+  if(answered)return;answered=true;slides[pos].ok=false;
+  document.querySelectorAll(".opt").forEach(b=>{if(+b.dataset.k===l.a)b.classList.add("ok");});
+  document.getElementById("ex").innerHTML=`<div class="explain fb">${mascot("normal")}<div><b style="color:var(--accent);font-family:var(--font-display);font-weight:400;font-size:17px">答えと解説</b><br>${l.x}</div></div>`;
+  const rv=document.getElementById("rv");if(rv)rv.remove();
+  document.getElementById("nextBtn").classList.remove("hidden");
+}
+function answer(btn,l,isKB){
+  if(answered)return;answered=true;
+  const k=+btn.dataset.k,ok=k===l.a;
+  document.querySelectorAll(".opt").forEach(b=>{if(+b.dataset.k===l.a)b.classList.add("ok");});
+  if(!ok)btn.classList.add("ng");
+  slides[pos].ok=ok;
+  const rv=document.getElementById("rv");if(rv)rv.remove();
+  document.getElementById("ex").innerHTML=`<div class="explain fb">${mascot(ok?"happy":"sad")}<div><b style="color:${ok?"var(--ok)":"var(--ng)"};font-family:var(--font-display);font-weight:400;font-size:17px">${ok?["正解！","その調子！","ばっちり！"][Math.floor(Math.random()*3)]:"おしい！"}</b><br>${l.x}</div></div>`;
+  document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+document.getElementById("nextBtn").onclick=()=>{
+  if(pos<slides.length-1){pos++;show();}else goHome();
+};
+document.getElementById("closeBtn").onclick=goHome;
+document.getElementById("backBtn").onclick=()=>{if(pos>0){pos--;show();}};
+function goHome(){
+  document.getElementById("lesson").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("tabbar").classList.remove("hidden");
+  renderHome();window.scrollTo(0,0);
+}
+
+/* tabs */
+const _show=show;
+show=function(){_show();const t=slides[pos]&&slides[pos].type;
+  if(t&&/fin$/.test(t)&&t!=="gfin"){const f=document.querySelector("#slideWrap .fin");if(f){const b=f.querySelector(".big");const m=document.createElement("div");m.innerHTML=mascot("happy","bob");m.style.cssText="display:flex;justify-content:center;margin-top:10px";if(b){b.style.fontSize="34px";b.style.margin="0";}f.prepend(m);}}};
+function goTab(t){
+  document.querySelectorAll("#tabbar button").forEach(x=>{if(x.dataset.tab===t)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current");});
+  ["today","map","kb","mt","sk","review"].forEach(k=>document.getElementById("tab-"+k).classList.toggle("hidden",k!==t));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
+
+function confetti(){
+  const cs=["#1f5eff","#7a4dff","#e8a21a","#1a9f6b","#d64545"];
+  for(let k=0;k<40;k++){
+    const c=document.createElement("div");c.className="confetti";
+    c.style.left=Math.random()*100+"vw";c.style.background=cs[k%5];
+    c.style.animationDelay=Math.random()*.4+"s";document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2200);
+  }
+}
+
+/* ============ 起動 ============ */
+loadLocal();renderHome();
+
+(async()=>{
+  try{
+    if(!window.claude||!window.claude.use)return;
+    const db=await window.claude.use("db"),user=await window.claude.use("user");
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    const ref=db.collection("data/users/"+id).doc("progress");
+    const r=await ref.get();
+    const d=migrate(r&&(typeof r.data==="function"?r.data():r));
+    if(d&&d.done){
+      // より進んでいる方を採用
+      if(Object.keys(d.done).length>=doneCount()) S=Object.assign(S,d);
+    }
+    store=ref;save();renderHome();
+    document.getElementById("saveNote").textContent="進み具合はアカウントに保存され、スマホでもPCでも続きから読めます。";
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
