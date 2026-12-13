@@ -33,7 +33,7 @@
 /* 「基本情報 科目A 見て解いて覚える」と同じデザイン：方眼ノート・太ゴシック見出し・押せるボタン */
 :root{
   --paper:#f3f5fa;--dot:#d5dbe8;--card:#fff;--ink:#18233b;--muted:#5a6479;
-  --accent:#2b59c3;--accent-soft:#e5ecfb;--mark:#ffe066;
+  --accent:#2b59c3;--accent-btn:#2b59c3;--accent-soft:#e5ecfb;--mark:#ffe066;
   --good:#16865a;--good-soft:#dff3e9;--bad:#cc3f3f;--bad-soft:#fbe7e7;
   --line:#dbe0ec;--shadow:0 2px 0 #d3d9e6;
   --font-display:"Dela Gothic One","Hiragino Sans","Noto Sans JP",sans-serif;
@@ -43,7 +43,7 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root{
-  --paper:#11161f;--dot:#232b3a;--card:#1a2130;--ink:#eaeef6;--muted:#9ba5ba;--accent:#86a6ff;--accent-soft:#222c45;
+  --paper:#11161f;--dot:#232b3a;--card:#1a2130;--ink:#eaeef6;--muted:#9ba5ba;--accent:#86a6ff;--accent-btn:#4d6fd6;--accent-soft:#222c45;
   --mark:#e8c547;--good:#4cc38a;--good-soft:#16302a;--bad:#ff7a70;--bad-soft:#3a1d1d;--line:#2b3446;--shadow:0 2px 0 #0b0f16;color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -98,7 +98,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fe{display:none}
 
 /* ===== ボタン ===== */
-.btn{display:block;width:100%;font-weight:700;font-size:16px;border-radius:14px;padding:13px 16px;margin-top:14px;border:2px solid transparent;background:var(--accent);color:#fff;text-align:center;box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 60%,#000);transition:transform .08s}
+.btn{display:block;width:100%;font-weight:700;font-size:16px;border-radius:14px;padding:13px 16px;margin-top:14px;border:2px solid transparent;background:var(--accent-btn);color:#fff;text-align:center;box-shadow:0 3px 0 color-mix(in srgb,var(--accent-btn) 60%,#000);transition:transform .08s}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 60%,#000)}
 .btn.ghost{background:var(--card);color:var(--accent);border-color:var(--accent);box-shadow:0 3px 0 var(--line)}
 .btn.small{padding:9px;font-size:14px;margin-top:8px}
@@ -214,7 +214,7 @@ pre.code.sec{background:var(--paper);color:var(--ink);border:2px solid var(--lin
 .fg-flow{display:flex;flex-direction:column;align-items:stretch}.fg-flow .bx,.fg-row .bx{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card)}.fg-flow .ar{text-align:center;color:var(--muted);font-size:11px;line-height:1.4}
 .fg-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.fg-row .bx{flex:1;min-width:70px;text-align:center;font-size:12px;padding:8px 6px}.fg-row .ar{color:var(--muted);font-size:11px}
 .fg-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fg-cmp .cd{border:2px solid;border-radius:12px;overflow:hidden;background:var(--card)}.fg-cmp .hd{color:#fff;font-weight:700;padding:5px 8px;font-size:13px}.fg-cmp ul{margin:0;padding:6px 8px 8px 22px;font-size:12px}.fg-cmp li{margin:2px 0}
-.fg-tbl{width:100%;border-collapse:collapse;font-size:12px;background:var(--card);border-radius:10px;overflow:hidden}.fg-tbl th{background:var(--ink);color:#fff;padding:6px;text-align:left}.fg-tbl td{border-top:1px solid var(--line);padding:6px;vertical-align:top}
+.fg-tbl{width:100%;border-collapse:collapse;font-size:12px;background:var(--card);border-radius:10px;overflow:hidden}.fg-tbl th{background:#2a3550;color:#fff;padding:6px;text-align:left}.fg-tbl td{border-top:1px solid var(--line);padding:6px;vertical-align:top}
 .fg-blk{display:flex;align-items:center;flex-wrap:wrap;gap:3px}.fg-blk i{color:#fff;font-style:normal;font-size:11px;padding:4px 6px;border-radius:6px}.fg-blk s{text-decoration:none;font-size:10px;color:var(--bad,#d64545)}
 .slide .fg ul{display:block;list-style:disc;padding:6px 8px 8px 22px}
 .slide .fg li{background:none;border:0;border-radius:0;padding:0;margin:3px 0;font-size:12.5px;line-height:1.6}
@@ -223,10 +223,10 @@ pre.code.sec{background:var(--paper);color:var(--ink);border:2px solid var(--lin
 .fg-quad{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fg-quad .bx{border:2px solid;border-radius:12px;padding:8px;font-size:12px;line-height:1.5}
 .fg-lay{display:flex;flex-direction:column;gap:4px}.fg-lay .bx{border:2px solid;border-radius:10px;padding:7px 10px;font-size:12.5px}
 .fg-code{background:#18233b;color:#e8ecf5;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;white-space:pre;overflow-x:auto;margin:0}
-.fg-hub{display:flex;flex-direction:column;align-items:center;gap:8px}.fg-hub .ce{background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700}.fg-hub .it{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.fg-hub .it span{border:2px solid;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;background:var(--card)}
-.fg-bits{display:inline-flex;gap:2px;font-family:ui-monospace,monospace}.fg-bits i{font-style:normal;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:13px}.fg-bits i.on{background:var(--mark)}
+.fg-hub{display:flex;flex-direction:column;align-items:center;gap:8px}.fg-hub .ce{background:#2a3550;color:#fff;border-radius:999px;padding:8px 18px;font-weight:700}.fg-hub .it{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.fg-hub .it span{border:2px solid;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;background:var(--card)}
+.fg-bits{display:inline-flex;gap:2px;font-family:ui-monospace,monospace}.fg-bits i{font-style:normal;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:13px}.fg-bits i.on{background:var(--mark);color:#18233b}
 .fg-seg{display:flex;gap:6px}.fg-seg button{flex:1;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 4px;font:inherit;font-size:13px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;line-height:1.3}.fg-seg button small{font-size:10px;font-weight:400}.fg-seg button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
-.fg-doc{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:11.5px;line-height:1.6;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 0 var(--line)}
+.fg-doc{background:#fff;color:#18233b;border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:11.5px;line-height:1.6;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 0 var(--line)}
 .about{position:fixed;inset:0;z-index:50;background:rgba(24,35,59,.45);overflow-y:auto;padding:16px 12px 40px}
 .about.hidden{display:none}
 .about-in{max-width:520px;margin:0 auto;background:var(--card);border-radius:22px;padding:20px 18px;position:relative;box-shadow:0 6px 0 var(--line)}
@@ -237,10 +237,22 @@ pre.code.sec{background:var(--paper);color:var(--ink);border:2px solid var(--lin
 .ab-badge{display:inline-block;background:#ffe066;color:#18233b;font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px}
 .about-in h3{font-size:15px;margin:18px 0 8px;font-weight:700}
 .ab-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.ab-list li{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:14px}.ab-list.small li{font-size:12.5px;line-height:1.6}
-.ab-steps{margin:0;padding:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:8px}.ab-steps li{counter-increment:st;display:grid;grid-template-columns:32px 1fr;gap:2px 10px;align-items:start}.ab-steps li::before{content:counter(st);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}.ab-steps b{font-size:14px}.ab-steps span{font-size:12.5px;color:var(--muted);line-height:1.6}
+.ab-steps{margin:0;padding:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:8px}.ab-steps li{counter-increment:st;display:grid;grid-template-columns:32px 1fr;gap:2px 10px;align-items:start}.ab-steps li::before{content:counter(st);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--accent-btn);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}.ab-steps b{font-size:14px}.ab-steps span{font-size:12.5px;color:var(--muted);line-height:1.6}
 .ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ab-grid div{border:2px solid var(--line);border-radius:12px;padding:8px;font-size:12px;line-height:1.5}.ab-grid b{display:block;font-size:13px}
 #welcome:empty{display:none}
 @media (max-height:700px){.slide p,.slide li{font-size:15px;line-height:1.7}.slide h3{font-size:19px}.slide li{padding:8px 12px}}
+.must{display:inline-block;background:var(--bad);color:#fff;font-size:10px;font-weight:700;border-radius:6px;padding:0 5px;margin-right:6px;vertical-align:2px;line-height:1.6}
+.fg [style*="var(--mark)"]{color:#18233b}
+.fg-quad b,.fg-hub .it span{filter:none}
+@media (prefers-color-scheme: dark){
+ .slide li b,.slide p b,.voice b,.explain b{background:linear-gradient(transparent 62%,#e8c54740 62%);color:#ffe28a}
+ .must{background:#ff8f86;color:#2a0b08}
+ .fg-cmp .cd{background:var(--card)}
+ .fg-row .bx,.fg-flow .bx,.fg-lay .bx,.fg-quad .bx{color:var(--ink)}
+ .tile-ic,.row .n{filter:saturate(1.1)}
+}
+.fg svg text:not([fill]){fill:#18233b}
+.fg svg{background:#fff;border-radius:10px}
 </style>
 </head>
 <body>
@@ -313,7 +325,7 @@ pre.code.sec{background:var(--paper);color:var(--ink);border:2px solid var(--lin
   <div id="tab-sk" class="hidden" style="display:flex;flex-direction:column;gap:14px">
     <div class="sec-h"><h2>今週のミッション</h2><span>1つずつ</span></div>
     <div class="panel" id="msCard"></div>
-    <div class="sec-h"><h2>仕事術</h2><span>9テーマ・54レッスン</span></div>
+    <div class="sec-h"><h2>レッスン一覧</h2><span>必須知識 → 仕事術 → お金を育てる</span></div>
     <div class="panel" id="skCard"></div>
     <div class="list" id="skList"></div>
   </div>
@@ -1724,7 +1736,7 @@ const F = {
     const ln=series.map(s=>`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round" ${s.dash?'stroke-dasharray="5 4"':""} points="${s.p.map(([x,y])=>X(x)+","+Y(y)).join(" ")}"/>${s.lab?`<text x="${X(s.p[s.p.length-1][0])-2}" y="${Y(s.p[s.p.length-1][1])-6}" font-size="10" font-weight="700" text-anchor="end" fill="${s.c}">${s.lab}</text>`:""}`).join("");
     return `<div class="fg">${o.cap?`<div class="fg-cap">${o.cap}</div>`:""}<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid var(--line)">${grid}<line x1="${P}" x2="${P}" y1="6" y2="${H-P}" stroke="#c9cfdc"/><line x1="${P}" x2="${W-8}" y1="${H-P}" y2="${H-P}" stroke="#c9cfdc"/>${xt}${ln}</svg></div>`;},
 };
-const C={b:"#2b59c3",g:"#16865a",o:"#d97706",r:"#d64545",p:"#7c3aed",t:"#0f766e",n:"#18233b",gy:"#9aa3b5"};
+const C={b:"#2b59c3",g:"#16865a",o:"#c2410c",r:"#d64545",p:"#7c3aed",t:"#0f766e",n:"#2a3550",gy:"#6b7386"};
 const curve=(f,n,step)=>{const a=[];for(let x=0;x<=n;x+=step)a.push([x,f(x)]);return a;};
 
 /* ---------- NISA・iDeCo入門 シリーズ ---------- */
@@ -1897,10 +1909,10 @@ const LFIG = {
 SK.forEach(k=>{if(LFIG[k.t])k.fig=LFIG[k.t];});
 
 /* ===== 図で見る（2）：メイン120レッスン ＋ 仕事術の残り ===== */
-F.quad=(q,cap,ax)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<div class="fg-quad">${q.map(x=>`<div class="bx" style="border-color:${x.c};background:${x.c}14"><b style="color:${x.c}">${x.h}</b><br>${x.t}</div>`).join("")}</div>${ax?F.note(ax):""}</div>`;
+F.quad=(q,cap,ax)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<div class="fg-quad">${q.map(x=>`<div class="bx" style="border-color:${x.c};background:${x.c}14"><b style="color:color-mix(in srgb,${x.c} 70%,var(--ink))">${x.h}</b><br>${x.t}</div>`).join("")}</div>${ax?F.note(ax):""}</div>`;
 F.lay=(items,cap)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<div class="fg-lay">${items.map(x=>`<div class="bx" style="border-color:${x.c||"var(--line)"};background:${(x.c||"#9aa3b5")}14">${x.t||x}</div>`).join("")}</div></div>`;
 F.code=(t,cap)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<pre class="fg-code">${t}</pre></div>`;
-F.hub=(center,items,cap)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<div class="fg-hub"><div class="ce">${center}</div><div class="it">${items.map(x=>`<span style="border-color:${x.c||C.b};color:${x.c||C.b}">${x.t||x}</span>`).join("")}</div></div></div>`;
+F.hub=(center,items,cap)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<div class="fg-hub"><div class="ce">${center}</div><div class="it">${items.map(x=>`<span style="border-color:${x.c||C.b};color:color-mix(in srgb,${x.c||C.b} 70%,var(--ink))">${x.t||x}</span>`).join("")}</div></div></div>`;
 
 const LF2 = {
 /* 銀行業務 */
@@ -4562,6 +4574,139 @@ TM(15,"🌍","お客さんの立場で考える","金融の仕事では、その
  F.row(["自分のテスト1件",{t:"システムが正しく動く",c:C.b},{t:"振込が届く",c:C.g},{t:"誰かが家賃を払える",c:C.o}])),
 );
 
+/* ===== ビジネスマナーと働くルール（社会人の必須知識） ===== */
+const MNB = SKT.length;
+SKT.push({name:"ビジネスマナーと働くルール",e:"🎩",color:"#b45309",life:1});
+const MN=(ord,e,t,h,p,ex,m,q,o,a,x,fig)=>({g:MNB,ord,must:1,e,t,h,p,ex,m,q,o,a,x,fig});
+SK.push(
+MN(0,"👋","あいさつと第一印象","社会人の最初の評価は、あいさつで決まると言われます。",
+ ["<b>自分から・相手の目を見て・はっきり</b>。「おはようございます」は出社したら最初に","社内は「お疲れさまです」、社外は「お世話になっております」","おじぎは場面で使い分け：会釈（15度）・敬礼（30度）・最敬礼（45度）"],
+ "あいさつは「あなたに気づいています」というサイン。名前を添えて「〇〇さん、おはようございます」と言うと、ぐっと距離が縮まる。",
+ "明日、自分から先にあいさつした人の数を数えてみる",
+ "社外の人に会ったときの最初のあいさつとして適切なのは？",["お疲れさまです","お世話になっております","ご苦労さまです"],1,
+ "社外には「お世話になっております」。「お疲れさまです」は主に社内で使う。",
+ F.tbl(["おじぎ","角度","場面"],[["会釈","15度","廊下ですれ違うとき"],["敬礼","30度","お客さんを迎える・あいさつ"],["最敬礼","45度","お詫び・深い感謝"]])),
+MN(1,"👔","身だしなみの基本","身だしなみは「おしゃれ」ではなく「相手への気づかい」です。",
+ ["基準は<b>清潔感</b>：しわ・汚れ・寝ぐせ・におい・爪","会社や現場の<b>服装ルール</b>に合わせる。金融機関の客先ではスーツが基本のことも多い","迷ったら<b>一段フォーマル</b>に。初日は特に"],
+ "IT企業でも、銀行のお客さん先に行く日はスーツ、ということはよくある。前日に「明日の服装」を確認しておくと安心。",
+ "初出社（次の外出）の服装を前日に決めて、しわ・汚れをチェックする",
+ "服装に迷ったときの考え方として良いのは？",["一番ラフな服にする","一段フォーマルなほうにする","毎日同じ服にする"],1,
+ "迷ったらフォーマル寄り。カジュアルすぎて困るより、きちんとしすぎるほうが問題になりにくい。",
+ F.hub("清潔感",[{t:"服：しわ・汚れなし",c:C.b},{t:"髪：寝ぐせなし",c:C.g},{t:"爪・におい",c:C.o},{t:"靴：汚れなし",c:C.p}])),
+MN(2,"🪪","名刺交換のしかた","社外の人と初めて会うとき、名刺交換から始まります。",
+ ["名刺は<b>立って</b>、相手が読める向きで<b>両手</b>で渡す。「〇〇社の〇〇と申します」","目下の人・訪問した側から先に出す。受け取ったら「頂戴します」","受け取った名刺は、打ち合わせ中は<b>机の上</b>（名刺入れの上）に置き、終わったらしまう"],
+ "名刺は「その人の顔」。メモを書き込んだり、ポケットに入れたりしない。相手の名前を読み方まで確認すると、会話のきっかけにもなる。",
+ "名刺交換の言葉「〇〇社の〇〇と申します。よろしくお願いいたします」を声に出して練習する",
+ "受け取った名刺の扱いとして正しいのは？",["すぐにポケットに入れる","打ち合わせ中は机の上に置いておく","メモを書き込む"],1,
+ "打ち合わせ中は机の上に。相手の名前と顔を一致させるのにも役立つ。",
+ F.flow(["立って向き合う",{t:"相手が読める向きで両手で渡す：「〇〇社の〇〇と申します」",c:C.b},{t:"両手で受け取る：「頂戴します」",c:C.g},"打ち合わせ中は机の上に置く"])),
+MN(3,"🪑","席の順番（上座・下座）","会議室・タクシー・エレベーターにも、座る位置のマナーがあります。",
+ ["<b>上座</b>＝目上やお客さんの席。基本は<b>入口から一番遠い</b>席","<b>下座</b>＝入口に一番近い席。新人やお迎えする側が座る","迷ったら「どうぞこちらへ」とお客さんに奥の席をすすめればOK"],
+ "タクシーは運転席の後ろが上座、助手席が下座。エレベーターは操作盤の前が下座（新人が立って操作する）。",
+ "次に会議室に入ったら、どこが上座かを考えてから座る",
+ "会議室で、お客さんに座ってもらう席は？",["入口に一番近い席","入口から一番遠い席","どこでもよい"],1,
+ "入口から遠い席が上座。お客さんや目上の人に座ってもらう。",
+ `<div class="fg"><div class="fg-cap">会議室の席（入口が下）</div>${svgBox(`<rect x="90" y="30" width="120" height="70" rx="8" fill="#f3f5fa" stroke="#c9cfdc"/><text x="150" y="70" font-size="11" text-anchor="middle">机</text>
+${[[70,45,"①",C.r],[70,85,"②",C.o],[230,45,"③",C.b],[230,85,"④",C.gy]].map(([x,y,t,c])=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}"/><text x="${x}" y="${y+4}" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">${t}</text>`).join("")}
+<rect x="130" y="125" width="40" height="8" fill="#18233b"/><text x="150" y="146" font-size="10" text-anchor="middle">入口</text><text x="40" y="20" font-size="10" fill="#d64545">①が上座（入口から遠い）</text>`,150)}</div>`),
+MN(4,"🚪","訪問するときのマナー","お客さんの会社に行くときの流れを押さえておきましょう。",
+ ["約束の<b>5分前</b>に受付へ。早すぎる訪問も相手の負担になる","受付で「〇〇社の〇〇です。〇時に△△様とお約束をいただいております」","コートは建物に入る前に脱ぐ。帰りは「本日はありがとうございました」"],
+ "遅れそうなときは、約束の時間より前に必ず電話。「〇分ほど遅れます」と具体的に伝える。",
+ "次の訪問先（または面接・予定）の受付での言葉を、一度声に出して練習する",
+ "訪問先の受付に着くタイミングとして良いのは？",["30分前","約束の5分前ごろ","ぴったり時間ちょうどに走りこむ"],1,
+ "5分前が目安。早すぎても遅すぎても相手の負担になる。",
+ F.row([{t:"10分前：近くに到着",c:C.gy},{t:"5分前：受付",c:C.b},{t:"時間どおり：打ち合わせ",c:C.g}])),
+MN(5,"💻","オンライン会議のマナー","テレワークでは、オンライン会議が毎日のように入ります。",
+ ["入室は<b>1〜2分前</b>。発言しないときは<b>マイクをミュート</b>","カメラは会社や会議のルールに合わせる。<b>背景に機密情報が映らない</b>よう注意","話すときは「〇〇です、1点よろしいですか」と名乗ってから。音が途切れたらチャットで伝える"],
+ "家族の声や画面共有での通知のポップアップにも注意。画面共有の前に、関係ないウィンドウやメール通知を閉じておく。",
+ "オンライン会議の前に、画面共有で見られて困るものがないか確認する習慣をつける",
+ "オンライン会議で、話していないときの基本は？",["マイクをミュートにする","マイクを最大音量にする","途中で退出する"],0,
+ "雑音が入らないよう、話さないときはミュート。",
+ F.flow(["1〜2分前に入室",{t:"話さないときはミュート",c:C.b},{t:"画面共有の前に通知・不要なウィンドウを閉じる",c:C.o},"発言は名乗ってから"])),
+MN(6,"📞","遅刻・欠勤の連絡","体調不良や電車の遅れ――連絡のしかたで印象は大きく変わります。",
+ ["<b>始業前に、自分で</b>上司へ連絡。会社の決まった手段（電話・チャット）で","伝えること：<b>理由・いつ出社できるか（休むか）・今日の予定で影響があること</b>","電車の遅延は<b>遅延証明書</b>をもらっておく"],
+ "「体調不良のため本日お休みをいただきます。〇〇の打ち合わせは△△さんに資料を共有済みです」――仕事の引き継ぎまで添えると、チームが困らない。",
+ "会社（学校）の遅刻・欠勤の連絡先と手段を確認して、スマホに登録する",
+ "体調不良で休むとき、連絡のタイミングとして正しいのは？",["始業前に自分で連絡する","お昼ごろに連絡する","次の日に説明する"],0,
+ "始業前に本人から連絡するのが基本。仕事への影響も一緒に伝える。",
+ F.code("おはようございます。佐藤です。\n発熱のため、本日はお休みをいただきたいです。\n10時の定例は、資料を山田さんに共有済みです。\nご迷惑をおかけしますが、よろしくお願いいたします。","欠勤連絡の例")),
+MN(7,"⏰","労働時間と残業代のルール","働く時間とお金には、法律で決まったルールがあります。",
+ ["法律で決まった労働時間は<b>1日8時間・週40時間</b>まで。超えて働くには36協定が必要","残業（時間外労働）は<b>25%以上</b>の割増賃金。月60時間を超える分は<b>50%以上</b>","深夜（22時〜5時）は25%以上、法定休日の労働は35%以上の割増"],
+ "残業代は「サービス」ではなく、きちんと記録してもらうもの。勤怠は実際の時間を正確につける。",
+ "自分の会社（内定先）の始業・終業時刻と休憩時間を確認する",
+ "時間外労働（残業）の割増賃金の最低ラインは？",["10%","25%","100%"],1,
+ "時間外は25%以上、月60時間超の部分は50%以上の割増が必要。",
+ F.tbl(["働き方","割増率（以上）"],[["時間外（1日8時間・週40時間超）","25%"],["時間外が月60時間を超えた分","50%"],["深夜（22時〜5時）","25%"],["法定休日","35%"]])),
+MN(8,"🏖","有給休暇の取り方","有給休暇は、給料をもらいながら休める「働く人の権利」です。",
+ ["入社から<b>6か月</b>働き、出勤率8割以上なら<b>10日</b>。その後、勤続年数に応じて増える","10日以上もらう人は、会社が<b>年5日</b>は取らせる義務がある","使わないと<b>2年</b>で消える。チームの予定を見て、<b>早めに申請</b>する"],
+ "「休むと迷惑かも」と思いがちだが、計画的に休むのも仕事のうち。繁忙期を避けて、引き継ぎをしてから休めば大丈夫。",
+ "会社の有給休暇の申請方法と、入社何か月後から使えるかを確認する",
+ "有給休暇について正しいのは？",["使わなくても一生残る","使わないと2年で消える","会社員は取れない"],1,
+ "有給休暇の時効は2年。計画的に使う。",
+ F.bars([{l:"6か月",v:10,s:"10日"},{l:"1年6か月",v:11,s:"11日"},{l:"2年6か月",v:12,s:"12日"},{l:"6年6か月以上",v:20,s:"20日",c:C.g}],"フルタイムの場合の付与日数",20)),
+MN(9,"🔐","毎日の情報セキュリティ","情報を守るのは、IT部門だけの仕事ではありません。",
+ ["<b>パスワード</b>は使い回さない・人に教えない。可能なら多要素認証","怪しいメールの<b>リンクや添付を開かない</b>。開いてしまったら<b>すぐ報告</b>","PCは離席時にロック。<b>公共の場</b>での画面ののぞき見・会話・公衆Wi-Fiに注意"],
+ "「やってしまった」ときに黙るのが一番危ない。早く報告すれば、被害を小さくできる。報告した人を責めないのがセキュリティの基本。",
+ "自分のスマホとPCが、離席時に自動でロックされる設定か確認する",
+ "怪しいメールの添付ファイルを開いてしまったら？",["黙っておく","すぐに上司や情報システム部門に報告する","PCを持ち帰る"],1,
+ "すぐ報告することで被害の拡大を防げる。",
+ F.cmp({h:"✕ やりがち",c:C.r,li:["パスワードの使い回し","カフェで社外秘の資料を開く","やらかしを黙る"]},{h:"◯ 基本",c:C.g,li:["パスワードは別々・多要素認証","離席時は画面ロック","すぐ報告"]})),
+MN(10,"🚶","退職・転職の基本","今すぐでなくても、知っておくと安心な知識です。",
+ ["退職は<b>就業規則</b>のルール（「1か月前までに申し出」など）に沿って、まず直属の上司に伝える","最終日までに<b>引き継ぎ</b>。社員証・パソコンなど会社の物を返す","転職先には<b>源泉徴収票・雇用保険被保険者証・年金番号</b>などを出す"],
+ "期間の定めのない雇用なら、法律上は申し出から2週間で辞められるが、会社のルールに沿って余裕をもって伝えるのがトラブルを防ぐコツ。",
+ "就業規則の「退職」の項目を一度読んでおく",
+ "退職を決めたとき、最初に伝える相手は？",["同期","直属の上司","取引先"],1,
+ "まず直属の上司に伝え、就業規則に沿って手続きと引き継ぎを進める。",
+ F.flow([{t:"直属の上司に伝える",c:C.b},"退職届を出す（就業規則に沿って）",{t:"引き継ぎ",c:C.o},"会社の物を返す",{t:"書類を受け取る：源泉徴収票・離職票など",c:C.g}])),
+);
+
+/* ===== 重複の整理・区別・重み付け ===== */
+/* 1) 重複レッスンを「統合済み」にして一覧から外す（進み具合は保持） */
+const HIDB = SKT.length;
+SKT.push({name:"（統合済み）",e:"",color:"#9aa3b5",life:1,hidden:1});
+const byT=t=>SK.find(k=>k.t===t);
+[["額面と手取りはちがう","給与明細を上から読む"],["長期・積立・分散","分散の3つの軸"],["勉強は「毎日少し」が最強","学びは複利で効く"]].forEach(([t])=>{const k=byT(t);if(k)k.g=HIDB;});
+
+/* 2) 似たタイトル・同じ例を区別 */
+const ed=(t,f)=>{const k=byT(t);if(k)f(k);};
+ed("給与から引かれるもの",k=>{k.t="控除の中身：税金と社会保険料";k.h="給与明細の「控除」には、税金と社会保険料の2種類が並んでいます。";});
+ed("保険は「必要な分だけ」",k=>{k.t="民間の保険は「必要な分だけ」";});
+ed("予算は3つの箱で考える",k=>{k.ex="手取り20万円なら、固定費9万・変動費7万・貯める2万・自己投資と楽しみ2万、のように<b>箱ごとの上限</b>を決める。箱を決めるだけで「今月あといくら使えるか」が分かる。";});
+ed("投資のコストを見る",k=>{k.ex="ネットでは0円が多い購入時手数料も、窓口では<b>3%前後</b>かかる商品がある。100万円なら最初に約3万円。同じ中身なら、まず<b>手数料0円の買い方</b>を探す。";});
+ed("報連相の「早さ」が命",k=>{k.ex="本番作業のあとに「ログに見慣れないエラーが出ています、影響はまだ不明です」とすぐ伝えれば、チームは原因調査と連絡の準備を同時に始められる。";});
+ed("「助けて」と言える人が強い",k=>{k.p=["困ったら<b>早めに助けを求める</b>のは、弱さではなく<b>チームを守る行動</b>","頼るときは<b>何に困っているか・どこまでやったか</b>を具体的に伝える","助けてもらったら<b>お礼と結果</b>を伝える。次はあなたが誰かを助ける番"];
+  k.fig=F.row([{t:"困った",c:C.o},{t:"状況を具体的に伝える",c:C.b},{t:"頼る",c:C.g},{t:"お礼と結果",c:C.p}]);});
+ed("失敗できるうちに挑戦",k=>{k.fig=F.cmp({h:"挑戦しない",c:C.gy,li:["失敗はしない","でも、できることも増えない"]},{h:"小さく挑戦",c:C.g,li:["準備と相談をセットに","失敗しても取り返せる大きさで","できることが増える"]});});
+/* 金融・ITコースの社会人スキルは「金融SEの現場」向けに切り口を変える */
+const lz=UNITS.flat();const LL=id=>lz.find(l=>l.id===id);
+(l=>{if(!l)return;l.t="エスカレーションの判断";l.h="自分で判断してよいこと・上に上げるべきことの境目は？";
+  l.p=["<b>お客さんへの影響</b>・<b>期限に間に合わない</b>・<b>自分の権限を超える</b>――このどれかなら、すぐ上に上げる（エスカレーション）","上げるときは<b>事実・影響・自分の案</b>をセットで","迷ったら上げる。金融では「上げすぎ」より「上げ遅れ」の方が問題になる"];
+  l.q="作業中に、お客さんの業務に影響しそうなミスに気づいた。正しい行動は？";l.o=["自分で直してから報告する","すぐに上司・先輩にエスカレーションする","次の会議で伝える"];l.a=1;
+  l.x="お客さんへの影響があるときは、すぐ上に上げる。直すのはチームで判断してから。";})(LL("k01"));
+(l=>{if(!l)return;l.t="宛先（TO・CC・BCC）と誤送信対策";l.h="金融の現場では、メールの宛先ミスがそのまま情報漏えい事故になります。";
+  l.p=["<b>TO</b>は対応してほしい人、<b>CC</b>は共有したい人、<b>BCC</b>は他の受信者に宛先を見せたくないとき","社外あての一斉送信でTO・CCに全員を入れると、<b>アドレスの漏えい</b>になる","送信前に<b>宛先・添付・本文の社名</b>を確認。誤送信に気づいたら、すぐ上司に報告"];})(LL("k02"));
+(l=>{if(!l)return;l.t="お客さんとの議事録と合意の残し方";l.h="「言った・言わない」を防ぐのが、議事録の一番の役目です。";
+  l.p=["お客さんとの会議は、<b>決定事項・宿題（誰が・いつまでに）</b>を議事録にして<b>相手に確認してもらう</b>","仕様の質問と回答は<b>QA表</b>に残す。口頭で決まったこともメールや議事録で残す","当日中に出すのが理想。版数をつけて、最新版がどれか分かるようにする"];
+  l.q="お客さんとの議事録で大切なことは？";l.o=["全員の発言を一言一句書く","決定事項と宿題を書き、相手にも確認してもらう","自分だけが分かればよい"];l.a=1;
+  l.x="合意内容を相手と確認して残すことで、あとからの食い違いを防げる。";})(LL("k03"));
+(l=>{if(!l)return;l.t="エラーの報告と問い合わせの書き方";l.h="技術的な質問は、書き方ひとつで解決までの時間が大きく変わります。";})(LL("k04"));
+(l=>{if(!l)return;l.t="新NISAと証券システム";l.h="NISAの制度は、証券会社のシステムにどんな仕事を生んでいる？";})(LL("s05"));
+/* 用語ずかんの重複（延滞） */
+for(let i=GL.length-1;i>=0;i--){if(GL[i][1]==="延滞"&&GLC[GL[i][0]].set===1)GL.splice(i,1);}
+
+/* 3) 社会人の必須知識に「必須」マーク */
+["お金の5つの動き","給与明細を上から読む","銀行口座は2〜3個に分ける","クレジットカードのしくみ","信用情報ってなに？","契約とクーリング・オフ","年金のしくみ","健康保険と病院代","税金の種類を知る",
+ "控除の中身：税金と社会保険料","2年目の6月、手取りが減る","年末調整と源泉徴収票","確定申告が必要なとき","まずは生活防衛資金","貯金は「先取り」で","お金の詐欺から身を守る","リボ払いのしくみを知る",
+ "宛名の敬称：御中・様・各位","ビジネス文書の型","以上・以下・未満・超","敬語の3種類","ビジネスメールの型","電話の受け方の型","謝罪の言い方","会社の役職と組織","入社のときに出す書類",
+ "目的から考える","信頼は小さな約束の積み重ね","報連相の「早さ」が命","「助けて」と言える人が強い","コンプライアンスは自分を守る","ハラスメントをしない・させない",
+ "結論から話す（PREP法）","「いつまでに」を必ず確認する","仕事の受け方：4つの確認","守秘義務とSNS"].forEach(t=>{const k=byT(t);if(k)k.must=1;});
+
+/* 4) 表示の優先順（上ほど社会人の必須知識） */
+const THEME_ORDER=[MNB,M0B,KTB,TMB].concat(SKT.map((t,i)=>i).filter(i=>SKT[i].name==="税金と社会保険"||SKT[i].name==="お金を守る"))
+  .concat(SKT.map((t,i)=>i).filter(i=>!SKT[i].life))
+  .concat(SKT.map((t,i)=>i).filter(i=>SKT[i].life&&!SKT[i].hidden&&![MNB,M0B,KTB,TMB,NIB,IVB].includes(i)&&SKT[i].name!=="税金と社会保険"&&SKT[i].name!=="お金を守る"))
+  .concat([NIB,IVB]);
+
 
 /* 分野を毎日入れ替えて出題（各分野のやさしい順に1つずつ） */
 const L=[];
@@ -4636,7 +4781,7 @@ function renderHome(){
   document.getElementById("xp").textContent=S.xp;
   document.getElementById("streak").textContent=liveStreak();
   document.getElementById("lvChip").textContent="Lv."+(lv+1);
-  const nAll=n+Object.keys(S.sk).length+Object.keys(S.mt).length+Object.keys(S.pg).length,tAll=L.length+SK.length+MT.length+PG.length;
+  const nAll=n+Object.keys(S.sk).length+Object.keys(S.mt).length+Object.keys(S.pg).length,tAll=L.length+SK.filter(k=>k.g!==HIDB).length+MT.length+PG.length;
   document.getElementById("stDone").innerHTML=`${nAll}<small>/${tAll}</small>`;
   const cur=LEVELS[lv].xp,nx=LEVELS[lv+1]?LEVELS[lv+1].xp:cur;
   const p=LEVELS[lv+1]?Math.round((S.xp-cur)/(nx-cur)*100):100;
@@ -4659,7 +4804,7 @@ function renderHome(){
 }
 function renderMenu(){
   const pct=(a,b)=>Math.round(a/b*100);
-  const isL=i=>!!SKT[SK[i].g].life&&![NIB,IVB,KTB,M0B,TMB].includes(SK[i].g),nL=SK.filter((_,i)=>isL(i)).length,nW=SK.filter(k=>!SKT[k.g].life).length,
+  const isL=i=>!!SKT[SK[i].g].life&&![NIB,IVB,KTB,M0B,TMB,MNB,HIDB].includes(SK[i].g),nL=SK.filter((_,i)=>isL(i)).length,nW=SK.filter(k=>!SKT[k.g].life).length,
     nsL=Object.keys(S.sk).filter(i=>SK[i]&&isL(i)).length,nsW=Object.keys(S.sk).filter(i=>SK[i]&&!SKT[SK[i].g].life).length;
   const nm=Object.keys(S.mt).length,nk=Object.keys(S.kb).length,ns=Object.keys(S.sk).length,nf=Object.keys(S.ft).length,nd=doneCount();
   const T=(ic,c,title,sub,meta,act,p)=>`<button class="tile" style="--c:${c}" onclick="${act}"><span class="tile-ic">${ic}</span><b>${title}</b><span class="tile-sub">${sub}</span>${p!=null?`<span class="bar"><i style="width:${p}%;background:${c}"></i></span>`:""}<span class="tile-meta">${meta}</span></button>`;
@@ -4668,24 +4813,26 @@ function renderMenu(){
   const GT=(ic,c,title,sub,g)=>{const [a,b]=gc(g);return T(ic,c,title,sub,`${a}/${b} 読んだ`,`goLife(${g})`,pct(a,b));};
   const n1=GL.filter(g=>GLC[g[0]].set===1).length,k1=GL.filter(g=>GLC[g[0]].set===1&&S.gl[g[1]]).length;
   document.getElementById("menu").innerHTML=
-   G(1,"お金","給料・税金・貯金・投資を、ゼロから",
-     GT("🔰","#16865a","お金のゼロから入門","給与明細・カード・家賃・年金をやさしく",M0B)+
-     T("¥","#0f766e","お金・時間・学び","守り方・税金・時間術・若いうちに",`${nsL}/${nL} 読んだ`,"goLife()",pct(nsL,nL))+
+   G(1,"社会人の必須知識","まずはここから。働きはじめに必ず使う",
+     GT("🔰","#16865a","お金のゼロから入門","給与明細・カード・年金・税金",M0B)+
+     GT("🎩","#b45309","ビジネスマナーと働くルール","あいさつ・名刺・残業代・有給",MNB)+
+     GT("文","#4338ca","ことば入門","宛名・敬語・メール・電話の型",KTB)+
+     GT("👥","#7c3aed","チーム・会社で働く考え方","目的・信頼・報連相・コンプラ",TMB)+
+     T("こ","#2b59c3","社会人のことば",`書類・役所・敬語・電話など${n1}語`,`覚えた ${k1}語`,"glSetTo(1);goTab('map')",pct(k1,n1)))+
+   G(2,"お金を育てる","守る・貯める・増やす",
+     T("¥","#0f766e","お金・時間・学び","守り方・税金・時間術・若いうちに",`${nsL}/${nL} 読んだ`,"goLife(SKT.findIndex(t=>t.name==='お金を守る'))",pct(nsL,nL))+
      GT("N","#15803d","NISA・iDeCo入門","図でわかる2つの制度",NIB)+
      GT("株","#0e7490","投資の基本","タイミング・オルカン・投資方法",IVB))+
-   G(2,"社会人の基本","ことば・書類・仕事の進め方",
-     T("こ","#2b59c3","社会人のことば",`書類・役所・敬語・電話など${n1}語`,`覚えた ${k1}語`,"glSetTo(1);goTab('map')",pct(k1,n1))+
-     GT("文","#4338ca","ことば入門","宛名・敬語・メール・電話の型",KTB)+
-     GT("👥","#7c3aed","チーム・会社で働く考え方","目的・信頼・報連相・心理的安全性",TMB)+
+   G(3,"仕事力アップ","伝え方・資料・会議・自己管理",
      T("仕","#c2410c","仕事術","メール・会議・資料・人間関係",`${nsW}/${nW} 読んだ`,"goTab('sk')",pct(nsW,nW))+
      T("的","#7c3aed","今週のミッション",S.ms?SK[S.ms.i].t:"レッスンを1つ読むとセット",S.ms?`直近7日で${msDays()}日実践`:"まだなし","goTab('sk')",null))+
-   G(3,"金融・ITコース","金融SE・エンジニアを目指す人向け",
+   G(4,"金融・ITコース","金融SE・エンジニアを目指す人向け",
      T("道","#1d4ed8","金融・ITレッスン","銀行・証券・開発・クラウドなど12分野",`${nd}/120 読んだ`,"goTab('map')",pct(nd,120))+
      T("算","#0f766e","計算ドリル","利息・為替・2進数・確率・統計",`${nm}/${MT.length} 解いた`,"goTab('mt')",pct(nm,MT.length))+
      T("言","#18233b","言語ずかん・CS","20言語の特徴とCSの基本",`${Object.keys(S.pg).length}/${PG.length} 読んだ`,"goTab('kb')",pct(Object.keys(S.pg).length,PG.length))+
      T("B","#5a6479","基本情報 科目B","擬似言語とセキュリティ",`${nk}/${KB.length} 問`,"goTab('kb')",pct(nk,KB.length))+
      T("特","#d97706","AI特集","AI時代のエンジニアの課題",`${nf}/${FEAT.items.length} 読んだ`,"startFeat("+Math.max(0,FEAT.items.findIndex((_,i)=>!S.ft[i]))+")",pct(nf,FEAT.items.length)))+
-   G(4,"ふり返る","忘れたころにもう一度",
+   G(5,"ふり返る","忘れたころにもう一度",
      T("用","#2b59c3","用語ずかん",`全${GL.length}語を検索・クイズ`,`覚えた ${Object.keys(S.gl).length}/${GL.length}`,"glSetTo(2);goTab('map')",pct(Object.keys(S.gl).length,GL.length))+
      T("復","#16865a","復習クイズ","読んだ金融・ITレッスンから3問",S.reviewDay===today()?"今日はクリア":"1日1回ボーナス",dn3()?"startReview()":"goTab('review')",null)+
      T("読","#5a6479","読み返す","終えたレッスンを分野別に",`${nd}レッスン`,"goTab('review')",null));
@@ -4725,7 +4872,7 @@ function renderKB(){
     d.innerHTML=`<summary>${t.e} ${t.t}（${dn}/${ps.length}）</summary><div class="list"></div>`;
     const inner=d.querySelector(".list");
     const gb=document.createElement("button");gb.className="row";
-    gb.innerHTML=`<div class="n" style="background:var(--accent)">📖</div><div><div class="t">解説と例題を読む</div><div class="c">このテーマの考え方</div></div>`;
+    gb.innerHTML=`<div class="n" style="background:var(--accent-btn)">📖</div><div><div class="t">解説と例題を読む</div><div class="c">このテーマの考え方</div></div>`;
     gb.onclick=()=>startGuide(ti);inner.appendChild(gb);
     ps.forEach(i=>{const ok=!!S.kb[i],b=document.createElement("button");b.className="row";
       b.innerHTML=`<div class="n" style="background:${ok?(KB[i].sec?"#8a5a2b":"#0f172a"):"var(--line)"};color:${ok?"#fff":"var(--sub)"}">${ok?"✓":"B"+(i+1)}</div><div><div class="t">練習：${KB[i].t}</div></div>`;
@@ -4747,7 +4894,7 @@ function startGuide(ti){
 }
 
 const skDoneToday=()=>Object.values(S.sk).filter(d=>d===today()).length;
-const skNext=()=>{for(let i=0;i<SK.length;i++){if(!S.sk[i])return i;}return -1;};
+const skNext=()=>{for(const g of THEME_ORDER){const c=SK.map((k,i)=>i).filter(i=>SK[i].g===g&&!S.sk[i]).sort((a,b)=>((SK[b].must?1:0)-(SK[a].must?1:0))||((SK[a].ord??a)-(SK[b].ord??b)));if(c.length)return c[0];}return -1;};
 function msDays(){if(!S.ms)return 0;return (S.ms.days||[]).filter(d=>dayDiff(d,today())<7).length;}
 function renderSK(){
   const mc=document.getElementById("msCard");
@@ -4759,21 +4906,22 @@ function renderSK(){
       <p style="font-size:13px">直近7日で <b>${n}日</b> 実践。${n>=4?"🎉 定着！次のレッスンのミッションへ進もう":"5日中4日できたら定着のサイン"}</p>
       <button class="btn ${did?"ghost":""}" onclick="msDo()" ${did?"disabled":""}>${did?"今日はできた ✓":"今日やった！（+5XP）"}</button>`;}
   const c=document.getElementById("skCard"),i=skNext(),dt=skDoneToday(),n=Object.keys(S.sk).length;
-  const head=`<p style="font-size:13px;margin-bottom:10px">仕組み化・会議・伝え方・人間関係に、お金・税金・時間術・学び方まで、社会人の基本を${SK.length}レッスンで。<b>${n} / ${SK.length}</b>（どれからでもOK）</p>`;
+  const head=`<p style="font-size:13px;margin-bottom:10px">社会人の必須知識・仕事術・お金のレッスン ${SK.filter(k=>k.g!==HIDB).length}回。<span class="must">必須</span>は働きはじめに必ず使う内容です。<b>${Object.keys(S.sk).filter(i=>SK[i]&&SK[i].g!==HIDB).length} / ${SK.filter(k=>k.g!==HIDB).length}</b>（どれからでもOK）</p>`;
   if(i<0)c.innerHTML=head+`<div class="done-box"><div class="big">🏅</div><h2>全レッスン完了！</h2><p>下から読み返せます。</p></div>`;
   else{const k=SK[i];c.innerHTML=head+`<span class="tag" style="background:${SKT[k.g].color}">${SKT[k.g].e} ${SKT[k.g].name}</span>
     <h2>${k.e} ${k.t}</h2><p>${k.h}</p><button class="btn" onclick="startSK(${i})">読む（約2分）</button>`;}
   const list=document.getElementById("skList");list.innerHTML="";
-  SKT.forEach((g,gi)=>{
-    const items=SK.map((k,i)=>i).filter(i=>SK[i].g===gi).sort((a,b)=>(SK[a].ord??a)-(SK[b].ord??b)),dn=items.filter(i=>S.sk[i]).length;
-    if(g.life&&!SKT[gi-1].life){const h=document.createElement("div");h.className="sec-h";h.id="lifeHead";h.style.marginTop="10px";
-      h.innerHTML=`<h2>お金・時間・学び</h2><span>社会人の基本知識</span>`;list.appendChild(h);}
+  const HEADS={[MNB]:["社会人の必須知識","まずはここから",""],[SKT.findIndex(t=>!t.life)]:["仕事術","仕事の進め方のコツ",""],[NIB]:["お金を育てる","NISA・iDeCo・投資","lifeHead"]};
+  THEME_ORDER.forEach(gi=>{const g=SKT[gi];if(!g||g.hidden)return;
+    const items=SK.map((k,i)=>i).filter(i=>SK[i].g===gi).sort((a,b)=>((SK[b].must?1:0)-(SK[a].must?1:0))||((SK[a].ord??a)-(SK[b].ord??b))),dn=items.filter(i=>S.sk[i]).length;
+    if(HEADS[gi]){const [t,sub,id]=HEADS[gi];const h=document.createElement("div");h.className="sec-h";if(id)h.id=id;h.style.marginTop="10px";
+      h.innerHTML=`<h2>${t}</h2><span>${sub}</span>`;list.appendChild(h);}
     const d=document.createElement("details");d.className="grp";if(g.life)d.dataset.life=1;d.dataset.g=gi;
     d.innerHTML=`<summary>${g.e} ${g.name}（${dn}/${items.length}）</summary><div class="list"></div>`;
     const inner=d.querySelector(".list");
     items.forEach((i,j)=>{const k=SK[i],ok=!!S.sk[i];
       const b=document.createElement("button");b.className="row";
-      b.innerHTML=`<div class="n" style="background:${ok?g.color:"var(--line)"};color:${ok?"#fff":"var(--sub)"}">${ok?"✓":j+1}</div><div><div class="t">${k.e} ${k.t}</div></div>`;
+      b.innerHTML=`<div class="n" style="background:${ok?g.color:"var(--line)"};color:${ok?"#fff":"var(--sub)"}">${ok?"✓":j+1}</div><div><div class="t">${k.must?'<span class="must">必須</span>':""}${k.e} ${k.t}</div></div>`;
       b.onclick=()=>startSK(i);inner.appendChild(b);});
     list.appendChild(d);
   });
@@ -4878,7 +5026,7 @@ function renderGL(){
   const box=document.getElementById("glList");box.innerHTML="";
   const item=(g,i)=>{const ok=!!S.gl[g[1]];
     return `<div style="border-top:1px dashed var(--line);padding:10px 2px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start">
-      <div><b style="font-family:var(--font-display);font-weight:400;font-size:16px;color:${GLC[g[0]].color}">${g[1]}</b>${g[3]?`<span style="font-size:12px;color:var(--muted);margin-left:6px">${g[3]}</span>`:""}<div style="font-size:14px;line-height:1.7">${g[2]}</div>${g[4]?`<div style="font-size:12.5px;line-height:1.6;margin-top:4px;padding:4px 8px;background:var(--paper);border-radius:8px">例：${g[4]}</div>`:""}</div>
+      <div><b style="font-family:var(--font-display);font-weight:400;font-size:16px;color:color-mix(in srgb,${GLC[g[0]].color} 65%,var(--ink))">${g[1]}</b>${g[3]?`<span style="font-size:12px;color:var(--muted);margin-left:6px">${g[3]}</span>`:""}<div style="font-size:14px;line-height:1.7">${g[2]}</div>${g[4]?`<div style="font-size:12.5px;line-height:1.6;margin-top:4px;padding:4px 8px;background:var(--paper);border-radius:8px">例：${g[4]}</div>`:""}</div>
       <button onclick="glToggle(${i})" style="border:2px solid ${ok?"var(--good)":"var(--line)"};background:${ok?"var(--good-soft)":"var(--card)"};color:${ok?"var(--good)":"var(--muted)"};border-radius:10px;font-size:12px;font-weight:700;padding:4px 8px;white-space:nowrap">${ok?"覚えた✓":"覚えた"}</button></div>`;};
   if(q){
     const hit=GL.map((g,i)=>[g,i]).filter(([g])=>(g[1]+g[2]+(g[3]||"")+(g[4]||"")).toLowerCase().includes(q));
@@ -4917,8 +5065,8 @@ function renderToday(){
   const md=Object.values(S.mt).includes(today()),kd=Object.values(S.kb).includes(today());
   const row=(n,done,t,s,btn,act)=>`<div class="todo ${done?"done":""}"><span class="no">${done?"✓":n}</span><div><div class="tt">${t}</div><div class="ts">${s}</div></div><button class="go" onclick="${act}">${btn}</button></div>`;
   let h="";
-  const order=[M0B,TMB,KTB,IVB,NIB];
-  let sk=-1;for(const g of order){const c=SK.map((k,i)=>[k,i]).filter(([k])=>k.g===g).sort((a,b)=>(a[0].ord??0)-(b[0].ord??0)).find(([k,i])=>!S.sk[i]);if(c){sk=c[1];break;}}
+  const order=[M0B,MNB,KTB,TMB].concat(THEME_ORDER);
+  let sk=-1;for(const g of order){const c=SK.map((k,i)=>[k,i]).filter(([k])=>k.g===g).sort((a,b)=>((b[0].must?1:0)-(a[0].must?1:0))||((a[0].ord??0)-(b[0].ord??0))).find(([k,i])=>!S.sk[i]);if(c){sk=c[1];break;}}
   if(sk<0)sk=SK.findIndex((k,i)=>!S.sk[i]);
   const skd=Object.values(S.sk).includes(today());
   h+=sk>=0?row(1,skd,`お金・仕事：${SK[sk].e} ${SK[sk].t}`,skd?"今日は読んだ！ 続けてもOK":`${SKT[SK[sk].g].name}・約2分`,skd?"もう1つ":"開く",`startSK(${sk})`):row(1,true,"お金・仕事のレッスン 完走！","読み返してみよう","一覧","goTab('sk')");
@@ -5033,6 +5181,7 @@ function splitDense(arr){
       const chunks=[];let cur=[],len=0;
       items.forEach(it=>{const L=plain(it).length;if(cur.length&&(cur.length>=3||len+L>140)){chunks.push(cur);cur=[];len=0;}cur.push(it);len+=L;});
       if(cur.length)chunks.push(cur);
+      if(chunks.length>1){const last=chunks[chunks.length-1];if(last.length===1&&plain(last[0]).length<60&&chunks[chunks.length-2].length<4&&chunks[chunks.length-2].concat(last).reduce((t,x)=>t+plain(x).length,0)<165)chunks[chunks.length-2].push(...chunks.pop());}
       if(chunks.length<2){out.push(sl);return;}
       chunks.forEach((c,i)=>out.push({type:"pts",html:`${km[1]}${km[2]}（${i+1}/${chunks.length}）${km[3]}${h3}<ul>${c.map(x=>`<li>${x}</li>`).join("")}</ul>`}));
       return;
@@ -5221,7 +5370,7 @@ async function shareApp(){
 function toast(m){const d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#18233b;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;z-index:60";document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
 function openAbout(){
   const cnt=g=>SK.filter(k=>k.g===g).length;
-  const items=[["🔰 お金のゼロから入門",cnt(M0B)+"回"],["💴 お金・時間・学び",SK.filter((k,i)=>SKT[k.g].life&&![NIB,IVB,KTB,M0B,TMB].includes(k.g)).length+"回"],["🌳 NISA・iDeCo入門",cnt(NIB)+"回"],["📈 投資の基本",cnt(IVB)+"回"],["📝 社会人のことば",GL.filter(g=>GLC[g[0]].set===1).length+"語"],["✉️ ことば入門",cnt(KTB)+"回"],["👥 チーム・会社で働く考え方",cnt(TMB)+"回"],["💼 仕事術",SK.filter(k=>!SKT[k.g].life).length+"回"],["🏦 金融・ITレッスン","120回"],["🧮 計算ドリル",MT.length+"回"],["💻 言語ずかん・CS",PG.length+"項目"]];
+  const items=[["🔰 お金のゼロから入門",cnt(M0B)+"回"],["🎩 ビジネスマナーと働くルール",cnt(MNB)+"回"],["💴 お金・時間・学び",SK.filter((k,i)=>SKT[k.g].life&&![NIB,IVB,KTB,M0B,TMB,MNB,HIDB].includes(k.g)).length+"回"],["🌳 NISA・iDeCo入門",cnt(NIB)+"回"],["📈 投資の基本",cnt(IVB)+"回"],["📝 社会人のことば",GL.filter(g=>GLC[g[0]].set===1).length+"語"],["✉️ ことば入門",cnt(KTB)+"回"],["👥 チーム・会社で働く考え方",cnt(TMB)+"回"],["💼 仕事術",SK.filter(k=>!SKT[k.g].life).length+"回"],["🏦 金融・ITレッスン","120回"],["🧮 計算ドリル",MT.length+"回"],["💻 言語ずかん・CS",PG.length+"項目"]];
   document.getElementById("abGrid").innerHTML=items.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("");
   document.getElementById("about").classList.remove("hidden");document.body.style.overflow="hidden";
 }
