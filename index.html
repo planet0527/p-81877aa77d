@@ -224,6 +224,7 @@ pre.code.sec{background:var(--paper);color:var(--ink);border:2px solid var(--lin
 .fg-lay{display:flex;flex-direction:column;gap:4px}.fg-lay .bx{border:2px solid;border-radius:10px;padding:7px 10px;font-size:12.5px}
 .fg-code{background:#18233b;color:#e8ecf5;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;white-space:pre;overflow-x:auto;margin:0}
 .fg-hub{display:flex;flex-direction:column;align-items:center;gap:8px}.fg-hub .ce{background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700}.fg-hub .it{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.fg-hub .it span{border:2px solid;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;background:var(--card)}
+.fg-bits{display:inline-flex;gap:2px;font-family:ui-monospace,monospace}.fg-bits i{font-style:normal;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:13px}.fg-bits i.on{background:var(--mark)}
 </style>
 </head>
 <body>
@@ -1695,7 +1696,7 @@ const F = {
   flow:(steps,cap)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<div class="fg-flow">${steps.map((s,i)=>`${i?'<div class="ar">▼</div>':""}<div class="bx"${s.c?` style="border-color:${s.c};background:${s.c}14"`:""}>${s.t||s}</div>`).join("")}</div></div>`,
   row:(steps,cap)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<div class="fg-row">${steps.map((s,i)=>`${i?'<span class="ar">▶</span>':""}<div class="bx"${s.c?` style="border-color:${s.c};background:${s.c}14"`:""}>${s.t||s}</div>`).join("")}</div></div>`,
   cmp:(a,b,cap)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<div class="fg-cmp">${[a,b].map(x=>`<div class="cd" style="border-color:${x.c}"><div class="hd" style="background:${x.c}">${x.h}</div><ul>${x.li.map(l=>`<li>${l}</li>`).join("")}</ul></div>`).join("")}</div></div>`,
-  tbl:(head,rows,cap)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<table class="fg-tbl"><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`,
+  tbl:(head,rows,cap)=>`<div class="fg">${cap?`<div class="fg-cap">${cap}</div>`:""}<table class="fg-tbl">${head.some(h=>h)?`<tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>`:""}${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`,
   note:t=>`<p class="fg-note">${t}</p>`,
   line:(series,o)=>{const W=300,H=150,P=28,xs=o.xmax,ys=o.ymax;
     const X=x=>P+x/xs*(W-P-8),Y=y=>H-P+(-y/ys)*(H-P-10);
@@ -2927,6 +2928,130 @@ jackson-databind 2.x`,
 ];
 for(const k of PG2)PG.push(k);
 
+/* ===== 図で見る（3）：計算ドリル60 ＋ 言語ずかん・CS47 ===== */
+const bits=(s,hl)=>`<span class="fg-bits">${[...s].map((c,i)=>`<i class="${hl&&hl.includes(i)?"on":""}">${c}</i>`).join("")}</span>`;
+const svgBox=(inner,h)=>`<svg viewBox="0 0 300 ${h||150}" style="width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px">${inner}</svg>`;
+const scat=(pts,line)=>svgBox(`<line x1="20" y1="130" x2="290" y2="130" stroke="#c9cfdc"/><line x1="20" y1="10" x2="20" y2="130" stroke="#c9cfdc"/>${pts.map(([x,y])=>`<circle cx="${20+x*2.7}" cy="${130-y*1.2}" r="6" fill="#2b59c3aa"/>`).join("")}${line?`<line x1="${20+line[0]*2.7}" y1="${130-line[1]*1.2}" x2="${20+line[2]*2.7}" y2="${130-line[3]*1.2}" stroke="#d64545" stroke-width="2.5"/>`:""}`,140);
+const bell=svgBox(`<path d="${(()=>{let d="";for(let i=0;i<=120;i++){const x=-3+i*0.05,y=Math.exp(-x*x/2);d+=(i?"L":"M")+(150+x*45).toFixed(1)+","+(130-y*110).toFixed(1);}return d;})()}" fill="#2b59c322" stroke="#2b59c3" stroke-width="2"/>
+<rect x="105" y="15" width="90" height="115" fill="#16865a22"/><text x="150" y="80" font-size="11" text-anchor="middle" font-weight="700" fill="#16865a">±1σ 約68%</text>
+<text x="150" y="146" font-size="10" text-anchor="middle">平均</text><text x="60" y="146" font-size="10" text-anchor="middle">−2σ</text><text x="240" y="146" font-size="10" text-anchor="middle">+2σ</text>`,150);
+
+const MTFIG={
+"%と%ポイントの違い":F.bars([{l:"前",v:0.5,s:"0.5%",c:C.gy},{l:"後",v:0.75,s:"0.75%",c:C.b}],"政策金利 0.5% → 0.75%",1)+F.cmp({h:"差",c:C.b,li:["+0.25<b>%ポイント</b>"]},{h:"変化率",c:C.o,li:["0.25÷0.5＝<b>50%</b>上昇"]}),
+"2進数・16進数":F.tbl(["桁の重み","8","4","2","1"],[["2進数 1101","1","1","0","1"],["足すと","8","4","0","1"]],"1101 ＝ 8＋4＋1 ＝ 13")+F.note("16進数は0〜9とA〜F（10〜15）。FF ＝ 15×16＋15 ＝ 255"),
+"日割りの利息計算":F.code("1,000,000 × 0.005 × 73 ÷ 365\n　元金　　 年利　　日数　 1年\n＝ 1,000円（税引前）"),
+"負の数と2の補数":`<div class="fg"><div class="fg-cap">8ビットで −1 を作る</div><div class="fg-lay"><div class="bx">＋1　${bits("00000001",[7])}</div><div class="bx">反転　${bits("11111110")}</div><div class="bx" style="border-color:${C.g}">＋1 ＝ −1　${bits("11111111")}</div></div></div>`,
+"利息にかかる税金":F.stack([{v:7969,c:C.g,l:"手取り 7,969円",in:"手取り 7,969円"},{v:1531,c:C.r,l:"国税 1,531円"},{v:500,c:C.o,l:"地方税 500円"}],"利息10,000円の内訳（20.315%）"),
+"論理演算（AND・OR・XOR）":F.tbl(["","1100 と 1010","ルール"],[["AND","1000","両方1なら1"],["OR","1110","どちらか1なら1"],["XOR","0110","違えば1"]]),
+"複利と72の法則":F.line([{p:curve(x=>100+2*x,36,3),c:C.gy,dash:1,lab:"単利 172万"},{p:curve(x=>100*Math.pow(1.02,x),36,3),c:C.g,lab:"複利 204万"}],{cap:"100万円を年2%で36年（72÷2＝36年で約2倍）",xmax:36,ymax:220,yt:[0,100,200],yu:"万",xt:[0,12,24,36],xu:"年"}),
+"誤差の種類":F.tbl(["誤差","起きること"],[["丸め誤差","決まった桁数に丸めるときのずれ"],["打切り誤差","計算を途中で打ち切るずれ"],["桁落ち","近い数の引き算で有効桁が減る"],["情報落ち","大きな数に小さな数を足しても消える"]]),
+"ローンの返済方式":F.tbl(["","1回目","12回目","利息合計"],[["元利均等","83,876円","83,876円","約6,500円"],["元金均等","84,333円","83,416円","6,500円"]],"100万円・年1.2%・12回")+F.cmp({h:"元利均等",c:C.b,li:["毎回の返済額が一定","計画が立てやすい"]},{h:"元金均等",c:C.g,li:["最初が多く、だんだん減る","利息の合計は少なめ"]}),
+"MTBF・MTTRと稼働率":F.stack([{v:990,c:C.g,l:"MTBF：動いている 990時間",in:"MTBF 990h"},{v:10,c:C.r,l:"MTTR：修理 10時間"}],"稼働率 ＝ 990 ÷（990＋10）＝ 0.99"),
+"現在価値（お金の時間価値）":F.row([{t:"今の100万円",c:C.b},{t:"金利10%で1年",c:C.gy},{t:"1年後の110万円",c:C.g}],"110万 ÷ 1.1 ＝ 100万（現在価値）"),
+"確率の基本":F.bars([{l:"1台故障",v:1,s:"1%"},{l:"2台とも",v:0.01,s:"0.01%",c:C.g}],"故障率1%の機器が2台（独立）",1),
+"為替の換算と手数料":F.lay([{t:"TTS 151円：銀行が売る（円→ドル）",c:C.r},{t:"TTM 150円：仲値",c:C.gy},{t:"TTB 149円：銀行が買う（ドル→円）",c:C.b}],"手数料1円の場合")+F.note("2,000ドル買う → 151 × 2,000 ＝ 302,000円"),
+"場合の数（順列・組合せ）":F.bars([{l:"数字4桁",v:10000,s:"10,000通り"},{l:"英小文字4字",v:456976,s:"456,976通り",c:C.g}],"暗証番号・パスワードの組み合わせ"),
+"消費税と端数処理":F.row([{t:"税抜 1,980円",c:C.b},{t:"× 1.1",c:C.gy},{t:"税込 2,178円",c:C.g}])+F.row([{t:"税込 1,100円",c:C.g},{t:"÷ 1.1",c:C.gy},{t:"税抜 1,000円",c:C.b}]),
+"データ量と転送時間":F.flow(["100MB × 8 ＝ 800Mビット",{t:"÷ 100Mbps ＝ 8秒",c:C.b},{t:"伝送効率80%なら ÷ 80 ＝ 10秒",c:C.g}]),
+"平均と加重平均":F.bars([{l:"1,000円",v:100,s:"100株"},{l:"1,200円",v:300,s:"300株",c:C.g}],"株数の多い方に平均が引っぱられる")+F.note("(100,000＋360,000)÷400 ＝ <b>1,150円</b>（単純平均の1,100円ではない）"),
+"平均値・中央値・最頻値":F.bars([{l:"1件目",v:3,s:"3秒"},{l:"2件目",v:5,s:"5秒"},{l:"3件目",v:7,s:"7秒 ← 中央値",c:C.g},{l:"4件目",v:9,s:"9秒"},{l:"5件目",v:100,s:"100秒",c:C.r}],"平均は24.8秒。1件の外れ値に引っぱられる"),
+"大きな金額の桁と単位":F.tbl(["数字","読み"],[["1,000,000","100万"],["100,000,000","1億"],["1,000,000,000,000","1兆"]])+F.note("カンマは3桁ごと、日本語の単位は4桁ごと。「単位：百万円」の1,234 ＝ 12億3,400万円"),
+"集合とベン図":`<div class="fg"><div class="fg-cap">300＋100−40 ＝ 360人</div>${svgBox(`<circle cx="120" cy="70" r="55" fill="#2b59c333" stroke="#2b59c3"/><circle cx="185" cy="70" r="40" fill="#16865a33" stroke="#16865a"/><text x="95" y="74" font-size="11" text-anchor="middle">預金のみ 260</text><text x="160" y="74" font-size="11" text-anchor="middle" font-weight="700">両方40</text><text x="205" y="74" font-size="10" text-anchor="middle">ローン</text><text x="205" y="86" font-size="10" text-anchor="middle">のみ60</text>`,140)}</div>`,
+"小数の2進数":F.tbl(["計算","整数部"],[["0.625 × 2 ＝ 1.25","1"],["0.25 × 2 ＝ 0.5","0"],["0.5 × 2 ＝ 1.0","1（終了）"]],"整数部を上から並べる → 0.101"),
+"シフト演算":`<div class="fg"><div class="fg-lay"><div class="bx">5　${bits("000101")}</div><div class="bx" style="border-color:${C.g}">左へ2ビット ＝ 20（×4）　${bits("010100")}</div></div>${F.note("左に1つずらすと×2、右に1つずらすと÷2")}</div>`,
+"ビットマスク":`<div class="fg"><div class="fg-lay"><div class="bx">データ　${bits("10110110")}</div><div class="bx">マスク　${bits("00001111",[4,5,6,7])}</div><div class="bx" style="border-color:${C.g}">AND結果　${bits("00000110")}</div></div>${F.note("マスクが1のところだけ残る")}</div>`,
+"パリティビット":`<div class="fg"><div class="fg-lay"><div class="bx">データ　${bits("1011001")}　（1が4個）</div><div class="bx" style="border-color:${C.g}">偶数パリティ　${bits("10110010",[7])}　（合計4個のまま）</div></div>${F.note("1ビット化けると1の数が奇数になり、誤りに気づける")}</div>`,
+"ド・モルガンの法則":F.tbl(["これは","言いかえると"],[["NOT（A AND B）","（NOT A）OR（NOT B）"],["NOT（A OR B）","（NOT A）AND（NOT B）"]])+F.note("ANDとORが入れかわり、それぞれにNOTがつく"),
+"真理値表とNAND・NOR":F.tbl(["A","B","AND","NAND","OR","NOR"],[["0","0","0","1","0","1"],["0","1","0","1","1","0"],["1","0","0","1","1","0"],["1","1","1","0","1","0"]]),
+"逆ポーランド記法":F.tbl(["読む","スタック"],[["3","3"],["4","3 4"],["+","7"],["2","7 2"],["×","14"]],"3 4 + 2 × を計算"),
+"2分木のノード数":F.bars([{l:"1段目",v:1,s:"1"},{l:"2段目",v:2,s:"2"},{l:"3段目",v:4,s:"4"},{l:"4段目",v:8,s:"8"}],"合計 15 ＝ 2⁴ − 1"),
+"計算量（O記法）":F.tbl(["計算量","n＝1,000のとき"],[["O(1)","1"],["O(log n)","約10"],["O(n)","1,000"],["O(n log n)","約10,000"],["O(n²)","1,000,000"]]),
+"待ち行列（M/M/1）":F.bars([{l:"利用率0.5",v:2,s:"2秒"},{l:"利用率0.8",v:8,s:"8秒",c:C.o},{l:"利用率0.9",v:18,s:"18秒",c:C.r}],"平均待ち時間（サービス時間2秒）")+F.note("混むほど、待ち時間は急に増える"),
+"キャッシュの実効アクセス時間":F.stack([{v:9,c:C.g,l:"キャッシュ 0.9×10 ＝ 9ns",in:"9ns"},{v:10,c:C.o,l:"主記憶 0.1×100 ＝ 10ns",in:"10ns"}],"実効アクセス時間 19ns"),
+"CPUの性能（クロック・CPI・MIPS）":F.flow(["2GHz ＝ 1秒に20億クロック",{t:"CPI 4：1命令に4クロック",c:C.o},{t:"20億 ÷ 4 ＝ 5億命令/秒 ＝ 500MIPS",c:C.g}]),
+"画像のデータ量":F.code("1,920 × 1,080 × 3バイト（24ビット）\n＝ 6,220,800バイト ≒ 約6.2MB"),
+"音声のデータ量":F.code("8,000回/秒 × 8ビット × 1ch × 60秒\n＝ 3,840,000ビット ÷ 8\n＝ 480,000バイト（480KB）"),
+"RAIDの容量":F.tbl(["方式","1TB×4台で使える容量","壊れてもOK"],[["RAID0","4TB","0台"],["RAID5","3TB","1台"],["RAID6","2TB","2台"],["RAID1（2台）","1TB","1台"]]),
+"サブネットの計算":F.stack([{v:26,c:C.b,l:"ネットワーク部 26ビット",in:"26ビット"},{v:6,c:C.g,l:"ホスト部 6ビット → 64個 − 2 ＝ 62台",in:"6"}],"/26"),
+"アローダイアグラム":F.row(["A 3日",{t:"B 4日",c:C.gy},"＝7日"],"経路1")+F.row([{t:"A 3日",c:C.r},{t:"C 2日",c:C.r},{t:"D 3日",c:C.r},{t:"＝8日",c:C.r}],"経路2（クリティカルパス）"),
+"期待値":F.row([{t:"確率 2%",c:C.o},{t:"× 損失 500万円",c:C.r},{t:"＝ 年10万円",c:C.g}]),
+"損益分岐点":F.line([{p:[[0,0],[720,720]],c:C.b,lab:"売上"},{p:[[0,200],[800,680]],c:C.r,lab:"費用"}],{cap:"固定費200万・変動費率60% → 500万円で交わる",xmax:800,ymax:850,yt:[0,200,400,600,800],xt:[0,250,500,750],xu:"万"}),
+"何ビットあれば足りる？":F.tbl(["ビット数","表せる種類"],[["4ビット","16（26文字には足りない）"],["5ビット","32（足りる）"],["10ビット","1,024"]]),
+"名目金利と実質金利":F.bars([{l:"名目金利",v:2,s:"+2%",c:C.b},{l:"物価上昇",v:3,s:"+3%",c:C.r},{l:"実質金利",v:1,s:"−1%",c:C.o}],"お金の価値は目減り",3),
+"分散と標準偏差":F.tbl(["データ","2","4","4","4","5","5","7","9"],[["平均との差","−3","−1","−1","−1","0","0","+2","+4"],["差の2乗","9","1","1","1","0","0","4","16"]],"合計32 ÷ 8 ＝ 分散4、標準偏差 √4 ＝ 2"),
+"正規分布":`<div class="fg"><div class="fg-cap">平均±1σに約68%、±2σに約95%</div>${bell}</div>`,
+"利回りの計算":F.cmp({h:"株の配当利回り",c:C.b,li:["配当50円 ÷ 株価2,500円","＝ <b>2%</b>"]},{h:"債券の利回り",c:C.g,li:["（利息1円＋値上がり2円÷2年）","÷ 買値98円 ≒ <b>2.04%</b>"]},"1年あたり、投資額の何%もうかるか"),
+"年平均成長率（CAGR）":F.row(["100",{t:"×1.1 → 110",c:C.g},{t:"×1.1 → 121",c:C.g}],"2年で21% ＝ 年10%ずつ"),
+"偏差値":`<div class="fg"><div class="fg-cap">偏差値65 ＝ 平均＋1.5σ（上位約7%）</div>${bell}</div>`,
+"円高・円安と外貨預金の損益":F.bars([{l:"預けた時 150円",v:150,s:"150万円",c:C.b},{l:"円高 145円",v:145,s:"145万円（−5万）",c:C.r},{l:"円安 155円",v:155,s:"155万円（+5万）",c:C.g}],"1万ドルの外貨預金",160),
+"相関係数":`<div class="fg"><div class="fg-cmp"><div class="cd" style="border-color:${C.g}"><div class="hd" style="background:${C.g}">正の相関</div>${scat([[10,20],[25,35],[40,45],[55,60],[70,75],[85,90]])}</div><div class="cd" style="border-color:${C.r}"><div class="hd" style="background:${C.r}">負の相関</div>${scat([[10,90],[25,75],[40,60],[55,50],[70,35],[85,20]])}</div></div></div>`,
+"自己資本比率とROE":F.stack([{v:80,c:C.g,l:"自己資本 80億円（8%）",in:"8%"},{v:920,c:C.gy,l:"負債 920億円",in:"負債"}],"総資産1,000億円")+F.note("ROE ＝ 純利益8億 ÷ 自己資本80億 ＝ 10%"),
+"相関と因果は違う":F.hub("☀️ 気温が高い",[{t:"🍦 アイスが売れる",c:C.o},{t:"🏊 水難事故が増える",c:C.r}],"本当の原因（第3の要因）"),
+"PERとPBR":F.cmp({h:"PER ＝ 株価÷EPS",c:C.b,li:["2,000÷100","＝ 20倍","利益から見た割高・割安"]},{h:"PBR ＝ 株価÷BPS",c:C.g,li:["2,000÷1,000","＝ 2倍","純資産から見た割高・割安"]}),
+"移動平均":F.line([{p:[[1,10],[2,12],[3,14],[4,19],[5,15],[6,20]],c:C.gy,lab:"売上"},{p:[[3,12],[4,15],[5,16],[6,18]],c:C.b,lab:"3か月平均"}],{cap:"ギザギザがなめらかになる",xmax:6.5,ymax:24,yt:[0,10,20],xt:[1,2,3,4,5,6],xu:"月"}),
+"担保の掛け目":F.stack([{v:700,c:C.g,l:"担保価値 700万円",in:"700万（70%）"},{v:300,c:C.gy,l:"値下がりに備えた余裕 300万円"}],"評価額1,000万円・掛け目70%"),
+"回帰直線で予測する":`<div class="fg"><div class="fg-cap">y ＝ 2x ＋ 10 → 広告費5万円なら20件</div>${scat([[10,22],[20,28],[30,35],[45,40],[60,52],[75,58],[90,68]],[0,15,100,75])}</div>`,
+"延滞したときの損害金":F.code("100,000 × 0.146 × 10 ÷ 365\n　元金　　 年率　　日数\n＝ 400円"),
+"条件付き確率（不正検知）":F.stack([{v:0.9,c:C.r,l:"本当に不正 0.9%",in:""},{v:4.95,c:C.o,l:"正常なのに疑い 4.95%",in:"誤検知"}],"「疑いあり」と出た取引の中身")+F.note("0.9 ÷（0.9＋4.95）≒ <b>約15%</b>だけが本当の不正"),
+"割引を重ねると何%引き？":F.row([{t:"10,000円",c:C.gy},{t:"20%引き 8,000円",c:C.b},{t:"10%引き 7,200円",c:C.g}],"0.8 × 0.9 ＝ 0.72 → 28%引き（30%ではない）"),
+"パレート図とABC分析":F.bars([{l:"設定ミス",v:50,s:"50件（累計50%）",c:C.r},{l:"不具合",v:30,s:"30件（累計80%）",c:C.r},{l:"ハード故障",v:10,s:"10件（90%）",c:C.gy},{l:"その他",v:10,s:"10件（100%）",c:C.gy}],"上位2つで80%"),
+"月数と期間の計算":F.tbl(["作った日","1か月後の満期"],[["1月31日","2月末日（28日 or 29日）"],["3月31日","4月30日"],["4月15日","5月15日"]],"応当日がなければ月末日"),
+"度数分布とヒストグラム":F.bars([{l:"0〜1秒",v:60,s:"60件"},{l:"1〜2秒",v:30,s:"30件"},{l:"2〜3秒",v:8,s:"8件",c:C.o},{l:"3秒以上",v:2,s:"2件",c:C.r}],"レスポンス時間（100件）"),
+};
+MT.forEach(k=>{if(MTFIG[k.t])k.fig=MTFIG[k.t];});
+
+const LG=(use,run,typ,fin)=>F.tbl(["",""],[["主な用途",use],["動かし方",run],["型",typ],["金融での出番",fin]]);
+const PGFIG={
+"COBOL":LG("事務処理・大量のバッチ","コンパイル","静的（PIC句で桁数まで決める）","銀行の勘定系・夜間バッチ")+F.note("10進数の計算が正確で、お金の計算に強い"),
+"JCL":F.flow([{t:"JOB：ジョブ全体",c:C.n},{t:"EXEC：ステップ（どのプログラムを動かす）",c:C.b},{t:"DD：使うファイル（入力・出力）",c:C.g}],"JCLの3つの文"),
+"Java":LG("業務システム・Webのサーバ側","JVM上で動く（どのOSでも）","静的","勘定系の刷新・ネットバンキング"),
+"C#":LG("Windowsの業務アプリ・Web",".NET上で動く","静的","窓口端末・社内ツール"),
+"C言語":LG("OS・組込み・高速処理","ネイティブにコンパイル","静的（メモリは自分で管理）","ATM・端末の制御、高速な処理"),
+"Python":LG("データ分析・自動化・AI","インタプリタ","動的","分析・業務の自動化・テストツール"),
+"JavaScript":LG("ブラウザの画面・Node.jsのサーバ","インタプリタ（JITコンパイル）","動的","ネットバンキングの画面"),
+"TypeScript":F.row([{t:"TypeScript（型あり）",c:C.b},{t:"変換（トランスパイル）",c:C.gy},{t:"JavaScript",c:C.o}],"書くときは型でミスを防ぎ、動くのはJS"),
+"SQL":F.cmp({h:"手続き型（Javaなど）",c:C.gy,li:["どうやって取るかを書く","ループで1件ずつ"]},{h:"宣言型（SQL）",c:C.b,li:["何が欲しいかを書く","やり方はDBが考える"]}),
+"シェルスクリプト（bash）":F.code("#!/bin/bash\nfor f in /data/*.csv; do\n  wc -l \"$f\"   # 件数を数える\ndone","Linuxの作業を自動化"),
+"PowerShell":F.code("Get-ChildItem C:\\logs\\*.log |\n  Select-String \"ERROR\"","Windowsの運用を自動化（パイプでつなぐ）"),
+"Excel VBA":F.row(["手作業の集計",{t:"VBAマクロ",c:C.g},"ボタン1つで完了"],"Excel・Accessの作業を自動化"),
+"Go":LG("クラウド・サーバ・ツール","ネイティブにコンパイル（1ファイルで配れる）","静的","APIサーバ・インフラのツール"),
+"Kotlin と Swift":F.cmp({h:"Kotlin",c:C.g,li:["Androidアプリ","JVM上でも動く"]},{h:"Swift",c:C.o,li:["iPhone（iOS）アプリ","Appleの公式言語"]},"銀行アプリの裏側"),
+"PL/I":LG("メインフレームの業務処理","コンパイル","静的","一部の銀行・保険の基幹システム"),
+"Perl":LG("テキスト処理・古いスクリプト","インタプリタ","動的","昔からあるバッチ・ログ処理"),
+"Ruby":LG("Webアプリ（Ruby on Rails）","インタプリタ","動的","スタートアップ・フィンテックのWeb"),
+"PHP":LG("Webサイトのサーバ側","インタプリタ","動的（型の宣言もできる）","Webサイト・管理画面"),
+"Rust":LG("安全で速いシステム","ネイティブにコンパイル","静的（所有権でメモリ安全）","高速・高信頼な基盤部分"),
+"R":LG("統計・データ分析","インタプリタ","動的","リスク分析・統計レポート"),
+"コンパイルとインタプリタ":F.cmp({h:"コンパイル",c:C.b,li:["先に全部を機械語に変換","実行が速い","COBOL・C・Go"]},{h:"インタプリタ",c:C.g,li:["1行ずつ解釈して実行","すぐ試せる","Python・Ruby"]}),
+"静的型付けと動的型付け":F.cmp({h:"静的",c:C.b,li:["型を先に決める","実行前にミスが見つかる","Java・C#"]},{h:"動的",c:C.o,li:["実行時に型が決まる","書くのが速い","Python・JS"]}),
+"スタックとヒープ、ガベージコレクション":F.cmp({h:"スタック",c:C.b,li:["関数の中の一時的な値","自動で片づく","速い・小さい"]},{h:"ヒープ",c:C.g,li:["newで作ったオブジェクト","GCが不要になったら回収","大きい"]}),
+"文字コード（UTF-8・Shift_JIS・BOM）":F.tbl(["文字","UTF-8","Shift_JIS"],[["A","1バイト","1バイト"],["あ","3バイト","2バイト"],["ｱ（半角カナ）","3バイト","1バイト"]])+F.note("BOM：UTF-8ファイルの先頭につく目印（EF BB BF）。ないと文字化けすることも"),
+"改行コード（CRLF と LF）":F.tbl(["OS","改行コード"],[["Windows","CRLF（\\r\\n）"],["Linux・Mac","LF（\\n）"]])+F.note("ファイル連携で、行数が合わない・余計な文字が混ざる原因に"),
+"日付・時刻とタイムゾーン":F.row([{t:"UTC 0:00",c:C.gy},{t:"日本時間（JST）9:00",c:C.b}],"同じ瞬間でも表示は9時間ちがう")+F.note("保存はUTC、表示で現地時間にするのが定番"),
+"データ形式（CSV・JSON・XML・固定長）":F.tbl(["形式","例"],[["CSV","123,山田,50000"],["JSON","{\"id\":123,\"name\":\"山田\"}"],["XML","&lt;id&gt;123&lt;/id&gt;"],["固定長","0000123ﾔﾏﾀﾞ    0050000"]]),
+"正規表現":F.tbl(["パターン","意味","例"],[["^\\d{7}$","数字ちょうど7桁","1234567"],["[A-Z]+","大文字1字以上","ABC"],["ERROR.*","ERRORで始まる続き","ERROR: timeout"]]),
+"HTTPとステータスコード":F.tbl(["番台","意味","例"],[["2xx","成功","200 OK"],["3xx","移動","301 移動した"],["4xx","クライアントの誤り","404 見つからない"],["5xx","サーバの誤り","500 内部エラー"]]),
+"冪等性（べきとうせい）":F.cmp({h:"冪等でない",c:C.r,li:["「1万円振り込む」を2回送る","→ 2万円振り込まれる"]},{h:"冪等",c:C.g,li:["「受付番号123の振込」を2回送る","→ 2回目は無視、1万円だけ"]}),
+"境界値と同値分割":`<div class="fg"><div class="fg-cap">入力OKの範囲が 1〜100 のとき</div>${svgBox(`<line x1="20" y1="45" x2="280" y2="45" stroke="#c9cfdc" stroke-width="2"/><rect x="70" y="35" width="160" height="20" fill="#16865a33"/><text x="150" y="30" font-size="11" text-anchor="middle" fill="#16865a">有効（1〜100）</text>${[[60,"0"],[80,"1"],[220,"100"],[240,"101"]].map(([x,t])=>`<circle cx="${x}" cy="45" r="5" fill="#d64545"/><text x="${x}" y="72" font-size="11" text-anchor="middle">${t}</text>`).join("")}`,85)}${F.note("赤い点＝境界値。境目の内側と外側をテストする")}</div>`,
+"SQLのN+1問題":F.cmp({h:"N+1",c:C.r,li:["口座一覧を1回","各口座の顧客を100回","→ 101回のSQL"]},{h:"JOINで1回",c:C.g,li:["口座と顧客を結合して","1回のSQLで取得"]}),
+"設定と秘密情報をコードに書かない":F.cmp({h:"✕ コードに直書き",c:C.r,li:["password = \"abc123\"","Gitに残って漏れる"]},{h:"◯ 外から渡す",c:C.g,li:["環境変数・秘密情報の管理サービス","環境ごとに切り替えられる"]}),
+"OAuth 2.0 とアクセストークン":F.flow(["① アプリが「口座情報を見たい」と依頼",{t:"② 利用者が銀行の画面でログインして許可",c:C.b},{t:"③ 銀行がアクセストークンを発行",c:C.g},"④ アプリはトークンでAPIを使う（パスワードは渡さない）"]),
+"メッセージキュー（非同期処理）":F.row(["送る側",{t:"キュー（順番待ち）",c:C.o},"受け取る側"],"受け取る側が止まっていても、メッセージはたまって待つ"),
+"楽観ロックと悲観ロック":F.cmp({h:"悲観ロック",c:C.b,li:["先にロックしてから更新","ぶつかりやすい処理向き"]},{h:"楽観ロック",c:C.g,li:["更新時にバージョン番号を確認","変わっていたらやり直し"]}),
+"ログの相関ID（トレースID）":F.row([{t:"画面 ID=abc",c:C.b},{t:"API ID=abc",c:C.b},{t:"DB ID=abc",c:C.b}],"同じIDでログをつなげて追える"),
+"タイムアウトとリトライ":F.bars([{l:"1回目",v:1,s:"1秒待つ"},{l:"2回目",v:2,s:"2秒"},{l:"3回目",v:4,s:"4秒"},{l:"4回目",v:8,s:"8秒 → あきらめて通知",c:C.r}],"だんだん間隔をのばす（指数バックオフ）"),
+"競合状態とスレッドセーフ":F.tbl(["","処理A","処理B","残高"],[["①","100を読む","","100"],["②","","100を読む","100"],["③","+10して110を書く","","110"],["④","","+10して110を書く","<b>110（本当は120）</b>"]],"同時に更新すると1回分消える"),
+"デザインパターン":F.tbl(["パターン","ひとことで"],[["Singleton","インスタンスを1つだけにする"],["Factory","作り方を1か所にまとめる"],["Strategy","やり方を入れ替えられるようにする"],["Observer","変化を登録した相手に通知する"]]),
+"1つの関数に1つの仕事":F.cmp({h:"✕ 何でもやる関数",c:C.r,li:["入力チェック","計算","DB保存","メール送信"]},{h:"◯ 分ける",c:C.g,li:["check()","calc()","save()","notify()"]}),
+"単体テストとモック":F.row([{t:"テストしたい処理",c:C.b},{t:"モック（本物のDBや外部APIの代役）",c:C.o}],"外部に頼らず、その処理だけを確かめる"),
+"整数のオーバーフロー":F.row([{t:"2,147,483,647（int最大）",c:C.b},{t:"＋1",c:C.gy},{t:"−2,147,483,648",c:C.r}],"32ビット整数は上限を超えるとマイナスに"),
+"うるう年の判定":F.flow(["4で割り切れる？ → いいえ：平年",{t:"100で割り切れる？ → いいえ：うるう年",c:C.o},{t:"400で割り切れる？ → はい：うるう年／いいえ：平年",c:C.b}])+F.note("2000年はうるう年、1900年・2100年は平年"),
+"全角・半角とUnicode正規化":F.row([{t:"ｶﾞ（半角）",c:C.gy},{t:"NFKC正規化",c:C.b},{t:"ガ（全角）",c:C.g}],"表記ゆれをそろえてから比べる（名寄せ）"),
+"ライブラリの脆弱性":F.flow(["自分のアプリ",{t:"使っているライブラリ（例：Log4j）",c:C.o},{t:"脆弱性が見つかる",c:C.r},{t:"どこで使っているか調べて、すぐ更新",c:C.g}]),
+"バージョン番号の読み方":F.row([{t:"2（MAJOR）<br><small>互換性が崩れる変更</small>",c:C.r},{t:"5（MINOR）<br><small>機能追加</small>",c:C.b},{t:"1（PATCH）<br><small>バグ修正</small>",c:C.g}],"2.5.1"),
+};
+PG.forEach(k=>{if(PGFIG[k.t])k.fig=PGFIG[k.t];});
+
 /* ===== 用語ずかん：[分類, 用語, 意味] ===== */
 const GLC = [
  {name:"銀行業務",e:"🏦",color:"#1f5eff"},
@@ -3353,6 +3478,7 @@ function startMT(i){
   slides=[
    {type:"intro",html:`<div class="kicker">数学 #${i+1}・${g.e} ${g.name}</div><div class="emoji">${k.e}</div><h3>${k.t}</h3><p>${k.h}</p>`},
    {type:"pts",html:`<div class="kicker">ここがポイント</div><h3>${k.t}</h3><ul>${k.p.map(p=>`<li>${p}</li>`).join("")}</ul>`},
+   ...(k.fig?[{type:"pts",html:`<div class="kicker">図で見る</div><h3>${k.t}</h3>${k.fig}`}]:[]),
    {type:"voice",html:`<div class="kicker">計算してみよう</div><div class="emoji">✏️</div><div class="explain" style="font-size:16px;line-height:1.9;background:var(--accent-soft)">${k.w}</div>`},
    ...k.qs.map((q,j)=>({type:"quiz",mt:i,qi:j})),
    {type:"mtfin",i}
@@ -3369,6 +3495,7 @@ function startPG(i){
   slides=[
    {type:"intro",html:`<div class="kicker">${g.e} ${g.name}</div><div class="emoji">${k.e}</div><h3>${k.t}</h3><p>${k.h}</p>`},
    {type:"pts",html:`<div class="kicker">特徴とポイント</div><h3>${k.t}</h3><ul>${k.p.map(p=>`<li>${p}</li>`).join("")}</ul>`},
+   ...(k.fig?[{type:"pts",html:`<div class="kicker">図で見る</div><h3>${k.t}</h3>${k.fig}`}]:[]),
    {type:"voice",html:`<div class="kicker">${k.g===0?"コード例":"具体例"}</div><h3>${k.t}</h3><pre class="code">${esc(k.c)}</pre>
      <div class="voice"><b>${k.g===0?"金融の現場での使われ方":"業務で役立つ場面"}</b><p>${k.use}</p></div>
      <div class="explain"><b style="color:var(--bad)">⚠ 覚えておきたいこと</b><br>${k.tip}</div>`},
