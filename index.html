@@ -240,7 +240,8 @@ pre.code.sec{background:var(--paper);color:var(--ink);border:2px solid var(--lin
 .ab-steps{margin:0;padding:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:8px}.ab-steps li{counter-increment:st;display:grid;grid-template-columns:32px 1fr;gap:2px 10px;align-items:start}.ab-steps li::before{content:counter(st);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--accent-btn);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}.ab-steps b{font-size:14px}.ab-steps span{font-size:12.5px;color:var(--muted);line-height:1.6}
 .ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ab-grid div{border:2px solid var(--line);border-radius:12px;padding:8px;font-size:12px;line-height:1.5}.ab-grid b{display:block;font-size:13px}
 #welcome:empty{display:none}
-@media (max-height:700px){.slide p,.slide li{font-size:15px;line-height:1.7}.slide h3{font-size:19px}.slide li{padding:8px 12px}}
+.explain.fb{gap:8px}
+@media (max-height:700px){.opt{padding:10px 12px!important;font-size:15px!important}.explain.fb svg{width:38px!important;height:auto}.explain{padding:10px 12px!important}.slide p,.slide li{font-size:15px;line-height:1.7}.slide h3{font-size:19px}.slide li{padding:8px 12px}}
 .must{display:inline-block;background:var(--bad);color:#fff;font-size:10px;font-weight:700;border-radius:6px;padding:0 5px;margin-right:6px;vertical-align:2px;line-height:1.6}
 .fg [style*="var(--mark)"]{color:#18233b}
 .fg-quad b,.fg-hub .it span{filter:none}
@@ -4706,6 +4707,8 @@ const THEME_ORDER=[MNB,M0B,KTB,TMB].concat(SKT.map((t,i)=>i).filter(i=>SKT[i].na
   .concat(SKT.map((t,i)=>i).filter(i=>!SKT[i].life))
   .concat(SKT.map((t,i)=>i).filter(i=>SKT[i].life&&!SKT[i].hidden&&![MNB,M0B,KTB,TMB,NIB,IVB].includes(i)&&SKT[i].name!=="税金と社会保険"&&SKT[i].name!=="お金を守る"))
   .concat([NIB,IVB]);
+(l=>{if(!l)return;l.t="はじめてのJava（JVMとSpring）";})(LL("p03"));
+(l=>{if(!l)return;l.t="振込で困る文字：半角カナと外字";})(LL("p07"));
 
 
 /* 分野を毎日入れ替えて出題（各分野のやさしい順に1つずつ） */
@@ -5179,7 +5182,7 @@ function splitDense(arr){
     if(ul&&!/class="fg/.test(sl.html)){
       const items=ul[1].split(/<li>/).slice(1).map(x=>x.replace(/<\/li>\s*$/,""));
       const chunks=[];let cur=[],len=0;
-      items.forEach(it=>{const L=plain(it).length;if(cur.length&&(cur.length>=3||len+L>140)){chunks.push(cur);cur=[];len=0;}cur.push(it);len+=L;});
+      items.forEach(it=>{const L=plain(it).length;if(cur.length&&(cur.length>=3||len+L>120)){chunks.push(cur);cur=[];len=0;}cur.push(it);len+=L;});
       if(cur.length)chunks.push(cur);
       if(chunks.length>1){const last=chunks[chunks.length-1];if(last.length===1&&plain(last[0]).length<60&&chunks[chunks.length-2].length<4&&chunks[chunks.length-2].concat(last).reduce((t,x)=>t+plain(x).length,0)<165)chunks[chunks.length-2].push(...chunks.pop());}
       if(chunks.length<2){out.push(sl);return;}
@@ -5321,12 +5324,14 @@ function show(){
   }
 }
 
+function showNext(){setTimeout(()=>{const nb=document.getElementById('nextBtn');if(nb&&nb.getBoundingClientRect().bottom>innerHeight)nb.scrollIntoView({block:'end',behavior:'smooth'});},60);}
 function revealAns(l){
   if(answered)return;answered=true;slides[pos].ok=false;
   document.querySelectorAll(".opt").forEach(b=>{if(+b.dataset.k===l.a)b.classList.add("ok");});
   document.getElementById("ex").innerHTML=`<div class="explain fb">${mascot("normal")}<div><b style="color:var(--accent);font-family:var(--font-display);font-weight:400;font-size:17px">答えと解説</b><br>${l.x}</div></div>`;
   const rv=document.getElementById("rv");if(rv)rv.remove();
   document.getElementById("nextBtn").classList.remove("hidden");
+  showNext();
 }
 function answer(btn,l,isKB){
   if(answered)return;answered=true;
@@ -5337,6 +5342,7 @@ function answer(btn,l,isKB){
   const rv=document.getElementById("rv");if(rv)rv.remove();
   document.getElementById("ex").innerHTML=`<div class="explain fb">${mascot(ok?"happy":"sad")}<div><b style="color:${ok?"var(--ok)":"var(--ng)"};font-family:var(--font-display);font-weight:400;font-size:17px">${ok?["正解！","その調子！","ばっちり！"][Math.floor(Math.random()*3)]:"おしい！"}</b><br>${l.x}</div></div>`;
   document.getElementById("nextBtn").classList.remove("hidden");
+  showNext();
 }
 
 document.getElementById("nextBtn").onclick=()=>{
