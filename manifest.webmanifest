@@ -1,6 +1,6 @@
 {
-  "name": "金融SE 1日5分ドリル",
-  "short_name": "金融SE",
+  "name": "社会人1日5分ドリル",
+  "short_name": "5分ドリル",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
