@@ -254,6 +254,7 @@ pre.code.sec{background:var(--paper);color:var(--ink);border:2px solid var(--lin
 }
 .fg svg text:not([fill]){fill:#18233b}
 .fg svg{background:#fff;border-radius:10px}
+.explain,.opt,.voice p,.slide li,.slide h3{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -4709,6 +4710,11 @@ const THEME_ORDER=[MNB,M0B,KTB,TMB].concat(SKT.map((t,i)=>i).filter(i=>SKT[i].na
   .concat([NIB,IVB]);
 (l=>{if(!l)return;l.t="はじめてのJava（JVMとSpring）";})(LL("p03"));
 (l=>{if(!l)return;l.t="振込で困る文字：半角カナと外字";})(LL("p07"));
+ed("NISAはこれからも変わる",k=>{
+  k.p=k.p.map(x=>x.replace("<b>こどもNISA</b>（年60万円・上限600万円）が始まる予定","<b>こどもNISA</b>（年60万円・上限600万円）が始まる（2026年の法改正で決定）"));
+  k.h="NISAは2024年に大きく変わり、2027年1月からは子ども向けの仕組みも始まります。";
+  if(k.fig)k.fig=k.fig.replace("2027年からのNISA（予定）","2027年1月からのNISA");
+  k.q="2027年1月から始まる「こどもNISA」の対象は？";});
 
 
 /* 分野を毎日入れ替えて出題（各分野のやさしい順に1つずつ） */
@@ -5290,7 +5296,7 @@ function show(){
   }
   if(s.type==="quiz"){
     const l=s.q?s.q:s.pg!=null?PG[s.pg].qs[s.qi]:s.mt!=null?MT[s.mt].qs[s.qi]:s.ft!=null?FEAT.items[s.ft]:s.sk!=null?SK[s.sk]:L[s.i];
-    const order=[0,1,2].sort(()=>Math.random()-.5);
+    const order=l.o.map((_,j)=>j).sort(()=>Math.random()-.5);
     wrap.innerHTML=`<div class="slide"><div class="kicker">${mode==="gl"?"用語クイズ "+(pos+1)+"/5":mode==="pg"?"確認クイズ":mode==="mt"?"練習問題 "+(s.qi+1)+"/2":mode==="review"?"復習クイズ "+(pos+1)+"/3・"+CATS[l.c].name:"確認クイズ"}</div><h3>${l.q}</h3>
       <div class="opts">${order.map(k=>`<button class="opt" data-k="${k}">${l.o[k]}</button>`).join("")}</div><div id="ex"></div><button class="reveal" id="rv">わからない → 答えと解説を見る</button></div>`;
     document.getElementById("rv").onclick=()=>revealAns(l);
